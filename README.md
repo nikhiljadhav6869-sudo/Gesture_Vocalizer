@@ -1,5 +1,9 @@
 # Gesture Vocalizer
 
+Repository: [nikhiljadhav6869-sudo/Gesture_Vocalizer](https://github.com/nikhiljadhav6869-sudo/Gesture_Vocalizer). The upload destination is also saved in [repository.json](repository.json) and Git remote `origin`. The initial project branch is `codex/initial-upload`.
+
+For future requested uploads, review `git status`, stage the intended changes, commit with a descriptive message, and run `git push origin codex/initial-upload`. Dependencies, raw corpora, personal databases and local research working files are excluded by `.gitignore`; source, setup instructions, installed legacy app models, reference assets, data manifests and research reports are included. `.local` paths in research reports refer to the original workspace and are provenance references, not files available in a fresh clone.
+
 Gesture Vocalizer is a local webcam app for a small vocabulary of isolated ISL and ASL signs. React and TypeScript provide the interface. FastAPI, MediaPipe Holistic and separate temporal classifiers run on the laptop CPU. The installed models, reference videos, fonts and interface assets are included in the project.
 
 ## Launch in this workspace

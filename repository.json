@@ -1,0 +1,13 @@
+{
+  "url": "https://github.com/nikhiljadhav6869-sudo/Gesture_Vocalizer",
+  "clone_url": "https://github.com/nikhiljadhav6869-sudo/Gesture_Vocalizer.git",
+  "remote": "origin",
+  "branch": "codex/initial-upload",
+  "purpose": "Saved destination for future user-requested project uploads",
+  "excluded_local_files": [
+    "Python environments and installed dependencies",
+    "Downloaded raw datasets and extracted feature caches",
+    "Local research checkpoints and scratch files under .local",
+    "Personal shortcut databases, credentials, logs and environment files"
+  ]
+}
