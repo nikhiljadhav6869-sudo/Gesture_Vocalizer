@@ -1,0 +1,7 @@
+# Install into .local/ml-venv, not the app environment. CPU wheels only.
+-r ../requirements.txt
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.7.1+cpu
+onnx==1.17.0
+onnxruntime==1.22.0
+av==16.0.1

@@ -1,0 +1,133 @@
+{
+  "step": 2,
+  "date": "2026-12-04",
+  "implementation_status": "IMPLEMENTED_AND_SOFTWARE_TESTED",
+  "real_training_status": "BLOCKED_BY_DATA",
+  "real_training_rounds_completed": 0,
+  "passed_languages": [],
+  "newly_supported_signs": [],
+  "phone_testing": "NOT TESTED",
+  "checks": {
+    "app_and_data_unit_tests": {
+      "passed": 21,
+      "failed": 0
+    },
+    "neural_pipeline_tests": {
+      "passed": 3,
+      "failed": 0,
+      "fixture_only": true
+    },
+    "browser_regression": {
+      "status": "PASSED",
+      "mode": "mocked camera, inference and voices"
+    },
+    "lint": "PASSED",
+    "dependency_check": "PASSED",
+    "onnx_inference_without_torch_import": "PASSED",
+    "empty_manifest_rejected": true,
+    "real_training_clip_extraction": [
+      {
+        "language": "isl",
+        "purpose": "real training-video extraction check only",
+        "source": "datasets\\isl\\clips\\hello\\hello__INCLUDE__00566__MVI_0029.mp4",
+        "source_sha256": "2d514421e048da47b8a8b743c63ae8970e273bb0ef3e4a66fd050e99ec0a8188",
+        "frames": 41,
+        "dimensions": 1629,
+        "frames_with_hands": 41,
+        "schema": "holistic543-xy-visibility-shoulder-v1",
+        "recognition_accuracy": null,
+        "trained": false,
+        "test_data_accessed": false
+      },
+      {
+        "language": "asl",
+        "purpose": "real training-video extraction check only",
+        "source": "datasets\\asl\\clips\\book\\4a.8022-book-2023_01_18_18_40_00.881-0.mp4",
+        "source_sha256": "723bbca8e5a59c028ec0a87e317de79b51afbb4fff0417f01313c447d8be727d",
+        "frames": 22,
+        "dimensions": 1629,
+        "frames_with_hands": 20,
+        "schema": "holistic543-xy-visibility-shoulder-v1",
+        "recognition_accuracy": null,
+        "trained": false,
+        "test_data_accessed": false
+      }
+    ],
+    "neural_export_fixture_checks": [
+      {
+        "architecture": "gru",
+        "language": "isl",
+        "fixture_only": true,
+        "export_max_error": 4.470348358154297e-08,
+        "pack_bytes": 794479
+      },
+      {
+        "architecture": "gru",
+        "language": "asl",
+        "fixture_only": true,
+        "export_max_error": 9.685754776000977e-08,
+        "pack_bytes": 794491
+      },
+      {
+        "architecture": "tcn",
+        "language": "isl",
+        "fixture_only": true,
+        "export_max_error": 3.2782554626464844e-07,
+        "pack_bytes": 1003303
+      },
+      {
+        "architecture": "tcn",
+        "language": "asl",
+        "fixture_only": true,
+        "export_max_error": 2.2351741790771484e-07,
+        "pack_bytes": 1003327
+      },
+      {
+        "architecture": "transformer",
+        "language": "isl",
+        "fixture_only": true,
+        "export_max_error": 2.980232238769531e-07,
+        "pack_bytes": 1161650
+      },
+      {
+        "architecture": "transformer",
+        "language": "asl",
+        "fixture_only": true,
+        "export_max_error": 5.960464477539062e-07,
+        "pack_bytes": 1161650
+      }
+    ]
+  },
+  "fixture_evidence": ".local/ml-checks/fixture-dywn4lkk/software-checks.json",
+  "environment": ".local/step2-environment.txt",
+  "data_inventory": ".local/step2-data-inventory.json",
+  "recognition_results": {
+    "isl": {
+      "status": "NOT TESTED",
+      "top1": null,
+      "top5": null,
+      "confusion_matrix": null,
+      "supported_signs": []
+    },
+    "asl": {
+      "status": "NOT TESTED",
+      "top1": null,
+      "top5": null,
+      "confusion_matrix": null,
+      "supported_signs": []
+    }
+  },
+  "limitations": [
+    "ISL signer IDs need independent verification; original INCLUDE source terms need rechecking.",
+    "Existing held-out ISL and ASL clips informed development and cannot establish a fresh locked final test.",
+    "No reviewed multilingual experiment manifest has been acquired.",
+    "Fixtures prove software execution only, never signing accuracy or supported signs.",
+    "The five-round controller and final test evaluator are Step 3 work.",
+    "The app still runs its legacy template models. New candidate packs are disabled.",
+    "Android/iOS integration and measurements have not been implemented or tested."
+  ],
+  "verification_notes": [
+    "Initial restricted app-test runs stalled in Windows socket initialization; stopped those test processes and reran successfully with local connections allowed.",
+    "Pinned ONNX exporter emitted upstream deprecation/tracing warnings. Fixed batch=1, 64-step models passed parity checks at lengths 1, 17 and 64."
+  ]
+}

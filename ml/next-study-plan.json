@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-08",
+  "status": "DRAFT_NOT_READY_FOR_TRAINING",
+  "training_policy": {
+    "version": "balanced-validation-v2",
+    "class_balance": "inverse training frequency, effective example-weight mean 1",
+    "loss": "mean of per-example weighted cross entropy; equal language weight",
+    "epoch_selection": [
+      "mean validation accepted top1 minus unknown false acceptance",
+      "mean raw validation macro recall",
+      "negative mean class-balanced validation cross entropy"
+    ],
+    "exact_tie": "retain earlier epoch"
+  },
+  "languages": [
+    "isl",
+    "asl"
+  ],
+  "pass_top1": 0.85,
+  "maximum_rounds_per_language": 5,
+  "stop_if_absolute_top1_gain_under": 0.01,
+  "data_requirements": [
+    "Publisher-verified globally consistent signer identities and signer-disjoint train/validation/final sets",
+    "Fresh final recordings with documented participant exposure history; prioritize people never used during earlier development",
+    "Retain hard examples and unknown controls in every split; preserve original bytes and recording groups",
+    "Review rights for every shared-base source; ISL500 remains research-only"
+  ],
+  "unresolved": [
+    "No new qualifying final dataset has been acquired or locked",
+    "No new real-data accuracy result exists",
+    "Independent Deaf-signer verification and mobile/app measurements remain outstanding"
+  ],
+  "closed_experiment": ".local/public-pilot-v1/rounds",
+  "closed_test_reuse_allowed": false,
+  "approval_checkpoint": "Review data and protocol before starting a new real training study"
+}

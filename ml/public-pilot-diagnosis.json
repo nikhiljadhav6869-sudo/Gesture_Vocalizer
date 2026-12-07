@@ -1,0 +1,1855 @@
+{
+  "scope": "Training and validation only; diagnostic scores cannot certify a pass",
+  "training_runs": 0,
+  "test_inference_calls": 0,
+  "data": {
+    "isl": {
+      "train": {
+        "hello": {
+          "clips": 9,
+          "frames": 644,
+          "frames_with_hands": 184,
+          "clips_with_fewer_than_three_hand_frames": 0
+        },
+        "thank_you": {
+          "clips": 9,
+          "frames": 637,
+          "frames_with_hands": 202,
+          "clips_with_fewer_than_three_hand_frames": 0
+        },
+        "__unknown__": {
+          "clips": 18,
+          "frames": 1273,
+          "frames_with_hands": 400,
+          "clips_with_fewer_than_three_hand_frames": 0
+        }
+      },
+      "validation": {
+        "hello": {
+          "clips": 3,
+          "frames": 189,
+          "frames_with_hands": 69,
+          "clips_with_fewer_than_three_hand_frames": 0
+        },
+        "thank_you": {
+          "clips": 3,
+          "frames": 180,
+          "frames_with_hands": 63,
+          "clips_with_fewer_than_three_hand_frames": 0
+        },
+        "__unknown__": {
+          "clips": 6,
+          "frames": 447,
+          "frames_with_hands": 146,
+          "clips_with_fewer_than_three_hand_frames": 0
+        }
+      }
+    },
+    "asl": {
+      "train": {
+        "book": {
+          "clips": 24,
+          "frames": 760,
+          "frames_with_hands": 340,
+          "clips_with_fewer_than_three_hand_frames": 1
+        },
+        "drink": {
+          "clips": 24,
+          "frames": 772,
+          "frames_with_hands": 350,
+          "clips_with_fewer_than_three_hand_frames": 0
+        },
+        "shhh": {
+          "clips": 14,
+          "frames": 427,
+          "frames_with_hands": 211,
+          "clips_with_fewer_than_three_hand_frames": 0
+        },
+        "__unknown__": {
+          "clips": 79,
+          "frames": 3018,
+          "frames_with_hands": 1098,
+          "clips_with_fewer_than_three_hand_frames": 6
+        }
+      },
+      "validation": {
+        "book": {
+          "clips": 10,
+          "frames": 303,
+          "frames_with_hands": 123,
+          "clips_with_fewer_than_three_hand_frames": 0
+        },
+        "drink": {
+          "clips": 10,
+          "frames": 304,
+          "frames_with_hands": 160,
+          "clips_with_fewer_than_three_hand_frames": 0
+        },
+        "__unknown__": {
+          "clips": 10,
+          "frames": 281,
+          "frames_with_hands": 78,
+          "clips_with_fewer_than_three_hand_frames": 4
+        },
+        "shhh": {
+          "clips": 6,
+          "frames": 192,
+          "frames_with_hands": 92,
+          "clips_with_fewer_than_three_hand_frames": 0
+        }
+      }
+    }
+  },
+  "models": {
+    "rounds\\round-001\\asl-fit\\candidate.pt": {
+      "architecture": "gru",
+      "language": "asl",
+      "checkpoint_sha256": "ceb34e769bcc2bbbb8ca7e382c6aa9f97ffe919386d032406df0e6b169928b8a",
+      "splits": {
+        "train": {
+          "samples": 141,
+          "raw_known_top1_before_rejection": 0.0,
+          "raw_predicted_counts": {
+            "__unknown__": 141
+          },
+          "maximum_probability_min_median_max": [
+            0.41954368352890015,
+            0.5712201595306396,
+            0.5811831951141357
+          ],
+          "known_clips_failing_hand_gate": 1,
+          "threshold_sweep_diagnostic_only": [
+            {
+              "threshold": 0,
+              "top1": 0.0,
+              "unknown_false_accept_rate": 0.0,
+              "confusion_matrix": [
+                [
+                  79,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  24,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  24,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  14,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "threshold": 0.3,
+              "top1": 0.0,
+              "unknown_false_accept_rate": 0.0,
+              "confusion_matrix": [
+                [
+                  79,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  24,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  24,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  14,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "threshold": 0.5,
+              "top1": 0.0,
+              "unknown_false_accept_rate": 0.0,
+              "confusion_matrix": [
+                [
+                  79,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  24,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  24,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  14,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "threshold": 0.7,
+              "top1": 0.0,
+              "unknown_false_accept_rate": 0.0,
+              "confusion_matrix": [
+                [
+                  79,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  24,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  24,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  14,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "threshold": 0.95,
+              "top1": 0.0,
+              "unknown_false_accept_rate": 0.0,
+              "confusion_matrix": [
+                [
+                  79,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  24,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  24,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  14,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          ],
+          "labels": [
+            "__unknown__",
+            "book",
+            "drink",
+            "shhh"
+          ]
+        },
+        "validation": {
+          "samples": 36,
+          "raw_known_top1_before_rejection": 0.0,
+          "raw_predicted_counts": {
+            "__unknown__": 36
+          },
+          "maximum_probability_min_median_max": [
+            0.5432354807853699,
+            0.5711123645305634,
+            0.5814806222915649
+          ],
+          "known_clips_failing_hand_gate": 0,
+          "threshold_sweep_diagnostic_only": [
+            {
+              "threshold": 0,
+              "top1": 0.0,
+              "unknown_false_accept_rate": 0.0,
+              "confusion_matrix": [
+                [
+                  10,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  10,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  10,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  6,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "threshold": 0.3,
+              "top1": 0.0,
+              "unknown_false_accept_rate": 0.0,
+              "confusion_matrix": [
+                [
+                  10,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  10,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  10,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  6,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "threshold": 0.5,
+              "top1": 0.0,
+              "unknown_false_accept_rate": 0.0,
+              "confusion_matrix": [
+                [
+                  10,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  10,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  10,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  6,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "threshold": 0.7,
+              "top1": 0.0,
+              "unknown_false_accept_rate": 0.0,
+              "confusion_matrix": [
+                [
+                  10,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  10,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  10,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  6,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "threshold": 0.95,
+              "top1": 0.0,
+              "unknown_false_accept_rate": 0.0,
+              "confusion_matrix": [
+                [
+                  10,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  10,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  10,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  6,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          ],
+          "labels": [
+            "__unknown__",
+            "book",
+            "drink",
+            "shhh"
+          ]
+        }
+      },
+      "epochs": [
+        {
+          "epoch": 1,
+          "loss": 1.1632055905130174,
+          "selection_score": 0.0
+        },
+        {
+          "epoch": 2,
+          "loss": 1.1617137392361958,
+          "selection_score": 0.0
+        },
+        {
+          "epoch": 3,
+          "loss": 1.158699221081204,
+          "selection_score": 0.0
+        },
+        {
+          "epoch": 4,
+          "loss": 1.1609079109297857,
+          "selection_score": 0.0
+        },
+        {
+          "epoch": 5,
+          "loss": 1.1656813952657912,
+          "selection_score": 0.0
+        },
+        {
+          "epoch": 6,
+          "loss": 1.155852648946974,
+          "selection_score": 0.0
+        },
+        {
+          "epoch": 7,
+          "loss": 1.1523341139157612,
+          "selection_score": 0.0
+        },
+        {
+          "epoch": 8,
+          "loss": 1.1515005628267925,
+          "selection_score": 0.0
+        },
+        {
+          "epoch": 9,
+          "loss": 1.1492292020055983,
+          "selection_score": 0.0
+        },
+        {
+          "epoch": 10,
+          "loss": 1.1470851434601679,
+          "selection_score": 0.0
+        }
+      ]
+    },
+    "rounds\\round-001\\isl-fit\\candidate.pt": {
+      "architecture": "gru",
+      "language": "isl",
+      "checkpoint_sha256": "ba249fb8997785273ed07168fd9ff64902d422e2e23611a43d106088fffa7720",
+      "splits": {
+        "train": {
+          "samples": 36,
+          "raw_known_top1_before_rejection": 0.0,
+          "raw_predicted_counts": {
+            "__unknown__": 36
+          },
+          "maximum_probability_min_median_max": [
+            0.5100409984588623,
+            0.5156268179416656,
+            0.5190060138702393
+          ],
+          "known_clips_failing_hand_gate": 0,
+          "threshold_sweep_diagnostic_only": [
+            {
+              "threshold": 0,
+              "top1": 0.0,
+              "unknown_false_accept_rate": 0.0,
+              "confusion_matrix": [
+                [
+                  18,
+                  0,
+                  0
+                ],
+                [
+                  9,
+                  0,
+                  0
+                ],
+                [
+                  9,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "threshold": 0.3,
+              "top1": 0.0,
+              "unknown_false_accept_rate": 0.0,
+              "confusion_matrix": [
+                [
+                  18,
+                  0,
+                  0
+                ],
+                [
+                  9,
+                  0,
+                  0
+                ],
+                [
+                  9,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "threshold": 0.5,
+              "top1": 0.0,
+              "unknown_false_accept_rate": 0.0,
+              "confusion_matrix": [
+                [
+                  18,
+                  0,
+                  0
+                ],
+                [
+                  9,
+                  0,
+                  0
+                ],
+                [
+                  9,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "threshold": 0.7,
+              "top1": 0.0,
+              "unknown_false_accept_rate": 0.0,
+              "confusion_matrix": [
+                [
+                  18,
+                  0,
+                  0
+                ],
+                [
+                  9,
+                  0,
+                  0
+                ],
+                [
+                  9,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "threshold": 0.95,
+              "top1": 0.0,
+              "unknown_false_accept_rate": 0.0,
+              "confusion_matrix": [
+                [
+                  18,
+                  0,
+                  0
+                ],
+                [
+                  9,
+                  0,
+                  0
+                ],
+                [
+                  9,
+                  0,
+                  0
+                ]
+              ]
+            }
+          ],
+          "labels": [
+            "__unknown__",
+            "hello",
+            "thank_you"
+          ]
+        },
+        "validation": {
+          "samples": 12,
+          "raw_known_top1_before_rejection": 0.0,
+          "raw_predicted_counts": {
+            "__unknown__": 12
+          },
+          "maximum_probability_min_median_max": [
+            0.5132051706314087,
+            0.5158701837062836,
+            0.5184316039085388
+          ],
+          "known_clips_failing_hand_gate": 0,
+          "threshold_sweep_diagnostic_only": [
+            {
+              "threshold": 0,
+              "top1": 0.0,
+              "unknown_false_accept_rate": 0.0,
+              "confusion_matrix": [
+                [
+                  6,
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "threshold": 0.3,
+              "top1": 0.0,
+              "unknown_false_accept_rate": 0.0,
+              "confusion_matrix": [
+                [
+                  6,
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "threshold": 0.5,
+              "top1": 0.0,
+              "unknown_false_accept_rate": 0.0,
+              "confusion_matrix": [
+                [
+                  6,
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "threshold": 0.7,
+              "top1": 0.0,
+              "unknown_false_accept_rate": 0.0,
+              "confusion_matrix": [
+                [
+                  6,
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "threshold": 0.95,
+              "top1": 0.0,
+              "unknown_false_accept_rate": 0.0,
+              "confusion_matrix": [
+                [
+                  6,
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  0,
+                  0
+                ]
+              ]
+            }
+          ],
+          "labels": [
+            "__unknown__",
+            "hello",
+            "thank_you"
+          ]
+        }
+      },
+      "epochs": [
+        {
+          "epoch": 1,
+          "loss": 1.0425947705904643,
+          "selection_score": 0.0
+        },
+        {
+          "epoch": 2,
+          "loss": 0.9985961119333903,
+          "selection_score": 0.0
+        },
+        {
+          "epoch": 3,
+          "loss": 1.0421075423558552,
+          "selection_score": 0.0
+        },
+        {
+          "epoch": 4,
+          "loss": 1.0839661757151287,
+          "selection_score": 0.0
+        },
+        {
+          "epoch": 5,
+          "loss": 0.9927881757418314,
+          "selection_score": 0.0
+        },
+        {
+          "epoch": 6,
+          "loss": 0.9955769777297974,
+          "selection_score": 0.0
+        },
+        {
+          "epoch": 7,
+          "loss": 1.1361198425292969,
+          "selection_score": 0.0
+        },
+        {
+          "epoch": 8,
+          "loss": 1.0339834491411846,
+          "selection_score": 0.0
+        },
+        {
+          "epoch": 9,
+          "loss": 0.9887639681498209,
+          "selection_score": 0.0
+        },
+        {
+          "epoch": 10,
+          "loss": 1.0368714729944866,
+          "selection_score": 0.0
+        }
+      ]
+    },
+    "rounds\\round-002\\asl-fit\\candidate.pt": {
+      "architecture": "tcn",
+      "language": "asl",
+      "checkpoint_sha256": "1ebb7613f07cfc7b3041a9fe0014477317d2ba72609f33f5a0104be0dd651fcc",
+      "splits": {
+        "train": {
+          "samples": 141,
+          "raw_known_top1_before_rejection": 0.0,
+          "raw_predicted_counts": {
+            "__unknown__": 140,
+            "book": 1
+          },
+          "maximum_probability_min_median_max": [
+            0.3289508521556854,
+            0.37011680006980896,
+            0.40438511967658997
+          ],
+          "known_clips_failing_hand_gate": 1,
+          "threshold_sweep_diagnostic_only": [
+            {
+              "threshold": 0,
+              "top1": 0.0,
+              "unknown_false_accept_rate": 0.0,
+              "confusion_matrix": [
+                [
+                  79,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  24,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  24,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  14,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "threshold": 0.3,
+              "top1": 0.0,
+              "unknown_false_accept_rate": 0.0,
+              "confusion_matrix": [
+                [
+                  79,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  24,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  24,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  14,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "threshold": 0.5,
+              "top1": 0.0,
+              "unknown_false_accept_rate": 0.0,
+              "confusion_matrix": [
+                [
+                  79,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  24,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  24,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  14,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "threshold": 0.7,
+              "top1": 0.0,
+              "unknown_false_accept_rate": 0.0,
+              "confusion_matrix": [
+                [
+                  79,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  24,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  24,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  14,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "threshold": 0.95,
+              "top1": 0.0,
+              "unknown_false_accept_rate": 0.0,
+              "confusion_matrix": [
+                [
+                  79,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  24,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  24,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  14,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          ],
+          "labels": [
+            "__unknown__",
+            "book",
+            "drink",
+            "shhh"
+          ]
+        },
+        "validation": {
+          "samples": 36,
+          "raw_known_top1_before_rejection": 0.0,
+          "raw_predicted_counts": {
+            "__unknown__": 34,
+            "drink": 2
+          },
+          "maximum_probability_min_median_max": [
+            0.32521745562553406,
+            0.3653519004583359,
+            0.40437373518943787
+          ],
+          "known_clips_failing_hand_gate": 0,
+          "threshold_sweep_diagnostic_only": [
+            {
+              "threshold": 0,
+              "top1": 0.0,
+              "unknown_false_accept_rate": 0.0,
+              "confusion_matrix": [
+                [
+                  10,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  10,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  10,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  6,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "threshold": 0.3,
+              "top1": 0.0,
+              "unknown_false_accept_rate": 0.0,
+              "confusion_matrix": [
+                [
+                  10,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  10,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  10,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  6,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "threshold": 0.5,
+              "top1": 0.0,
+              "unknown_false_accept_rate": 0.0,
+              "confusion_matrix": [
+                [
+                  10,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  10,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  10,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  6,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "threshold": 0.7,
+              "top1": 0.0,
+              "unknown_false_accept_rate": 0.0,
+              "confusion_matrix": [
+                [
+                  10,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  10,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  10,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  6,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "threshold": 0.95,
+              "top1": 0.0,
+              "unknown_false_accept_rate": 0.0,
+              "confusion_matrix": [
+                [
+                  10,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  10,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  10,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  6,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          ],
+          "labels": [
+            "__unknown__",
+            "book",
+            "drink",
+            "shhh"
+          ]
+        }
+      },
+      "epochs": [
+        {
+          "epoch": 1,
+          "loss": 1.3255852063496907,
+          "selection_score": 0.0
+        },
+        {
+          "epoch": 2,
+          "loss": 1.3209193150202434,
+          "selection_score": 0.0
+        },
+        {
+          "epoch": 3,
+          "loss": 1.308838062816196,
+          "selection_score": 0.0
+        },
+        {
+          "epoch": 4,
+          "loss": 1.3105630609724257,
+          "selection_score": 0.0
+        },
+        {
+          "epoch": 5,
+          "loss": 1.3102300299538507,
+          "selection_score": 0.0
+        },
+        {
+          "epoch": 6,
+          "loss": 1.303929501109653,
+          "selection_score": 0.0
+        },
+        {
+          "epoch": 7,
+          "loss": 1.3038035896089342,
+          "selection_score": 0.0
+        },
+        {
+          "epoch": 8,
+          "loss": 1.3001077307595148,
+          "selection_score": 0.0
+        },
+        {
+          "epoch": 9,
+          "loss": 1.3172994719611273,
+          "selection_score": 0.0
+        },
+        {
+          "epoch": 10,
+          "loss": 1.301246828503079,
+          "selection_score": 0.0
+        }
+      ]
+    },
+    "rounds\\round-002\\isl-fit\\candidate.pt": {
+      "architecture": "tcn",
+      "language": "isl",
+      "checkpoint_sha256": "75b46f70c1952047c2145778788bbad83b4943bb0707ffa0917ac4eca9c74799",
+      "splits": {
+        "train": {
+          "samples": 36,
+          "raw_known_top1_before_rejection": 0.0,
+          "raw_predicted_counts": {
+            "__unknown__": 36
+          },
+          "maximum_probability_min_median_max": [
+            0.33844831585884094,
+            0.34303127229213715,
+            0.3515753746032715
+          ],
+          "known_clips_failing_hand_gate": 0,
+          "threshold_sweep_diagnostic_only": [
+            {
+              "threshold": 0,
+              "top1": 0.0,
+              "unknown_false_accept_rate": 0.0,
+              "confusion_matrix": [
+                [
+                  18,
+                  0,
+                  0
+                ],
+                [
+                  9,
+                  0,
+                  0
+                ],
+                [
+                  9,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "threshold": 0.3,
+              "top1": 0.0,
+              "unknown_false_accept_rate": 0.0,
+              "confusion_matrix": [
+                [
+                  18,
+                  0,
+                  0
+                ],
+                [
+                  9,
+                  0,
+                  0
+                ],
+                [
+                  9,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "threshold": 0.5,
+              "top1": 0.0,
+              "unknown_false_accept_rate": 0.0,
+              "confusion_matrix": [
+                [
+                  18,
+                  0,
+                  0
+                ],
+                [
+                  9,
+                  0,
+                  0
+                ],
+                [
+                  9,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "threshold": 0.7,
+              "top1": 0.0,
+              "unknown_false_accept_rate": 0.0,
+              "confusion_matrix": [
+                [
+                  18,
+                  0,
+                  0
+                ],
+                [
+                  9,
+                  0,
+                  0
+                ],
+                [
+                  9,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "threshold": 0.95,
+              "top1": 0.0,
+              "unknown_false_accept_rate": 0.0,
+              "confusion_matrix": [
+                [
+                  18,
+                  0,
+                  0
+                ],
+                [
+                  9,
+                  0,
+                  0
+                ],
+                [
+                  9,
+                  0,
+                  0
+                ]
+              ]
+            }
+          ],
+          "labels": [
+            "__unknown__",
+            "hello",
+            "thank_you"
+          ]
+        },
+        "validation": {
+          "samples": 12,
+          "raw_known_top1_before_rejection": 0.0,
+          "raw_predicted_counts": {
+            "__unknown__": 12
+          },
+          "maximum_probability_min_median_max": [
+            0.3405305743217468,
+            0.3427951782941818,
+            0.3474033772945404
+          ],
+          "known_clips_failing_hand_gate": 0,
+          "threshold_sweep_diagnostic_only": [
+            {
+              "threshold": 0,
+              "top1": 0.0,
+              "unknown_false_accept_rate": 0.0,
+              "confusion_matrix": [
+                [
+                  6,
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "threshold": 0.3,
+              "top1": 0.0,
+              "unknown_false_accept_rate": 0.0,
+              "confusion_matrix": [
+                [
+                  6,
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "threshold": 0.5,
+              "top1": 0.0,
+              "unknown_false_accept_rate": 0.0,
+              "confusion_matrix": [
+                [
+                  6,
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "threshold": 0.7,
+              "top1": 0.0,
+              "unknown_false_accept_rate": 0.0,
+              "confusion_matrix": [
+                [
+                  6,
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "threshold": 0.95,
+              "top1": 0.0,
+              "unknown_false_accept_rate": 0.0,
+              "confusion_matrix": [
+                [
+                  6,
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  0,
+                  0
+                ]
+              ]
+            }
+          ],
+          "labels": [
+            "__unknown__",
+            "hello",
+            "thank_you"
+          ]
+        }
+      },
+      "epochs": [
+        {
+          "epoch": 1,
+          "loss": 1.1114461421966553,
+          "selection_score": 0.0
+        },
+        {
+          "epoch": 2,
+          "loss": 1.1009729703267415,
+          "selection_score": 0.0
+        },
+        {
+          "epoch": 3,
+          "loss": 1.0839003324508667,
+          "selection_score": 0.0
+        },
+        {
+          "epoch": 4,
+          "loss": 1.0885078112284343,
+          "selection_score": 0.0
+        },
+        {
+          "epoch": 5,
+          "loss": 1.0923791726430256,
+          "selection_score": 0.0
+        },
+        {
+          "epoch": 6,
+          "loss": 1.1009478171666462,
+          "selection_score": 0.0
+        },
+        {
+          "epoch": 7,
+          "loss": 1.125764012336731,
+          "selection_score": 0.0
+        },
+        {
+          "epoch": 8,
+          "loss": 1.111107627550761,
+          "selection_score": 0.0
+        },
+        {
+          "epoch": 9,
+          "loss": 1.1149778763453166,
+          "selection_score": 0.0
+        },
+        {
+          "epoch": 10,
+          "loss": 1.1060388485590618,
+          "selection_score": 0.0
+        }
+      ]
+    }
+  },
+  "base_histories": {
+    "base-gru": [
+      {
+        "epoch": 1,
+        "loss": 1.163964225186242,
+        "selection_score": 0.0
+      },
+      {
+        "epoch": 2,
+        "loss": 1.0586838126182556,
+        "selection_score": 0.0
+      },
+      {
+        "epoch": 3,
+        "loss": 1.1004247532950506,
+        "selection_score": 0.0
+      },
+      {
+        "epoch": 4,
+        "loss": 1.115286840332879,
+        "selection_score": 0.0
+      },
+      {
+        "epoch": 5,
+        "loss": 1.1189774009916518,
+        "selection_score": 0.0
+      },
+      {
+        "epoch": 6,
+        "loss": 1.1202522781160142,
+        "selection_score": 0.0
+      },
+      {
+        "epoch": 7,
+        "loss": 1.0725464291042752,
+        "selection_score": 0.0
+      },
+      {
+        "epoch": 8,
+        "loss": 1.0530621740553114,
+        "selection_score": 0.0
+      },
+      {
+        "epoch": 9,
+        "loss": 1.0847948988278706,
+        "selection_score": 0.0
+      },
+      {
+        "epoch": 10,
+        "loss": 1.0513781375355191,
+        "selection_score": 0.0
+      }
+    ],
+    "base-tcn": [
+      {
+        "epoch": 1,
+        "loss": 1.2927871611383226,
+        "selection_score": 0.0
+      },
+      {
+        "epoch": 2,
+        "loss": 1.0827182597584195,
+        "selection_score": 0.0
+      },
+      {
+        "epoch": 3,
+        "loss": 1.1057994895511203,
+        "selection_score": 0.0
+      },
+      {
+        "epoch": 4,
+        "loss": 1.104193303320143,
+        "selection_score": 0.0
+      },
+      {
+        "epoch": 5,
+        "loss": 1.1294354995091755,
+        "selection_score": 0.0
+      },
+      {
+        "epoch": 6,
+        "loss": 1.113777716954549,
+        "selection_score": 0.0
+      },
+      {
+        "epoch": 7,
+        "loss": 1.0665622817145453,
+        "selection_score": 0.0
+      },
+      {
+        "epoch": 8,
+        "loss": 1.0392519765430026,
+        "selection_score": 0.0
+      },
+      {
+        "epoch": 9,
+        "loss": 1.1093631320529513,
+        "selection_score": 0.0
+      },
+      {
+        "epoch": 10,
+        "loss": 1.046699047088623,
+        "selection_score": 0.0
+      }
+    ]
+  },
+  "protected_artifacts_unchanged": true,
+  "protected_artifact_hashes": {
+    ".local\\public-pilot-v1\\manifest.json": "912dc01de410ec54f31f0662acdde5df8707e64a18a601d2a88c3b3500c20de7",
+    ".local\\public-pilot-v1\\lock.json": "352e930e7890aeab02b1c3ecf32a8e2517b4f6de7b2fb3161997318552438e46",
+    "ml\\public-pilot-report.json": "b62afc7756110396ef524eb7ce6b64ab92f7cfee9428173c2eb4667100f09dae",
+    ".local\\public-pilot-v1\\rounds\\experiment-hash.json": "a4e023db09839dcdb51e666afd94cd878f4bca60e07f37800605cf0deb371386",
+    ".local\\public-pilot-v1\\rounds\\experiment.json": "8f429d07976dd97ac84e5efad05648f5096f4ffe4710433f84e7516b1d7e63ad",
+    ".local\\public-pilot-v1\\rounds\\final-report.json": "2264a09b50317e2aea506a47d84ad82ac8cf407df248b931053caeb2f57caae7",
+    ".local\\public-pilot-v1\\rounds\\final-selection.json": "9335cee3df6e706653d355881b523735c77cee06b52096d471b3ec02d34e848c",
+    ".local\\public-pilot-v1\\rounds\\base-gru\\epoch-001.json": "a07188f06038a2ca53cfae32f3ff0300e8c77ea24f31349630d12b1dbc597695",
+    ".local\\public-pilot-v1\\rounds\\base-gru\\epoch-002.json": "9f7e578c1052b72979bcddb60f1c7622271a9b669c5152d27eed52bfb13b0966",
+    ".local\\public-pilot-v1\\rounds\\base-gru\\epoch-003.json": "c9b6b94e7a424c3a39bd402d9b5439dd8dfada8067e733eeccdae6df33336965",
+    ".local\\public-pilot-v1\\rounds\\base-gru\\epoch-004.json": "9ccb39dab62513aec2faec66da304f105ee7b16fefa54dc5704bbc480a785efd",
+    ".local\\public-pilot-v1\\rounds\\base-gru\\epoch-005.json": "9fb3ce524a08df5d9c7980e37be081868372bba59410a0c44e62db864ec38c2c",
+    ".local\\public-pilot-v1\\rounds\\base-gru\\epoch-006.json": "1db950f93e7ceef861726777736c61385d413d5431381ef6ff26ebd85867b7f1",
+    ".local\\public-pilot-v1\\rounds\\base-gru\\epoch-007.json": "24b00ae84defe195e931a74601c57122234c7885b7a3c7e44c90479dee67c5ec",
+    ".local\\public-pilot-v1\\rounds\\base-gru\\epoch-008.json": "e96c3d2fa08bcfa025fa9151d8571eecf6ca97eda86568e20ff0033521334ca2",
+    ".local\\public-pilot-v1\\rounds\\base-gru\\epoch-009.json": "0580ac26c642e7a0797ff7ba5763d22abf934236123ee26451c0ea00be122d06",
+    ".local\\public-pilot-v1\\rounds\\base-gru\\epoch-010.json": "b1321320bd967713517800c92e94abad438410a9ae597c77180ed122dffa3931",
+    ".local\\public-pilot-v1\\rounds\\base-gru\\result.json": "84b7859076e7337c1b818d0e30f25b3e35c422e875371fdfdaaa60903524f3b5",
+    ".local\\public-pilot-v1\\rounds\\base-tcn\\epoch-001.json": "e1544204ff5a920ff96eec91831172c0be2082681b3cfb791eae60b44a9fcc8a",
+    ".local\\public-pilot-v1\\rounds\\base-tcn\\epoch-002.json": "4bb4834027406416396c09412da552afd46bc9f288d0d47259c37e2393395caf",
+    ".local\\public-pilot-v1\\rounds\\base-tcn\\epoch-003.json": "318ab8246b627769fbb395261cca11e14491a1e725bb3aaa0c38ca636c78fc01",
+    ".local\\public-pilot-v1\\rounds\\base-tcn\\epoch-004.json": "354ff3f658492735b3cc5166acdb3e881f97ad491d9a6c43de7c771f5bf33781",
+    ".local\\public-pilot-v1\\rounds\\base-tcn\\epoch-005.json": "69b08e9f4462b30c4165274665e9595e6c07f5debdc934be17c94179fdc8d741",
+    ".local\\public-pilot-v1\\rounds\\base-tcn\\epoch-006.json": "9870872f7c44c05da18c297184e80b838e9997baef6d85794c336a11735d394d",
+    ".local\\public-pilot-v1\\rounds\\base-tcn\\epoch-007.json": "f789d05e893b743bed37c56bd08d6189ef8a707eba2bf585ed8dd62635ebab75",
+    ".local\\public-pilot-v1\\rounds\\base-tcn\\epoch-008.json": "4d3f067c008bed89d405c1e32cd38bb5c6f8d32bbe8e0276e123b310f572a5bb",
+    ".local\\public-pilot-v1\\rounds\\base-tcn\\epoch-009.json": "96fba77bde301e4a55982cda10fedcd060266228a593c8009a0311fcc8ef614a",
+    ".local\\public-pilot-v1\\rounds\\base-tcn\\epoch-010.json": "be58dfd63c6db3f2db1f7ba9a3e05b40c87b397259557a4c89b6f9fced3dae78",
+    ".local\\public-pilot-v1\\rounds\\base-tcn\\result.json": "ba84b3a9bf4c7926507d5eee687e6d45c6ed970f239402a5c3c51f87c9a626c8",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0053.json": "6bee633a04bdc57b215fcf3e12b3def30cd3b618dafa455a88849b66650bce1b",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0054.json": "7e5e844e6aac993ac9ebf255fd5882b1d3730dcbc4350b7642a6deb75d290063",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0055.json": "ca1f52944fb50f97e1a39f4f29a641e8a0e36107dfda0cf39f48208527fc7a8c",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0056.json": "da707fd919f0c9024c01418c8641b0c9f13d827c2e0d248c3d5a6b952d9635a9",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0057.json": "6687f8bf67bbed58c79bfdd8e279e1ac9c72e248c48b934b1ea9af68a186cf2d",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0058.json": "d3a97c850e4c355d0380c33aa6e9585c60fc4385244df662789fa12b8ea7272f",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0059.json": "81d26e25cf1d96280896e805a6a1e5a0bb26009ebae402703575072fd16f3306",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0060.json": "b595cf9339979660729c97d5f03482098f47fff164ea683362069042a03ad4fa",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0061.json": "d37b202a2dfef53d5b010b7bcc38fbe4f7700c985df6bd5f28e3a5ffa2e988f1",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0062.json": "206de7c419f785f97e8065b7b62318d6f876db6dc86fe981c3ca9b293ba51ce1",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0063.json": "915dce0cdfed8dc58661980690233c30dedaf5418b025e1b286dae8c3fcde8f5",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0064.json": "6759b606a32df1038ddcec8580f596630980778de4c855aa97df2cd1f179f539",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0065.json": "61acc48b9d091f151daec07ea2262ea9d03dc1e782d424d4ea1298761e353224",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0066.json": "0e01baa841cd16cbb9212b53f5401c0d53bfc8ddf72dcd6e8f046543ffd9ee91",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0067.json": "143f60ec87bfe5a3d99ca746695a52e9be50ce9a12beb121cbbdd82c630fd8dd",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0068.json": "3fe2c2faa2d83e317c5551eeeb9ccf617364e9f2c658ae4926ea7c3b450e22ef",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0069.json": "f9400a7643f591837a1e59f169f1ec537fb2524d6826980729669ded3b9174fb",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0070.json": "4f5441a22d2352fb5cb6ffccd96d96688723ec1b03ed35ac2ac62ac00a6f95bf",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0071.json": "5eac835712eb1d24d611e8dd448ee3e15b01b5a3288555e70a989b59e10a2745",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0072.json": "0cec9b06d37b25bd2173cd5b337000aaedd517db888eb504d06ee0892c7703e5",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0073.json": "f6cac79c0d2a7c0cec394c2e3324176a82b81a412cf30381372ebdab68ebe62a",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0074.json": "6d62ac66199a24279f820bbca385e839b8616a798ec919d700e9573d14662ef2",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0075.json": "41f8b6bc16b9535a2c1659d4b0ef62868f8ce999899bbc2483cd942df8253593",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0076.json": "8df4f1dddbf149449b07768a17338b2cd383f82b953510fa65cdaa3ac166fad3",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0077.json": "efd976a564ed688b8a49a0af1dd37e2c8c561471ba17739c2312c0b5d2f08f65",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0078.json": "41eb2ad9126bf3fbc9563d9f2450a94e54841e31c44b6a730fbd8a2fb427196c",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0079.json": "3f9bc234f48e7b144b761aebbee06d60a5578da53d78bc558c800532b3f72050",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0080.json": "38c2b4dd9392fdcd644c7936f198cebd5042c9c794a07f277db2eae317e42e0b",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0081.json": "2383c0fc45b6adc1d27d5ead4bf0dcad9ff8a5db0c69de11c45d2bd9bc51eb5b",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0082.json": "502fca0fcdc4f54deba75c6cfb2ce1a5359353244fcb8a8e3025a388cd4c67ad",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0083.json": "9eee2d839999ceef93c94b28e89ab929a67e44cf686b3c91da81c24959674dd7",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0084.json": "58a5a843663ec0de78ee9183e64a812cc73068c21ec6b6a101c089556ab3b889",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0085.json": "1b66e614c051c3354e6cabcc02e94b703ef8cc379beba2a016af2fbd4e1db244",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0086.json": "f6b306fe51f247848294c3f269439bf6a9f150f28315dcee1d2556694b72af12",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0087.json": "4b3d5a7d2651a677c70c2620b92c0df426ccc3e7ee0d17c0e58fce0e70103a0e",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0088.json": "1c94bea0cebeda05dd46efd0b09599acecdb7f016ed7574401c34654c594607f",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0089.json": "fcb85578b8d912fe7f9fd0b4486098a4406c488305a9126ec7f15ed06b07b2f0",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0090.json": "ceccb09e4dadb5776176e0c99c32b195e685b986656a1748e9afb4bfe2e18006",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0091.json": "5537226a0d7acca474bad673f1e14f0244b7ece3ef0fc39594f67b18f51f4de0",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0092.json": "4daf98db5f5479ec044633f4be98c651b6e0c0ccff7aad7882a8de60a4f86823",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0093.json": "37283a69e013422b2f1b9d33e40dbce58abc6636812b1f714bb710c1250afd1a",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0094.json": "33de0edf43c15d06ebfa183338f17857b1e3b1cc2536aedae2535c457fa95eae",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0095.json": "c2681e288795639f80889f82195ea079698e9ee9d4756bc6d344711eed9cc6c1",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0096.json": "fda8fc5dbc77c740a6fdbe348e6466525255ba37ebd1e52b548711a9e58661e9",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0097.json": "9f2d2a3a19bdb464e88f547cf6352c9c2b24e7736c82570846031e8455da0a54",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0098.json": "e1138d421e795009d9f51af477de8d26a6d5c23736cbdfbc07083120387fd300",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0099.json": "d8bab5b1bca4a002516590eeb832b1bf341303b3604adfd77c97e793cc7be91c",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0100.json": "c3ad78fcf72a9768e2260528539e8bb14eb9dad9e727e011d9b5434bb548a2bb",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0101.json": "46bde8e92216b651952b81dc47126d4330501f7444e68893836885eda8c3c184",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0102.json": "365df2b6b86728ab846602123dcdbbcc58060c42987741603d4e31e2776b09d7",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0103.json": "64fa5bba443969b518f923623454c564ce94ee24caead62a5682f3539bc60bda",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0104.json": "3755dd9d53555897d21a60f2d27b995b1c889c2fd10a6af0ac1d1c8521e75b47",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0105.json": "10e687ab4badb85e93deb20e96d44fc478fc82bf99d1efd3fef4586b4a31f8f5",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0106.json": "419dc1d921e3100eea0cef4492e4e6d1611eaf32089ec4175fecf7dc604549ac",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0107.json": "536f6f9f4f69d55fe6c14586f272fcb76d8c3e43aa2a82846a3defee7df354cf",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0108.json": "8c68d7469f35c83995a3641dac431418db6e7c78a8b8ef585fd55ae6b6ddcbb4",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0109.json": "e723f66b6eba9ec2678e40e86fb9ba0f106ef21b67a893451b89595b13a0958d",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0110.json": "2d6f753359ae9e0a646780f9e584e01bb64fe736c38c2bf3162ee871c481fe3e",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0111.json": "44c8baabe77147dcd293dfb96da70c40bb29058dc48dbfb6e5498d8d2a40dc0c",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0112.json": "116eb96ec677b79ceb8176e3b5400e5c47795012987a21af12747dd79e1ded6a",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0113.json": "8254d8b57ebd250484d85296603102a71f63826803165a229e2df32dca850c53",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0114.json": "c7090a49838b381d21d65d0caae751ffe43b5f08788a4fdc3d8b11f36a59463c",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0115.json": "4a8353a862cb61fa193c5236aa9c4e4e914b69be6b3b763ff68256606f980d98",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0116.json": "9f1fd53c9608f360b779414e79b380507aad82b836ceed0b7081a1ea65d07494",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0117.json": "94bfc07490082bf9ff31a43e516ab12cec9a1f79bce8e834bd09fb5d68eefba0",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0118.json": "3895243cf0fb840d760bca59f10f614d64de4815da61d334f8c69786613ef95c",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0119.json": "3e73d36daa3d2305e8b89ca8a2daed5f6a60925e44b72ffe3f0ded30f50fd458",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0120.json": "a52b7e16ecd9bec11955992c56a1159528020631678ee1701c852fdbb01c36b9",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0121.json": "b4d1682c9d226f14b18d51e39fa253928ece759ad36cb94084b76c2ec1c90842",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0122.json": "608de1da2038a96fd7f1a4e84266d5ebbc11e642a3942ee720ea0240cd467179",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0123.json": "81fd47d3d24372bad888529efc30dcdc4750717bdaa3dd35b8122fd8708cc7fa",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0124.json": "10594d3394edebb3cbb81b0504b369822c09daa4c0808715a02cd4a47e2c430e",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0125.json": "418dec94b3b54d204c22520f4268c8aab9b4ed06340b3a1e2427555366376e1f",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0126.json": "ee876b66a185823224a8f0aef8c685c8d7b7c6f11edc2ebb24037c645129dbcf",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0127.json": "92baf031776ebba9ecec43510ccff81c80b3b46a838f551b193fcd7d51a36ad7",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0128.json": "d1860247dbb3fa07d53f2c42fd6038b051dd4164a72aa2ef2c488551170e03b3",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0129.json": "ed371a215048b3ef9158a2319dc2ef4fc6b836eb80432b2ca314e8e90aee9337",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\asl-fresh-0130.json": "23a89b19f4369762108577cfb1e57b3f703571e27e74657bcff9d39b6fce1cf8",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\isl-public-0048.json": "1465f581a5243613be3f255687e024dfd882015c5225651b3c8bc43caa272e7f",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\isl-public-0049.json": "e0de241157345f690ca062441604d1f8d2fc7d4256cc92928ef65905cac185c6",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\isl-public-0050.json": "8d210a3dddd2ab43d6549f191570c42860668667e3c3a475d37f717b95729062",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\isl-public-0051.json": "bd325962b0add976dbe18e5dc11238cf3d17edb183c1d2e3eb24561d416b61b2",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\isl-public-0052.json": "26d17ea95e24ab4b135e4ac1fda73df0801617a18799cefd2d005a510bdb0d37",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\isl-public-0053.json": "aa7ed9fcb16affa5164fe1b23c406862b480b4cba2de9325a8c8fadb26d7ece1",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\isl-public-0054.json": "d9bf707e59b0f630e095d9ec2b266d4c5dd3ffa4cb513435bf0b3c0be6eeecfa",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\isl-public-0055.json": "3940b29e1d2d7ae4d4235ccc8ab3e340ef6c7ff5aafb4ead894f518c67f42e75",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\isl-public-0056.json": "ff934898151f67126e5e4220b631bb63f70dedb32672e34ab0ad28cbf9ae51fe",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\isl-public-0057.json": "9d580fea289a6eac437000302574706e5b6e65eec96a65edbb1e6d34a3692cf4",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\isl-public-0058.json": "edd4aa8715f19ebc8b85e32a98a3d4148eb13e17de0e9e91ecdc7042f0c1bb75",
+    ".local\\public-pilot-v1\\rounds\\final-predictions\\isl-public-0059.json": "6939390a0645b64d666e9f9a29ecfe0de4ef699da1cb4848efbd45c83d0f3735",
+    ".local\\public-pilot-v1\\rounds\\round-001\\asl.json": "0e7b9212e72a9d23cbb1ca17b8b9d7108bbca1e2953dc9a048ab875c37701110",
+    ".local\\public-pilot-v1\\rounds\\round-001\\finished.json": "ba0f593408a9476029a2c120df2c9392c6fe778c94ceb6b73d120772cdbd5be7",
+    ".local\\public-pilot-v1\\rounds\\round-001\\isl.json": "91b197dfb0a58072edf0782c8eda930ec4a00db199b945601b4548e282438a92",
+    ".local\\public-pilot-v1\\rounds\\round-001\\started.json": "a4a3f9c6c8d739dd10b647527776d6af831ff5788ddba891ff5874efea7afce6",
+    ".local\\public-pilot-v1\\rounds\\round-002\\asl.json": "09c353be3e4c8eec2d4c3ec9c9df83ecbf88b96d9e560162c3ffd35ebabb3663",
+    ".local\\public-pilot-v1\\rounds\\round-002\\finished.json": "ba0f593408a9476029a2c120df2c9392c6fe778c94ceb6b73d120772cdbd5be7",
+    ".local\\public-pilot-v1\\rounds\\round-002\\isl.json": "12d9d4ac48e212847bde2a5c128116b5b2e1f3233f93c12a34992b0334b64737",
+    ".local\\public-pilot-v1\\rounds\\round-002\\started.json": "342eb4b9c54d48e697723f6c5f821e50689e2f50254da45eae634c98fed98987",
+    ".local\\public-pilot-v1\\rounds\\round-001\\asl-fit\\epoch-001.json": "12f2f009abf599ee7a2f5d792811251ff69edd5e090e96790de551c7954c9c57",
+    ".local\\public-pilot-v1\\rounds\\round-001\\asl-fit\\epoch-002.json": "2203930f8b2769b648a3d344e286e0d75d87f0c647f365d05a0937e2a6a83fa1",
+    ".local\\public-pilot-v1\\rounds\\round-001\\asl-fit\\epoch-003.json": "9b565685bfa1745f28f1d9563dcbf6041b8c130fdd6e682a4ec4601a134355d6",
+    ".local\\public-pilot-v1\\rounds\\round-001\\asl-fit\\epoch-004.json": "db22640fe232a534986f53d0a5567ecc23bf97ad12a41651377f48ed1f5b9840",
+    ".local\\public-pilot-v1\\rounds\\round-001\\asl-fit\\epoch-005.json": "4834da48ee14982bf35ccaa45e38b8fa694aca3beaa3b35f2b8034291daa9f6f",
+    ".local\\public-pilot-v1\\rounds\\round-001\\asl-fit\\epoch-006.json": "43723171079cb7815b7aa9aa46393a62716de7bacc6865efc735e9bb30f573fd",
+    ".local\\public-pilot-v1\\rounds\\round-001\\asl-fit\\epoch-007.json": "f3b59a38742779c3da80763f5c0561302f909eaf9ce2b4fbc965d7f0ff6111ad",
+    ".local\\public-pilot-v1\\rounds\\round-001\\asl-fit\\epoch-008.json": "9c479c711d4fc906c17fd4bf6f6b849f677dddef830d83a7c45149d18317bc6d",
+    ".local\\public-pilot-v1\\rounds\\round-001\\asl-fit\\epoch-009.json": "ad19886ab6204caeb62ddf50ffd8211c92e217e534661adfc139ac6e4f596db6",
+    ".local\\public-pilot-v1\\rounds\\round-001\\asl-fit\\epoch-010.json": "83f01a0eab3f0ae240dc9f0319b8621d186f9402e0b0e596f9627b353761cfe7",
+    ".local\\public-pilot-v1\\rounds\\round-001\\asl-fit\\result.json": "1964f89246c905a89eb48c97c185d6acc3034e6d3d0873d6fb890c29c5750d1d",
+    ".local\\public-pilot-v1\\rounds\\round-001\\isl-fit\\epoch-001.json": "6df69b956c0336b022a71bf34c76c78af56730f3b1eb8388745c217e4a1c3c0d",
+    ".local\\public-pilot-v1\\rounds\\round-001\\isl-fit\\epoch-002.json": "a853fce6ab91ede6b4f6dd137f5553c1f9154ecc638c3342087f492b1fca01d2",
+    ".local\\public-pilot-v1\\rounds\\round-001\\isl-fit\\epoch-003.json": "ebc1f6f2be71154ccdfbb624be86ce9feb36f5b96dbffe5c49dc3098ba210270",
+    ".local\\public-pilot-v1\\rounds\\round-001\\isl-fit\\epoch-004.json": "b4dbe794c766212721e8865688da6ecee5b4f1a6199e71463890b9fee2361115",
+    ".local\\public-pilot-v1\\rounds\\round-001\\isl-fit\\epoch-005.json": "15aa7bf7af2df2536cee94c5da70f23058917a7721d8d81e5a8615bae4ab7408",
+    ".local\\public-pilot-v1\\rounds\\round-001\\isl-fit\\epoch-006.json": "9f605966fd7495abe852e0cfeb0c46c632e4c237390b4f3aca1a30e45ef4b5ff",
+    ".local\\public-pilot-v1\\rounds\\round-001\\isl-fit\\epoch-007.json": "0f288345d93a1145f4234af78424956d99b3966f2fe540c477cfbda5a2e97711",
+    ".local\\public-pilot-v1\\rounds\\round-001\\isl-fit\\epoch-008.json": "1ae18bde085f4242910512d51d57cb5a8cc99219584e6aa83905f17edf67da58",
+    ".local\\public-pilot-v1\\rounds\\round-001\\isl-fit\\epoch-009.json": "e35586effe8e11c4e2fabd1aba8c18b4e0b46ba949d26ceae2e3334b6f208523",
+    ".local\\public-pilot-v1\\rounds\\round-001\\isl-fit\\epoch-010.json": "94396560fa2f93046046afeb37e2fcf3ed7a34986c2b02aae2907c71e0ada4a1",
+    ".local\\public-pilot-v1\\rounds\\round-001\\isl-fit\\result.json": "746cb924eef14a36635b5906df87828b165f3afbac4a117cad75d210a1c5f96f",
+    ".local\\public-pilot-v1\\rounds\\round-002\\asl-fit\\epoch-001.json": "f5a84ade413b0d03be0c4daad410583052cac0984f1b84323e35d4a9e1650a1d",
+    ".local\\public-pilot-v1\\rounds\\round-002\\asl-fit\\epoch-002.json": "662bc777e7f4cf0071910dcef70f603d0ff367f97ba1ebb6ae5e61c188429050",
+    ".local\\public-pilot-v1\\rounds\\round-002\\asl-fit\\epoch-003.json": "8684c5bf8ce5eb6e02917be6bc2f373072b3178234cfd68d9cbe6a78709e7ef2",
+    ".local\\public-pilot-v1\\rounds\\round-002\\asl-fit\\epoch-004.json": "a679ab0beb197971d8e4e679288482115ae5b9a1f5494d04317667d73dd5aec9",
+    ".local\\public-pilot-v1\\rounds\\round-002\\asl-fit\\epoch-005.json": "611919a3b1a8fa72ec664f3925cb6e9ac55e3972163ff6ee64e918a2801b34d6",
+    ".local\\public-pilot-v1\\rounds\\round-002\\asl-fit\\epoch-006.json": "e30367c35b378e06a27b2c391383a797965ddc8d73f444b8e3a595d16bb6e68b",
+    ".local\\public-pilot-v1\\rounds\\round-002\\asl-fit\\epoch-007.json": "572a6b9a8b5690a6dc5b4093b8274cfd6fa79fdd06b4dac971aaa72e7fc015bd",
+    ".local\\public-pilot-v1\\rounds\\round-002\\asl-fit\\epoch-008.json": "7e42e2fba6ad33b09274e4407b36661036c0b210eb0fc057101adbd08c31f8a8",
+    ".local\\public-pilot-v1\\rounds\\round-002\\asl-fit\\epoch-009.json": "b40101e9c9a842b80f89e8e639610d194b0b62be580b6fd81d1c4dee71609038",
+    ".local\\public-pilot-v1\\rounds\\round-002\\asl-fit\\epoch-010.json": "ab3dcca6deed5a6135215598c5e706d8425e369dd3d84c83931ffb67d5fa9eae",
+    ".local\\public-pilot-v1\\rounds\\round-002\\asl-fit\\result.json": "b678204fc6f37db2e15bb8f06ebc504e61d16cfd9bc3a3be6e5899600d5b41a9",
+    ".local\\public-pilot-v1\\rounds\\round-002\\isl-fit\\epoch-001.json": "be8627092f679e07fd2c9eb22646fe6b45b032af810d305198a18e80b24c92b3",
+    ".local\\public-pilot-v1\\rounds\\round-002\\isl-fit\\epoch-002.json": "35ec55e0629297d2ca71287cc563e82d776133213fb20c329e772109312ba209",
+    ".local\\public-pilot-v1\\rounds\\round-002\\isl-fit\\epoch-003.json": "7d74ad05b6c67ef1d8f3d0517b7f18b4cfe61491c538e57693cd3a0551e0f119",
+    ".local\\public-pilot-v1\\rounds\\round-002\\isl-fit\\epoch-004.json": "d84ada765bd5db96b8d1611e5b0c6ffe1dfadad71c25d1c8aeaf952ee5da3fb7",
+    ".local\\public-pilot-v1\\rounds\\round-002\\isl-fit\\epoch-005.json": "3bfc81f72c7998fcecd775911ba6b73c30fd3a7c0dfd270550109ac1b6919387",
+    ".local\\public-pilot-v1\\rounds\\round-002\\isl-fit\\epoch-006.json": "326ea3e3160a82e9f1d4d1a5b1c49fcd7b423871cddb815f9c770d4efc131688",
+    ".local\\public-pilot-v1\\rounds\\round-002\\isl-fit\\epoch-007.json": "c4885dd2cb0e31e989c06e202aa6586932c8d421ba90d3aadd5f3badc9db0f2f",
+    ".local\\public-pilot-v1\\rounds\\round-002\\isl-fit\\epoch-008.json": "2f1d0f9f6f6fa4e33d1a261ef55b88f692b70cb83e0b7e6cd7d5b29bd49c9a03",
+    ".local\\public-pilot-v1\\rounds\\round-002\\isl-fit\\epoch-009.json": "b3b20246591e0fa5acdc012633ac50e9e428a060d1016239ecdb6d97d73d45bd",
+    ".local\\public-pilot-v1\\rounds\\round-002\\isl-fit\\epoch-010.json": "ccd29fce05421fbe2f4d6d26854ff5abda1d66f4ec732802f286178d195b6cca",
+    ".local\\public-pilot-v1\\rounds\\round-002\\isl-fit\\result.json": "4ff6d3642a69fa8b0de5c07fdf48675ac52cf6303d17ff85aea108f7d28db838",
+    ".local\\public-pilot-v1\\rounds\\base-gru\\candidate.pt": "b5b9f520f46801f3d7197f4e2adf184d7f298d7f531483e3edbdd1fc0bc7cfc9",
+    ".local\\public-pilot-v1\\rounds\\base-tcn\\candidate.pt": "2c1793f0fb31ff34bdfc91d972168b98347c86089688d13516f70069896f3230",
+    ".local\\public-pilot-v1\\rounds\\round-001\\asl-fit\\candidate.pt": "ceb34e769bcc2bbbb8ca7e382c6aa9f97ffe919386d032406df0e6b169928b8a",
+    ".local\\public-pilot-v1\\rounds\\round-001\\isl-fit\\candidate.pt": "ba249fb8997785273ed07168fd9ff64902d422e2e23611a43d106088fffa7720",
+    ".local\\public-pilot-v1\\rounds\\round-002\\asl-fit\\candidate.pt": "1ebb7613f07cfc7b3041a9fe0014477317d2ba72609f33f5a0104be0dd651fcc",
+    ".local\\public-pilot-v1\\rounds\\round-002\\isl-fit\\candidate.pt": "75b46f70c1952047c2145778788bbad83b4943bb0707ffa0917ac4eca9c74799",
+    ".local\\public-pilot-v1\\rounds\\final-asl.gvseq": "ad4ec22628e785e9e11b84bd515e8a08df42e158743c91e8c732d934b0e94f9b",
+    ".local\\public-pilot-v1\\rounds\\final-isl.gvseq": "f2f1c02f8fa3eac53dd7074cea490b3a5d12f55246ac69874973285961617bec"
+  }
+}

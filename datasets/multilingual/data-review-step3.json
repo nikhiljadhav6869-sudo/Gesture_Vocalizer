@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-08",
+  "status": "PUBLIC_PILOT_SCORED_BOTH_FAILED",
+  "user_reports_dataset_or_signer_map_available": false,
+  "user_dataset_path": null,
+  "findings": [
+    {
+      "language": "isl",
+      "dataset": "INCLUDE v1",
+      "license": "CC BY 4.0",
+      "license_verified": true,
+      "commercial_use_prohibited": false,
+      "source": "https://zenodo.org/records/4010759",
+      "metadata_source": "https://huggingface.co/datasets/ai4bharat/INCLUDE",
+      "release_videos": 4292,
+      "paper_videos": 4287,
+      "signs": 263,
+      "finding": "Original record now accessible and confirms the license. Five videos were added after the paper. Official metadata inspected lists category, label, video_path and include_50, without signer IDs.",
+      "blocker": "Need a verified signer-to-video map and a fresh final-test selection; existing local recording-group IDs do not prove signer separation."
+    },
+    {
+      "language": "asl",
+      "dataset": "PopSign v1.0",
+      "license": "CC BY 4.0",
+      "license_verified": true,
+      "commercial_use_prohibited": false,
+      "source": "https://signdata.cc.gatech.edu/view/datasets/popsign_v1_0/index.html",
+      "finding": "Acquired 78 unopened final-test videos and 79 unknown training videos; retained 98 existing development clips. Publisher person IDs are disjoint across splits.",
+      "blocker": "Eight test people are excluded from current train/validation, but other recordings of these people informed earlier app development. This is not a wholly new participant cohort.",
+      "acquisition_report": ".local/public-asl-v1/acquisition-report.json"
+    },
+    {
+      "language": "isl",
+      "dataset": "FDMSE-ISL",
+      "source": "https://cs.rkmvu.ac.in/~isl/dataset.html",
+      "license_source": "https://cs.rkmvu.ac.in/~isl/isl-dataset/",
+      "signs": 2002,
+      "videos_per_view": 40033,
+      "signers": 20,
+      "published_signer_split": {
+        "train": 10,
+        "validation": 2,
+        "test": 8
+      },
+      "commercial_use_prohibited": true,
+      "redistribution_prohibited": true,
+      "access": "Institutional application and approval required, including a signed institutional letter; no access request submitted.",
+      "status": "NOT ACQUIRED"
+    },
+    {
+      "language": "isl",
+      "dataset": "Emergency hand gesture videos, Adithya and Rajesh",
+      "source": "https://data.mendeley.com/datasets/2vfdm42337/1",
+      "paper": "https://www.cukerala.ac.in/cukpdfs/IQAC/3.4.5/3.4.5.DCS.001.2020-DatainBrief-Adithya-withfrontpage.pdf",
+      "license": "CC BY 4.0",
+      "signs": 8,
+      "signers": 26,
+      "published_video_files": 824,
+      "count_caveat": "File count includes raw and cropped versions of the same recordings, not 824 independent examples.",
+      "finding": "Inspected the author paper example frame: face and shoulders are outside the capture area.",
+      "status": "UNSUITABLE_FOR_CURRENT_EXTRACTOR",
+      "blocker": "Current features require shoulders, hands and face; no recognition accuracy measured."
+    },
+    {
+      "language": "isl",
+      "dataset": "ISL500 / ISL-DATA",
+      "source": "https://huggingface.co/datasets/ISL500/ISL-DATA",
+      "revision": "bf1fc5a65ce5ccccdd25eba01f55558db2ccbf32",
+      "license": "Research and academic use only",
+      "commercial_use_prohibited": true,
+      "signs": 500,
+      "publisher_videos_approx": 7500,
+      "signers": 15,
+      "acquired_videos": 60,
+      "known_signs": [
+        "Hello",
+        "Thankyou"
+      ],
+      "unknown_controls": [
+        "Book",
+        "Water"
+      ],
+      "status": "RESEARCH_PILOT_ACQUIRED",
+      "acquisition_report": ".local/public-isl-v1/acquisition-report.json",
+      "finding": "Source has named user folders and one raw clip per selected word/person. Split fixed by person before decoding: 9 train, 3 validation, 3 test. Publisher person-dependent CSV splits were not used.",
+      "blocker": "Research only; tiny final sample. Label review and independent cross-publisher identity review outstanding."
+    },
+    {
+      "language": "isl",
+      "dataset": "Amrita SLR",
+      "source": "https://data.mendeley.com/datasets/dtg9s785v8/1",
+      "license": "CC BY 4.0",
+      "signs": 50,
+      "signers": 7,
+      "samples": "Approximately 16 per class, per publisher",
+      "status": "NOT_ACQUIRED",
+      "blocker": "Public file listing request returned HTTP 403; no signer map inspected."
+    },
+    {
+      "language": "isl",
+      "dataset": "ISL-CSLTR",
+      "source": "https://data.mendeley.com/datasets/kcmpdxky7p/1",
+      "license": "CC BY 4.0",
+      "status": "NOT_ACQUIRED",
+      "blocker": "Sentence-level corpus; automatic archive download returned HTTP 403. Not used for isolated-word training."
+    }
+  ],
+  "real_training_rounds": 2,
+  "passed_languages": [],
+  "note": "This review updates source availability only. It is not a model evaluation and does not replace the original survey snapshot.",
+  "pilot_report": "ml/public-pilot-report.json"
+}

@@ -1,0 +1,125 @@
+{
+  "step": 3,
+  "date": "2026-12-08",
+  "implementation_status": "IMPLEMENTED_AND_SOFTWARE_TESTED",
+  "real_training_status": "FINAL_SCORING_COMPLETE_BOTH_LANGUAGES_FAILED",
+  "real_training_rounds_completed": 2,
+  "tests": {
+    "app_and_data": {
+      "passed": 23,
+      "failed": 0
+    },
+    "neural_and_protocol": {
+      "passed": 18,
+      "failed": 0
+    },
+    "lint": "PASSED",
+    "format": "PASSED"
+  },
+  "verified_behaviors": [
+    "Whole-person splitting retains every sample and rejects reassignment of an existing split",
+    "Exact 85 percent final top-1 pass boundary",
+    "Exactly one percentage point improvement continues; smaller gain stops",
+    "Separate stop state for each language and at most five attempted rounds",
+    "Failed/interrupted attempts retain their consumed budget",
+    "A second experiment or lock cannot reuse reserved test video hashes",
+    "Previously exposed development bytes cannot become fresh test data",
+    "Feature, source, model and evidence changes are rejected",
+    "OS lock prevents concurrent experiment operations",
+    "No final-video extraction before candidate selection",
+    "Final selection blocks all subsequent training under the protocol",
+    "Interrupted scoring resumes with the same ONNX models and thresholds",
+    "All test samples remain in scoring, including missing hand tracks",
+    "Software fixtures never earn PASSED status or enabled signs",
+    "Timestamp sampling respects publisher edit lists and rejects corrupt, nonmonotonic or incomplete playback",
+    "Parallel preparation queues each development clip once, resumes caches and refuses test rows"
+  ],
+  "fixture_protocol_artifacts": ".local/ml-checks/fixture-edwtyn3v/experiment",
+  "fixture_model_artifacts": ".local/ml-checks/fixture-k2lzvoxk/software-checks.json",
+  "fixture_note": "Fixtures are fabricated numerical/video-byte test inputs, not generated sign evidence. The protocol test intentionally corrupts one prediction after scoring to verify tamper detection.",
+  "legacy_exposure": {
+    "unique_video_hashes": 236,
+    "report": ".local/step3-legacy-exposure.json",
+    "raw_videos_modified": false
+  },
+  "data_review": "datasets/multilingual/data-review-step3.json",
+  "language_results": {
+    "isl": {
+      "status": "FAILED",
+      "top1": 0.0,
+      "top5": 1.0,
+      "confusion_matrix": [
+        [
+          6,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0
+        ]
+      ],
+      "supported_signs": [],
+      "enabled": false,
+      "scope": "Small research pilot; not release certification",
+      "release_status": "NOT TESTED"
+    },
+    "asl": {
+      "status": "FAILED",
+      "top1": 0.0,
+      "top5": 0.9791666666666666,
+      "confusion_matrix": [
+        [
+          30,
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          0,
+          0,
+          0
+        ]
+      ],
+      "supported_signs": [],
+      "enabled": false,
+      "scope": "Small research pilot; not release certification",
+      "release_status": "NOT TESTED"
+    }
+  },
+  "limitations": [
+    "Public ISL500 data is research-only; shared models inherit this restriction.",
+    "ASL final recordings are new, but test people have appeared in earlier app development.",
+    "ISL pilot final test contains only six known-sign examples.",
+    "Ledger detects exact-byte reuse, not all re-encodings or incorrect human identity assertions.",
+    "Hash checks protect against accidental drift, not deliberate editing of the program and all evidence.",
+    "Phone integration, app latency/false-detection trials and Deaf-signer verification remain outstanding."
+  ],
+  "pilot_report": "ml/public-pilot-report.json",
+  "future_training_remediation": {
+    "policy": "balanced-validation-v2",
+    "software_tests_passed": 41,
+    "real_training_runs": 0,
+    "protected_pilot_artifacts_unchanged": true,
+    "new_study_plan": "ml/next-study-plan.json"
+  }
+}

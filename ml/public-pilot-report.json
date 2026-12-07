@@ -1,0 +1,315 @@
+{
+  "status": "FINAL_SCORING_COMPLETE",
+  "languages": {
+    "isl": {
+      "split": "test",
+      "status": "FAILED",
+      "samples": 12,
+      "known_samples": 6,
+      "unknown_samples": 6,
+      "top1": 0.0,
+      "top5": 1.0,
+      "top5_effective_k": 2,
+      "top5_note": "Raw ranking among known labels; when vocabulary <=5 this is not a useful accuracy measure",
+      "unknown_false_accept_rate": 0.0,
+      "threshold": 0.95,
+      "labels": [
+        "__unknown__",
+        "hello",
+        "thank_you"
+      ],
+      "confusion_matrix": [
+        [
+          6,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0
+        ]
+      ],
+      "confusion_axes": "rows actual, columns predicted; includes unknown/rejected",
+      "per_sign": {
+        "hello": {
+          "samples": 3,
+          "recall": 0.0
+        },
+        "thank_you": {
+          "samples": 3,
+          "recall": 0.0
+        }
+      },
+      "fixture_only": false,
+      "pass_mark": 0.85,
+      "pack_sha256": "f2f1c02f8fa3eac53dd7074cea490b3a5d12f55246ac69874973285961617bec",
+      "signers": [
+        "isl500:User013",
+        "isl500:User014",
+        "isl500:User015"
+      ],
+      "all_test_samples_retained": true,
+      "deaf_verified": false,
+      "beta": true,
+      "app_enabled": false,
+      "supported_signs": [],
+      "signs_meeting_85_percent_recall": [],
+      "per_signer": {
+        "isl500:User013": {
+          "known_samples": 2,
+          "known_correct": 0
+        },
+        "isl500:User014": {
+          "known_samples": 2,
+          "known_correct": 0
+        },
+        "isl500:User015": {
+          "known_samples": 2,
+          "known_correct": 0
+        }
+      }
+    },
+    "asl": {
+      "split": "test",
+      "status": "FAILED",
+      "samples": 78,
+      "known_samples": 48,
+      "unknown_samples": 30,
+      "top1": 0.0,
+      "top5": 0.9791666666666666,
+      "top5_effective_k": 3,
+      "top5_note": "Raw ranking among known labels; when vocabulary <=5 this is not a useful accuracy measure",
+      "unknown_false_accept_rate": 0.0,
+      "threshold": 0.95,
+      "labels": [
+        "__unknown__",
+        "book",
+        "drink",
+        "shhh"
+      ],
+      "confusion_matrix": [
+        [
+          30,
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          0,
+          0,
+          0
+        ]
+      ],
+      "confusion_axes": "rows actual, columns predicted; includes unknown/rejected",
+      "per_sign": {
+        "book": {
+          "samples": 16,
+          "recall": 0.0
+        },
+        "drink": {
+          "samples": 16,
+          "recall": 0.0
+        },
+        "shhh": {
+          "samples": 16,
+          "recall": 0.0
+        }
+      },
+      "fixture_only": false,
+      "pass_mark": 0.85,
+      "pack_sha256": "ad4ec22628e785e9e11b84bd515e8a08df42e158743c91e8c732d934b0e94f9b",
+      "signers": [
+        "popsign:4a.8031",
+        "popsign:4a.8032",
+        "popsign:4a.8033",
+        "popsign:4a.8035",
+        "popsign:4a.8036",
+        "popsign:4a.8037",
+        "popsign:4a.8038",
+        "popsign:4a.8039"
+      ],
+      "all_test_samples_retained": true,
+      "deaf_verified": false,
+      "beta": true,
+      "app_enabled": false,
+      "supported_signs": [],
+      "signs_meeting_85_percent_recall": [],
+      "per_signer": {
+        "popsign:4a.8031": {
+          "known_samples": 6,
+          "known_correct": 0
+        },
+        "popsign:4a.8032": {
+          "known_samples": 6,
+          "known_correct": 0
+        },
+        "popsign:4a.8033": {
+          "known_samples": 6,
+          "known_correct": 0
+        },
+        "popsign:4a.8035": {
+          "known_samples": 6,
+          "known_correct": 0
+        },
+        "popsign:4a.8036": {
+          "known_samples": 6,
+          "known_correct": 0
+        },
+        "popsign:4a.8037": {
+          "known_samples": 6,
+          "known_correct": 0
+        },
+        "popsign:4a.8038": {
+          "known_samples": 6,
+          "known_correct": 0
+        },
+        "popsign:4a.8039": {
+          "known_samples": 6,
+          "known_correct": 0
+        }
+      }
+    }
+  },
+  "selection_sha256": "9335cee3df6e706653d355881b523735c77cee06b52096d471b3ec02d34e848c",
+  "manifest_sha256": "912dc01de410ec54f31f0662acdde5df8707e64a18a601d2a88c3b3500c20de7",
+  "fixture_only": false,
+  "data_purpose": "research",
+  "sources": {
+    "isl500": {
+      "url": "https://huggingface.co/datasets/ISL500/ISL-DATA",
+      "license": "Research and academic use only; commercial permission required",
+      "license_evidence": "https://huggingface.co/datasets/ISL500/ISL-DATA/blob/bf1fc5a65ce5ccccdd25eba01f55558db2ccbf32/README.md",
+      "license_reviewed": true,
+      "training_allowed": true,
+      "commercial_allowed": false
+    },
+    "popsign-v1": {
+      "url": "https://signdata.cc.gatech.edu/view/datasets/popsign_v1_0/index.html",
+      "license": "CC BY 4.0",
+      "license_evidence": "https://signdata.cc.gatech.edu/view/datasets/popsign_v1_0/index.html",
+      "license_reviewed": true,
+      "training_allowed": true,
+      "commercial_allowed": true
+    }
+  },
+  "data_limitations": [
+    "Small research pilot: two ISL and three ASL candidate signs, not whole-language support",
+    "ISL500 restricts use to research/academic purposes; this also restricts the shared base and ASL adapter trained with it",
+    "ISL final test has only six known-sign examples from three people; results cannot establish broad reliability",
+    "Other recordings of the publisher test signers were used in earlier app development. These new recordings are untouched; this is not a wholly new participant cohort.",
+    "Signer IDs are publisher assertions. Cross-publisher participant identity has not been independently verified; sources use separate language cohorts",
+    "No Deaf-signer label review or phone testing has been performed"
+  ],
+  "prediction_sha256": {
+    "asl-fresh-0053.json": "6bee633a04bdc57b215fcf3e12b3def30cd3b618dafa455a88849b66650bce1b",
+    "asl-fresh-0054.json": "7e5e844e6aac993ac9ebf255fd5882b1d3730dcbc4350b7642a6deb75d290063",
+    "asl-fresh-0055.json": "ca1f52944fb50f97e1a39f4f29a641e8a0e36107dfda0cf39f48208527fc7a8c",
+    "asl-fresh-0056.json": "da707fd919f0c9024c01418c8641b0c9f13d827c2e0d248c3d5a6b952d9635a9",
+    "asl-fresh-0057.json": "6687f8bf67bbed58c79bfdd8e279e1ac9c72e248c48b934b1ea9af68a186cf2d",
+    "asl-fresh-0058.json": "d3a97c850e4c355d0380c33aa6e9585c60fc4385244df662789fa12b8ea7272f",
+    "asl-fresh-0059.json": "81d26e25cf1d96280896e805a6a1e5a0bb26009ebae402703575072fd16f3306",
+    "asl-fresh-0060.json": "b595cf9339979660729c97d5f03482098f47fff164ea683362069042a03ad4fa",
+    "asl-fresh-0061.json": "d37b202a2dfef53d5b010b7bcc38fbe4f7700c985df6bd5f28e3a5ffa2e988f1",
+    "asl-fresh-0062.json": "206de7c419f785f97e8065b7b62318d6f876db6dc86fe981c3ca9b293ba51ce1",
+    "asl-fresh-0063.json": "915dce0cdfed8dc58661980690233c30dedaf5418b025e1b286dae8c3fcde8f5",
+    "asl-fresh-0064.json": "6759b606a32df1038ddcec8580f596630980778de4c855aa97df2cd1f179f539",
+    "asl-fresh-0065.json": "61acc48b9d091f151daec07ea2262ea9d03dc1e782d424d4ea1298761e353224",
+    "asl-fresh-0066.json": "0e01baa841cd16cbb9212b53f5401c0d53bfc8ddf72dcd6e8f046543ffd9ee91",
+    "asl-fresh-0067.json": "143f60ec87bfe5a3d99ca746695a52e9be50ce9a12beb121cbbdd82c630fd8dd",
+    "asl-fresh-0068.json": "3fe2c2faa2d83e317c5551eeeb9ccf617364e9f2c658ae4926ea7c3b450e22ef",
+    "asl-fresh-0069.json": "f9400a7643f591837a1e59f169f1ec537fb2524d6826980729669ded3b9174fb",
+    "asl-fresh-0070.json": "4f5441a22d2352fb5cb6ffccd96d96688723ec1b03ed35ac2ac62ac00a6f95bf",
+    "asl-fresh-0071.json": "5eac835712eb1d24d611e8dd448ee3e15b01b5a3288555e70a989b59e10a2745",
+    "asl-fresh-0072.json": "0cec9b06d37b25bd2173cd5b337000aaedd517db888eb504d06ee0892c7703e5",
+    "asl-fresh-0073.json": "f6cac79c0d2a7c0cec394c2e3324176a82b81a412cf30381372ebdab68ebe62a",
+    "asl-fresh-0074.json": "6d62ac66199a24279f820bbca385e839b8616a798ec919d700e9573d14662ef2",
+    "asl-fresh-0075.json": "41f8b6bc16b9535a2c1659d4b0ef62868f8ce999899bbc2483cd942df8253593",
+    "asl-fresh-0076.json": "8df4f1dddbf149449b07768a17338b2cd383f82b953510fa65cdaa3ac166fad3",
+    "asl-fresh-0077.json": "efd976a564ed688b8a49a0af1dd37e2c8c561471ba17739c2312c0b5d2f08f65",
+    "asl-fresh-0078.json": "41eb2ad9126bf3fbc9563d9f2450a94e54841e31c44b6a730fbd8a2fb427196c",
+    "asl-fresh-0079.json": "3f9bc234f48e7b144b761aebbee06d60a5578da53d78bc558c800532b3f72050",
+    "asl-fresh-0080.json": "38c2b4dd9392fdcd644c7936f198cebd5042c9c794a07f277db2eae317e42e0b",
+    "asl-fresh-0081.json": "2383c0fc45b6adc1d27d5ead4bf0dcad9ff8a5db0c69de11c45d2bd9bc51eb5b",
+    "asl-fresh-0082.json": "502fca0fcdc4f54deba75c6cfb2ce1a5359353244fcb8a8e3025a388cd4c67ad",
+    "asl-fresh-0083.json": "9eee2d839999ceef93c94b28e89ab929a67e44cf686b3c91da81c24959674dd7",
+    "asl-fresh-0084.json": "58a5a843663ec0de78ee9183e64a812cc73068c21ec6b6a101c089556ab3b889",
+    "asl-fresh-0085.json": "1b66e614c051c3354e6cabcc02e94b703ef8cc379beba2a016af2fbd4e1db244",
+    "asl-fresh-0086.json": "f6b306fe51f247848294c3f269439bf6a9f150f28315dcee1d2556694b72af12",
+    "asl-fresh-0087.json": "4b3d5a7d2651a677c70c2620b92c0df426ccc3e7ee0d17c0e58fce0e70103a0e",
+    "asl-fresh-0088.json": "1c94bea0cebeda05dd46efd0b09599acecdb7f016ed7574401c34654c594607f",
+    "asl-fresh-0089.json": "fcb85578b8d912fe7f9fd0b4486098a4406c488305a9126ec7f15ed06b07b2f0",
+    "asl-fresh-0090.json": "ceccb09e4dadb5776176e0c99c32b195e685b986656a1748e9afb4bfe2e18006",
+    "asl-fresh-0091.json": "5537226a0d7acca474bad673f1e14f0244b7ece3ef0fc39594f67b18f51f4de0",
+    "asl-fresh-0092.json": "4daf98db5f5479ec044633f4be98c651b6e0c0ccff7aad7882a8de60a4f86823",
+    "asl-fresh-0093.json": "37283a69e013422b2f1b9d33e40dbce58abc6636812b1f714bb710c1250afd1a",
+    "asl-fresh-0094.json": "33de0edf43c15d06ebfa183338f17857b1e3b1cc2536aedae2535c457fa95eae",
+    "asl-fresh-0095.json": "c2681e288795639f80889f82195ea079698e9ee9d4756bc6d344711eed9cc6c1",
+    "asl-fresh-0096.json": "fda8fc5dbc77c740a6fdbe348e6466525255ba37ebd1e52b548711a9e58661e9",
+    "asl-fresh-0097.json": "9f2d2a3a19bdb464e88f547cf6352c9c2b24e7736c82570846031e8455da0a54",
+    "asl-fresh-0098.json": "e1138d421e795009d9f51af477de8d26a6d5c23736cbdfbc07083120387fd300",
+    "asl-fresh-0099.json": "d8bab5b1bca4a002516590eeb832b1bf341303b3604adfd77c97e793cc7be91c",
+    "asl-fresh-0100.json": "c3ad78fcf72a9768e2260528539e8bb14eb9dad9e727e011d9b5434bb548a2bb",
+    "asl-fresh-0101.json": "46bde8e92216b651952b81dc47126d4330501f7444e68893836885eda8c3c184",
+    "asl-fresh-0102.json": "365df2b6b86728ab846602123dcdbbcc58060c42987741603d4e31e2776b09d7",
+    "asl-fresh-0103.json": "64fa5bba443969b518f923623454c564ce94ee24caead62a5682f3539bc60bda",
+    "asl-fresh-0104.json": "3755dd9d53555897d21a60f2d27b995b1c889c2fd10a6af0ac1d1c8521e75b47",
+    "asl-fresh-0105.json": "10e687ab4badb85e93deb20e96d44fc478fc82bf99d1efd3fef4586b4a31f8f5",
+    "asl-fresh-0106.json": "419dc1d921e3100eea0cef4492e4e6d1611eaf32089ec4175fecf7dc604549ac",
+    "asl-fresh-0107.json": "536f6f9f4f69d55fe6c14586f272fcb76d8c3e43aa2a82846a3defee7df354cf",
+    "asl-fresh-0108.json": "8c68d7469f35c83995a3641dac431418db6e7c78a8b8ef585fd55ae6b6ddcbb4",
+    "asl-fresh-0109.json": "e723f66b6eba9ec2678e40e86fb9ba0f106ef21b67a893451b89595b13a0958d",
+    "asl-fresh-0110.json": "2d6f753359ae9e0a646780f9e584e01bb64fe736c38c2bf3162ee871c481fe3e",
+    "asl-fresh-0111.json": "44c8baabe77147dcd293dfb96da70c40bb29058dc48dbfb6e5498d8d2a40dc0c",
+    "asl-fresh-0112.json": "116eb96ec677b79ceb8176e3b5400e5c47795012987a21af12747dd79e1ded6a",
+    "asl-fresh-0113.json": "8254d8b57ebd250484d85296603102a71f63826803165a229e2df32dca850c53",
+    "asl-fresh-0114.json": "c7090a49838b381d21d65d0caae751ffe43b5f08788a4fdc3d8b11f36a59463c",
+    "asl-fresh-0115.json": "4a8353a862cb61fa193c5236aa9c4e4e914b69be6b3b763ff68256606f980d98",
+    "asl-fresh-0116.json": "9f1fd53c9608f360b779414e79b380507aad82b836ceed0b7081a1ea65d07494",
+    "asl-fresh-0117.json": "94bfc07490082bf9ff31a43e516ab12cec9a1f79bce8e834bd09fb5d68eefba0",
+    "asl-fresh-0118.json": "3895243cf0fb840d760bca59f10f614d64de4815da61d334f8c69786613ef95c",
+    "asl-fresh-0119.json": "3e73d36daa3d2305e8b89ca8a2daed5f6a60925e44b72ffe3f0ded30f50fd458",
+    "asl-fresh-0120.json": "a52b7e16ecd9bec11955992c56a1159528020631678ee1701c852fdbb01c36b9",
+    "asl-fresh-0121.json": "b4d1682c9d226f14b18d51e39fa253928ece759ad36cb94084b76c2ec1c90842",
+    "asl-fresh-0122.json": "608de1da2038a96fd7f1a4e84266d5ebbc11e642a3942ee720ea0240cd467179",
+    "asl-fresh-0123.json": "81fd47d3d24372bad888529efc30dcdc4750717bdaa3dd35b8122fd8708cc7fa",
+    "asl-fresh-0124.json": "10594d3394edebb3cbb81b0504b369822c09daa4c0808715a02cd4a47e2c430e",
+    "asl-fresh-0125.json": "418dec94b3b54d204c22520f4268c8aab9b4ed06340b3a1e2427555366376e1f",
+    "asl-fresh-0126.json": "ee876b66a185823224a8f0aef8c685c8d7b7c6f11edc2ebb24037c645129dbcf",
+    "asl-fresh-0127.json": "92baf031776ebba9ecec43510ccff81c80b3b46a838f551b193fcd7d51a36ad7",
+    "asl-fresh-0128.json": "d1860247dbb3fa07d53f2c42fd6038b051dd4164a72aa2ef2c488551170e03b3",
+    "asl-fresh-0129.json": "ed371a215048b3ef9158a2319dc2ef4fc6b836eb80432b2ca314e8e90aee9337",
+    "asl-fresh-0130.json": "23a89b19f4369762108577cfb1e57b3f703571e27e74657bcff9d39b6fce1cf8",
+    "isl-public-0048.json": "1465f581a5243613be3f255687e024dfd882015c5225651b3c8bc43caa272e7f",
+    "isl-public-0049.json": "e0de241157345f690ca062441604d1f8d2fc7d4256cc92928ef65905cac185c6",
+    "isl-public-0050.json": "8d210a3dddd2ab43d6549f191570c42860668667e3c3a475d37f717b95729062",
+    "isl-public-0051.json": "bd325962b0add976dbe18e5dc11238cf3d17edb183c1d2e3eb24561d416b61b2",
+    "isl-public-0052.json": "26d17ea95e24ab4b135e4ac1fda73df0801617a18799cefd2d005a510bdb0d37",
+    "isl-public-0053.json": "aa7ed9fcb16affa5164fe1b23c406862b480b4cba2de9325a8c8fadb26d7ece1",
+    "isl-public-0054.json": "d9bf707e59b0f630e095d9ec2b266d4c5dd3ffa4cb513435bf0b3c0be6eeecfa",
+    "isl-public-0055.json": "3940b29e1d2d7ae4d4235ccc8ab3e340ef6c7ff5aafb4ead894f518c67f42e75",
+    "isl-public-0056.json": "ff934898151f67126e5e4220b631bb63f70dedb32672e34ab0ad28cbf9ae51fe",
+    "isl-public-0057.json": "9d580fea289a6eac437000302574706e5b6e65eec96a65edbb1e6d34a3692cf4",
+    "isl-public-0058.json": "edd4aa8715f19ebc8b85e32a98a3d4148eb13e17de0e9e91ecdc7042f0c1bb75",
+    "isl-public-0059.json": "6939390a0645b64d666e9f9a29ecfe0de4ef699da1cb4848efbd45c83d0f3735"
+  },
+  "app_activation": "Requires Step 4 app tests and reviewed release; no models activated"
+}

@@ -1,0 +1,128 @@
+{
+  "step": 3,
+  "status": "TRAINING_REMEDIATION_IMPLEMENTED",
+  "survey": "datasets/survey-2026-12-04.json",
+  "language_count": 20,
+  "code_changes_this_step": true,
+  "training_rounds_completed": 2,
+  "passed_languages": [],
+  "rules": {
+    "first_languages": [
+      "isl",
+      "asl"
+    ],
+    "pass_top1": 0.85,
+    "maximum_rounds_per_language": 5,
+    "stop_if_improvement_under": "One percentage point (absolute top-1 gain < 0.01), for the Step 3 controller",
+    "test_policy": "Lock signer-disjoint final test before round 1. All model selection uses validation. Never delete hard examples, lower pass mark or edit locked test data.",
+    "activation": "Only PASSED models enabled under new release policy. Mark beta until verified by Deaf signers.",
+    "approval_required_for": [
+      "step_4",
+      "spending money",
+      "paid compute",
+      "deployment",
+      "file deletion"
+    ]
+  },
+  "step_1_approved": true,
+  "data_inventory": ".local/step2-data-inventory.json",
+  "instructions": "ml/README.md",
+  "real_training_started": true,
+  "verification": "ml/step3-verification.json",
+  "step_2_implementation": "IMPLEMENTED_AND_SOFTWARE_TESTED",
+  "step_2_real_training": "SHARED_GRU_AND_TCN_TRAINED",
+  "next_action": "Review the draft new-study plan and acquire qualifying fresh final evidence before another real training study.",
+  "language_results": {
+    "isl": {
+      "status": "FAILED",
+      "top1": 0.0,
+      "top5": 1.0,
+      "confusion_matrix": [
+        [
+          6,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0
+        ]
+      ],
+      "supported_signs": [],
+      "enabled": false,
+      "scope": "Small research pilot; not release certification",
+      "release_status": "NOT TESTED"
+    },
+    "asl": {
+      "status": "FAILED",
+      "top1": 0.0,
+      "top5": 0.9791666666666666,
+      "confusion_matrix": [
+        [
+          30,
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          0,
+          0,
+          0
+        ]
+      ],
+      "supported_signs": [],
+      "enabled": false,
+      "scope": "Small research pilot; not release certification",
+      "release_status": "NOT TESTED"
+    }
+  },
+  "step_3_approved": true,
+  "step_3_implementation": "IMPLEMENTED_AND_SOFTWARE_TESTED",
+  "step_3_real_training": "FINAL_SCORING_COMPLETE",
+  "data_review": "datasets/multilingual/data-review-step3.json",
+  "user_reports_dataset_or_signer_map_available": false,
+  "user_dataset_path": null,
+  "pending_input": null,
+  "public_pilot": ".local/public-pilot-v1/manifest.json",
+  "updated_date": "2026-12-08",
+  "prepared_development_clips": 225,
+  "required_development_clips": 225,
+  "test_feature_files": 0,
+  "public_pilot_experiment": "C:\\Users\\Nikhil Jadhav\\OneDrive\\Documents\\ChatGPT\\Gesture Vocalizer\\.local\\public-pilot-v1\\rounds",
+  "rounds_per_language": {
+    "isl": 2,
+    "asl": 2
+  },
+  "pilot_report": "ml/public-pilot-report.json",
+  "pilot_passed_languages": [],
+  "diagnosis": "ml/public-pilot-diagnosis.json",
+  "diagnosis_checks": {
+    "development_clips": 225,
+    "test_inference_calls": 0,
+    "training_runs": 0,
+    "protected_artifacts_unchanged": true,
+    "guarded_repeat_identical": true
+  },
+  "future_training_policy": "balanced-validation-v2",
+  "new_real_training_runs": 0,
+  "next_study_plan": "ml/next-study-plan.json"
+}

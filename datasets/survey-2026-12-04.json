@@ -1,0 +1,358 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-04",
+  "step": 1,
+  "status": "AWAITING_USER_APPROVAL",
+  "scope": "20 languages with identified resources. Expansion toward 100 remains future survey work.",
+  "definitions": {
+    "READY": "Candidate suitable for acquisition and experimental preparation on published documentation. Import, signer and license-file audits are still required. Does not indicate an accuracy pass.",
+    "LIMITED DATA": "A real resource exists, but rights, access, annotation, signer identity, version, or task suitability requires resolution.",
+    "NO DATA": "No qualifying real resource identified in a documented search. No rows assigned this status in this survey.",
+    "unknown": "null means not verified; it is not zero.",
+    "samples": "Units are stated explicitly for continuous corpora; source counts are not downloaded-file counts."
+  },
+  "code_review": {
+    "method": "MediaPipe Holistic produces 95 normalized 2D hand/body/face features. Twelve-step resampled sequences are compared to stored examples with weighted shape, wrist, presence, face and motion distances. Mirrored matching, rejection templates, class thresholds and repeated confirmations decide acceptance.",
+    "architecture": "React/TypeScript browser frontend and local Python/FastAPI inference. Language IDs hard-coded as isl/asl. Hash-validated bundles contain templates, label maps and evaluation. Personal gestures use separate local template matching and SQLite.",
+    "gaps": "No learned GRU/TCN/Transformer or phone runtime. Existing ISL groups are not independently verified signer IDs. Existing test data has informed past development and cannot be claimed as an untouched final test."
+  },
+  "languages": [
+    {
+      "language": "Indian",
+      "dataset": "INCLUDE",
+      "signs": 263,
+      "samples": 4287,
+      "signers": "7 reported; current local participant IDs unverified",
+      "license": "CC BY 4.0 recorded in project; upstream reconfirmation blocked",
+      "readiness": "LIMITED DATA",
+      "limitations": "Published full-dataset counts require primary-source reconfirmation. Existing local subset uses recording groups, insufficient to certify unseen people.",
+      "sources": [
+        "https://zenodo.org/records/4010759",
+        "https://signdata.cc.gatech.edu/res/doc/popsign_v1_0/popsign_v1_0_supplemental.pdf"
+      ],
+      "verification_status": "NOT TESTED",
+      "accuracy": null
+    },
+    {
+      "language": "American",
+      "dataset": "PopSign v1.0",
+      "signs": 250,
+      "samples": 200686,
+      "signers": 47,
+      "license": "CC BY 4.0",
+      "readiness": "READY",
+      "limitations": "165198 game videos within total. Smartphone one-handed collection. Candidate for import and signer audit, accuracy untested.",
+      "sources": [
+        "https://signdata.cc.gatech.edu/view/datasets/popsign_v1_0/index.html"
+      ],
+      "verification_status": "NOT TESTED",
+      "accuracy": null
+    },
+    {
+      "language": "Turkish",
+      "dataset": "AUTSL",
+      "signs": 226,
+      "samples": 38336,
+      "signers": 43,
+      "license": "Academic/research only; commercial use prohibited",
+      "readiness": "LIMITED DATA",
+      "limitations": "Restricted purpose. Published signer-independent split exists; access must be checked.",
+      "sources": [
+        "https://cvml.ankara.edu.tr/datasets/"
+      ],
+      "verification_status": "NOT TESTED",
+      "accuracy": null
+    },
+    {
+      "language": "Argentine",
+      "dataset": "LSA64",
+      "signs": 64,
+      "samples": 3200,
+      "signers": "10 positions; one participant replaced between sessions",
+      "license": "CC BY-NC-SA 4.0; commercial use prohibited",
+      "readiness": "LIMITED DATA",
+      "limitations": "Non-expert participants wearing colored gloves. Participant replacement matters to split audit.",
+      "sources": [
+        "https://facundoq.github.io/datasets/lsa64/"
+      ],
+      "verification_status": "NOT TESTED",
+      "accuracy": null
+    },
+    {
+      "language": "Russian",
+      "dataset": "Slovo",
+      "signs": 1000,
+      "samples": 20400,
+      "signers": 194,
+      "license": "Custom variant of CC BY-SA 4.0; full terms review pending",
+      "readiness": "LIMITED DATA",
+      "limitations": "Publisher counts used. README also says 20 samples/class, inconsistent with 20400 total. Audit downloaded manifest.",
+      "sources": [
+        "https://github.com/hukenovs/slovo",
+        "https://github.com/hukenovs/slovo/blob/main/license/en_us.pdf"
+      ],
+      "verification_status": "NOT TESTED",
+      "accuracy": null
+    },
+    {
+      "language": "Greek",
+      "dataset": "GSL",
+      "signs": 310,
+      "samples": 40785,
+      "signers": 7,
+      "license": "CC BY 4.0",
+      "readiness": "READY",
+      "limitations": "Count is isolated gloss instances. Also 10290 sentence videos. Published split totals differ from headline count. Reconcile manifest and create separate signer groups for train, validation and test.",
+      "sources": [
+        "https://zenodo.org/records/4756317"
+      ],
+      "verification_status": "NOT TESTED",
+      "accuracy": null
+    },
+    {
+      "language": "French Belgian",
+      "dataset": "LSFB-ISOL (2021)",
+      "signs": 395,
+      "samples": 47551,
+      "signers": 85,
+      "license": "CC BY-NC-SA 4.0",
+      "readiness": "LIMITED DATA",
+      "limitations": "Version-specific published counts. Current loader defaults differ, so pin release. Noncommercial restriction.",
+      "sources": [
+        "https://researchportal.unamur.be/files/54470354/fink2021.pdf",
+        "https://pypi.org/project/lsfb-dataset/2.0.1/",
+        "https://lsfb-team.github.io/lsfb-dataset/"
+      ],
+      "verification_status": "NOT TESTED",
+      "accuracy": null
+    },
+    {
+      "language": "British",
+      "dataset": "BOBSL v1.4",
+      "signs": null,
+      "samples": "about 1.2 million subtitle-aligned sentences",
+      "signers": 37,
+      "license": "BBC agreement; excludes commercial organisations and independent researchers",
+      "readiness": "LIMITED DATA",
+      "limitations": "1447 hours. 77K is English text vocabulary, not number of distinct BSL signs. Manual isolated-sign annotation subset exists.",
+      "sources": [
+        "https://www.robots.ox.ac.uk/~vgg/data/bobsl/"
+      ],
+      "verification_status": "NOT TESTED",
+      "accuracy": null
+    },
+    {
+      "language": "German",
+      "dataset": "DGS Corpus",
+      "signs": null,
+      "samples": "560 recorded hours; 657000 annotated tokens",
+      "signers": 330,
+      "license": "Custom DGS Corpus license; further data requires agreement",
+      "readiness": "LIMITED DATA",
+      "limitations": "Full corpus counts. Public portion described as 50 hours. Isolated-class count not established.",
+      "sources": [
+        "https://www.sign-lang.uni-hamburg.de/lr/compendium/corpus/dgscorpus.html",
+        "https://www.sign-lang.uni-hamburg.de/meinedgs/ling/license_en.html"
+      ],
+      "verification_status": "NOT TESTED",
+      "accuracy": null
+    },
+    {
+      "language": "Chinese",
+      "dataset": "CSL-Daily",
+      "signs": null,
+      "samples": null,
+      "signers": null,
+      "license": "Research-only release to universities/research institutes; signed staff agreement",
+      "readiness": "LIMITED DATA",
+      "limitations": "Continuous signing with gloss annotations. Numerical counts not verified against original paper in this audit.",
+      "sources": [
+        "https://ustc-slr.github.io/datasets/2021_csl_daily/"
+      ],
+      "verification_status": "NOT TESTED",
+      "accuracy": null
+    },
+    {
+      "language": "Spanish",
+      "dataset": "SWL-LSE",
+      "signs": 300,
+      "samples": 8000,
+      "signers": 124,
+      "license": "CC BY 4.0",
+      "readiness": "READY",
+      "limitations": "Released examples are MediaPipe skeleton sequences. Only 300 reference RGB clips are shared. Publisher reports signer-independent split; audit mapping before training.",
+      "sources": [
+        "https://zenodo.org/records/13691887",
+        "https://www.mdpi.com/2227-7080/12/10/205"
+      ],
+      "verification_status": "NOT TESTED",
+      "accuracy": null
+    },
+    {
+      "language": "Korean",
+      "dataset": "KETI",
+      "signs": "419 words plus 105 sentences",
+      "samples": 14672,
+      "signers": 14,
+      "license": "Dataset license not verified",
+      "readiness": "LIMITED DATA",
+      "limitations": "Front and side views must stay together. The paper's open-access license does not establish the dataset license.",
+      "sources": [
+        "https://www.mdpi.com/2076-3417/9/13/2683"
+      ],
+      "verification_status": "NOT TESTED",
+      "accuracy": null
+    },
+    {
+      "language": "Japanese",
+      "dataset": "JSL Colloquial Corpus",
+      "signs": null,
+      "samples": "140 conversation clips / 40 hours",
+      "signers": 120,
+      "license": "Custom corpus license; partly restricted access",
+      "readiness": "LIMITED DATA",
+      "limitations": "27371 annotated tokens are occurrences, not vocabulary size. Isolated-word labels require preparation.",
+      "sources": [
+        "https://www.sign-lang.uni-hamburg.de/lr/compendium/corpus/jslcolloquial.html"
+      ],
+      "verification_status": "NOT TESTED",
+      "accuracy": null
+    },
+    {
+      "language": "Slovene",
+      "dataset": "SIGNOR",
+      "signs": "1976 annotated types",
+      "samples": "30335 tokens / 40 hours",
+      "signers": 80,
+      "license": "Not specified in consulted catalogue",
+      "readiness": "LIMITED DATA",
+      "limitations": "Corpus documented but catalogue reports public site temporarily unavailable. Access and reuse rights need confirmation.",
+      "sources": [
+        "https://www.sign-lang.uni-hamburg.de/lr/compendium/corpus/signorcorpus.html"
+      ],
+      "verification_status": "NOT TESTED",
+      "accuracy": null
+    },
+    {
+      "language": "French",
+      "dataset": "MEDIAPI-SKEL v2",
+      "signs": null,
+      "samples": "368 subtitled videos / 27 hours",
+      "signers": ">100",
+      "license": "CC BY-NC 4.0 plus research/teaching and redistribution conditions",
+      "readiness": "LIMITED DATA",
+      "limitations": "Skeleton/subtitle corpus. Original video requires separate agreement. Subtitle vocabulary does not establish sign classes.",
+      "sources": [
+        "https://www.sign-lang.uni-hamburg.de/lr/compendium/corpus/mediapiskel.html"
+      ],
+      "verification_status": "NOT TESTED",
+      "accuracy": null
+    },
+    {
+      "language": "Netherlands",
+      "dataset": "Corpus NGT",
+      "signs": "3300 annotated types",
+      "samples": "150000 tokens / 72 hours",
+      "signers": "100 catalogue; university page reports 92",
+      "license": "Videos CC BY-NC-SA 3.0 NL; annotations CC BY-NC-SA 4.0",
+      "readiness": "LIMITED DATA",
+      "limitations": "Participant-count discrepancy requires release-specific reconciliation. Some material restricted.",
+      "sources": [
+        "https://www.sign-lang.uni-hamburg.de/lr/compendium/corpus/corpusngt.html",
+        "https://www.ru.nl/en/departments/centre-for-language-studies/sign-language-linguistics"
+      ],
+      "verification_status": "NOT TESTED",
+      "accuracy": null
+    },
+    {
+      "language": "Flemish",
+      "dataset": "Corpus VGT",
+      "signs": null,
+      "samples": "140 recorded hours",
+      "signers": 120,
+      "license": "CC BY-NC-SA 3.0",
+      "readiness": "LIMITED DATA",
+      "limitations": "Full annotations and metadata require researcher registration. Isolated class/sample counts not established.",
+      "sources": [
+        "https://www.sign-lang.uni-hamburg.de/lr/compendium/corpus/corpusvgt.html"
+      ],
+      "verification_status": "NOT TESTED",
+      "accuracy": null
+    },
+    {
+      "language": "Swedish",
+      "dataset": "Swedish Sign Language Corpus",
+      "signs": "18800 annotated types",
+      "samples": "190000 tokens / 24 hours",
+      "signers": 42,
+      "license": "CC BY-NC-SA; version unspecified",
+      "readiness": "LIMITED DATA",
+      "limitations": "Corpus annotation types are not a validated isolated classification vocabulary.",
+      "sources": [
+        "https://www.sign-lang.uni-hamburg.de/lr/compendium/corpus/sslcorpus.html"
+      ],
+      "verification_status": "NOT TESTED",
+      "accuracy": null
+    },
+    {
+      "language": "Finnish",
+      "dataset": "CFinSL",
+      "signs": null,
+      "samples": "91 hours / 107000 tokens across both included languages",
+      "signers": "92 Finnish; 12 Finland-Swedish",
+      "license": "CC BY-NC-SA 4.0",
+      "readiness": "LIMITED DATA",
+      "limitations": "Totals combine Finnish and Finland-Swedish. Finnish-only sample and class counts not reported in consulted source.",
+      "sources": [
+        "https://www.sign-lang.uni-hamburg.de/lr/compendium/corpus/cfinsl.html"
+      ],
+      "verification_status": "NOT TESTED",
+      "accuracy": null
+    },
+    {
+      "language": "Australian (Auslan)",
+      "dataset": "Auslan Corpus",
+      "signs": null,
+      "samples": "1700 clips / 300 recorded hours",
+      "signers": 100,
+      "license": "Not specified in consulted catalogue; archive access restrictions",
+      "readiness": "LIMITED DATA",
+      "limitations": "Long conversations with partial annotation. Reuse permission and isolated labels need confirmation.",
+      "sources": [
+        "https://www.sign-lang.uni-hamburg.de/lr/compendium/corpus/auslancorpus.html"
+      ],
+      "verification_status": "NOT TESTED",
+      "accuracy": null
+    }
+  ],
+  "additional_asl_sources": [
+    {
+      "dataset": "WLASL",
+      "sources": [
+        "https://github.com/dxli94/WLASL"
+      ],
+      "license": "C-UDA and explicit prohibition of commercial use",
+      "signs": 2000,
+      "samples": null,
+      "signers": null,
+      "note": "Counts of downloadable samples and signer-disjoint split require manifest audit. Excluded from a broadly distributable commercial training pool under current terms."
+    },
+    {
+      "dataset": "Google Isolated Sign Language Recognition",
+      "sources": [
+        "https://www.kaggle.com/competitions/asl-signs/rules",
+        "https://www.kaggle.com/competitions/asl-signs/data"
+      ],
+      "license": "CC BY 4.0 plus competition access/use terms. Commercial use permitted by rules; redistribution restrictions also appear.",
+      "signs": null,
+      "samples": null,
+      "signers": null,
+      "note": "Login and rules acceptance required. Counts not verified from downloaded release. Related PopSign data must be deduplicated by participant and source recording."
+    }
+  ],
+  "next_step": {
+    "requires_approval": true,
+    "number": 2,
+    "description": "Build reusable extraction, signer-split manifests and multilingual training pipeline starting with ISL and ASL. Resolve ISL signer identities and fresh locked test data before claiming an unseen-signer result."
+  }
+}
