@@ -1,0 +1,21 @@
+{
+  "language": "isl",
+  "source": "AI4Bharat INCLUDE (Sridhar, Ganesan, Kumar and Khapra, 2020). Normalized copies from the Angirekula/isl-isolated-40words collection, revision 7bdd9f3664fda0290009c5e75a9339607325b958. DOI 10.5281/zenodo.4010759.",
+  "terms": "INCLUDE recordings and adapted practice clips are licensed under CC BY 4.0. See datasets/isl/ATTRIBUTION.md.",
+  "entries": [
+    {
+      "id": "hello",
+      "en": "Hello",
+      "hi": "नमस्ते",
+      "practice": "Face the camera. Raise your signing hand beside your forehead, make the greeting shown in the clip, then lower your hand.",
+      "reference": "/references/isl/hello.webm"
+    },
+    {
+      "id": "thank-you",
+      "en": "Thank you",
+      "hi": "धन्यवाद",
+      "practice": "Raise both hands toward your chin and carry them forward together. Follow the handshape and timing in the reference clip.",
+      "reference": "/references/isl/thank-you.webm"
+    }
+  ]
+}

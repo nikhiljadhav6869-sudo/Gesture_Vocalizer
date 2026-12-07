@@ -1,0 +1,17 @@
+.venv/
+.runtime/
+node_modules/
+frontend/dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.env
+.env.*
+!.env.example
+*.sqlite3
+*.sqlite3-*
+*.log
+.local/
+datasets/*/clips/
+datasets/*/features/

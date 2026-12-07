@@ -1,0 +1,199 @@
+"""Language-scoped temporal nearest-example classifier and validated model bundles."""
+
+from functools import lru_cache
+from pathlib import Path
+import hashlib
+import io
+import json
+import zipfile
+
+import numpy as np
+from .features import (
+    CONFIG,
+    DIM,
+    HAND,
+    STEPS,
+    SIGNING_HEIGHT,
+    index_handshape,
+    reflect,
+    sequence,
+    signing_space,
+)
+
+ROOT = Path(__file__).resolve().parents[1]
+LANGUAGES = {"isl": "Indian Sign Language", "asl": "American Sign Language"}
+NEGATIVES = {"__unknown__", "__idle__"}
+CONTRAST = "__contrast__"
+
+
+def catalog(lang):
+    path = ROOT / "models" / lang / "catalog.json"
+    return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
+def distances(query, examples):
+    def compare(candidate):
+        delta = np.abs(examples - candidate)
+        shape = (
+            delta[:, :, 3:HAND].mean(axis=2)
+            + delta[:, :, HAND + 3 : HAND * 2].mean(axis=2)
+        ) / 2
+        wrist = delta[:, :, [1, 2, HAND + 1, HAND + 2]].mean(axis=2)
+        presence = delta[:, :, [0, HAND]].mean(axis=2)
+        face = delta[:, :, -5:].mean(axis=2)
+        motion = np.abs(
+            np.diff(examples[:, :, [1, 2, HAND + 1, HAND + 2]], axis=1)
+            - np.diff(candidate[:, [1, 2, HAND + 1, HAND + 2]], axis=0)
+        ).mean(axis=(1, 2))
+        return (0.44 * shape + 0.29 * wrist + 0.24 * presence + 0.03 * face).mean(
+            axis=1
+        ) + 0.12 * motion
+
+    return np.minimum(compare(query), compare(reflect(query)))
+
+
+def ranked(frames, examples, ids, veto_ratio=0.0, index_minimum=None):
+    query = sequence(frames)
+    if query is None:
+        return None, 99.0, 0.0
+    scores = distances(query, examples)
+    order = sorted(
+        (float(scores[ids == label].min()), str(label))
+        for label in np.unique(ids)
+        if label != CONTRAST
+    )
+    best, label = order[0]
+    margin = order[1][0] - best if len(order) > 1 else 9.0
+    if veto_ratio and scores[ids == CONTRAST].min(initial=np.inf) < best * veto_ratio:
+        return None, best, margin
+    if label == "shhh" and index_minimum is not None:
+        shape = index_handshape(frames[-4:])
+        if np.count_nonzero(np.all(shape >= index_minimum, axis=1)) < 2:
+            return None, best, margin
+    return None if label in NEGATIVES else label, best, margin
+
+
+def cutoff(value, label):
+    return value.get(label, 0.0) if isinstance(value, dict) else value
+
+
+def classify(frames, model):
+    meta, examples, ids = model
+    label, distance, gap = ranked(
+        signing_space(frames),
+        examples,
+        ids,
+        meta.get("veto_ratio", 0),
+        meta.get("index_minimum"),
+    )
+    accepted = (
+        label is not None
+        and distance <= cutoff(meta["threshold"], label)
+        and gap >= cutoff(meta["margin"], label)
+    )
+    return {"label": label if accepted else None, "distance": round(distance, 4)}
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def read_bundle(path, lang):
+    with zipfile.ZipFile(path) as archive:
+        registry = archive.read("registry.json")
+        meta = json.loads(registry)
+        weights = archive.read("weights.npz")
+        labels_blob = archive.read("labels.json")
+        evaluation = archive.read("evaluation.json")
+    labels = json.loads(labels_blob)
+    if (
+        meta["language"] != lang
+        or meta["version"] not in (1, 2)
+        or meta["preprocessing"] != CONFIG
+        or meta.get("max_wrist_height_below_shoulders") != SIGNING_HEIGHT
+        or any(
+            digest(data) != meta["sha256"][key]
+            for key, data in (
+                ("weights.npz", weights),
+                ("labels.json", labels_blob),
+                ("evaluation.json", evaluation),
+            )
+        )
+        or labels != meta["supported_signs"]
+        or not labels
+        or len(set(labels)) != len(labels)
+        or not set(labels) <= {entry["id"] for entry in catalog(lang)["entries"]}
+    ):
+        raise ValueError(
+            "Bundle language, preprocessing, labels, or file hashes do not match"
+        )
+    with np.load(io.BytesIO(weights), allow_pickle=False) as packed:
+        examples, ids = packed["examples"], packed["ids"]
+    if meta["version"] == 2:
+        minimum = np.asarray(meta.get("index_minimum"), dtype=float)
+        if (
+            lang != "asl"
+            or "shhh" not in labels
+            or minimum.shape != (3,)
+            or not np.isfinite(minimum).all()
+            or not 0 <= minimum[0] <= 1
+            or np.any(np.abs(minimum[1:]) > 8)
+        ):
+            raise ValueError("Invalid Shhh handshape calibration")
+    elif "index_minimum" in meta:
+        raise ValueError("Handshape calibration requires model version 2")
+    for key in ("threshold", "margin"):
+        limits = meta[key]
+        if isinstance(limits, dict) and set(limits) != set(labels):
+            raise ValueError("Calibration label map does not match weights")
+        if any(not (0 <= cutoff(limits, label) < 10) for label in labels):
+            raise ValueError("Invalid rejection threshold")
+    rejection = set(meta.get("rejection_labels", []))
+    if CONTRAST in rejection:
+        ratio = meta.get("veto_ratio")
+        if type(ratio) not in (int, float) or not 0 < ratio <= 1.5:
+            raise ValueError("Invalid rejection ratio")
+        source = meta.get("rejection_corpus")
+        if (
+            not isinstance(source, dict)
+            or source.get("split") != "train"
+            or source.get("language") not in LANGUAGES
+            or source["language"] == lang
+            or not all(
+                isinstance(source.get(key), str) and source[key]
+                for key in ("source", "terms")
+            )
+            or source.get("templates") != np.count_nonzero(ids == CONTRAST)
+        ):
+            raise ValueError("Rejection exemplars do not match the source registry")
+    elif meta.get("veto_ratio", 0) != 0:
+        raise ValueError("Rejection ratio requires matching background weights")
+    if (
+        not rejection <= NEGATIVES | {CONTRAST}
+        or examples.shape != (len(ids), STEPS, DIM)
+        or set(ids.tolist()) != set(labels) | rejection
+        or not np.isfinite(examples).all()
+        or not (1 <= meta["confirmations"] <= 8)
+    ):
+        raise ValueError("Weights do not match the label map or configuration")
+    meta["evaluation"] = json.loads(evaluation)
+    meta["model_id"] = digest(registry)
+    return meta, examples, ids
+
+
+@lru_cache(maxsize=4)
+def cached_bundle(lang, stamp):
+    return read_bundle(ROOT / "models" / lang / "model.gv", lang)
+
+
+def load(lang):
+    path = ROOT / "models" / lang / "model.gv"
+    if not path.exists():
+        return (
+            None,
+            f"Missing models/{lang}/model.gv. Train or install the {lang.upper()} bundle using the README.",
+        )
+    try:
+        return cached_bundle(lang, path.stat().st_mtime_ns), None
+    except (ValueError, KeyError, OSError, TypeError, zipfile.BadZipFile) as exc:
+        return None, f"Model validation failed: {exc}"

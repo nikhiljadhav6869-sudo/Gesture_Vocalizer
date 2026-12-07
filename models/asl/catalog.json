@@ -1,0 +1,10 @@
+{
+  "language": "asl",
+  "source": "PopSign ASL v1.0, Georgia Institute of Technology and Deaf Professional Arts Network. https://signdata.cc.gatech.edu/view/datasets/popsign_v1_0/index.html",
+  "terms": "CC BY 4.0. https://creativecommons.org/licenses/by/4.0/",
+  "entries": [
+    {"id":"book","en":"Book","hi":"किताब","practice":"Practice the one-handed PopSign variant in the clip. Hold a flat hand in front of your chest with fingers together, then rotate the palm upward like a book opening.","reference":"/references/asl/book.webm"},
+    {"id":"drink","en":"Drink","hi":"पीना","practice":"Curve your dominant hand like it is holding a cup. Lift it to your mouth and tilt it toward your lips.","reference":"/references/asl/drink.webm"},
+    {"id":"shhh","en":"Shhh","hi":"चुप","practice":"Raise your index finger upright in front of your lips. Keep the other fingers curled and hold the handshape briefly, following the reference.","reference":"/references/asl/shhh.webm"}
+  ]
+}

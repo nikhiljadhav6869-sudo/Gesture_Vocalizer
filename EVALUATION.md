@@ -1,0 +1,98 @@
+# Gesture Vocalizer verification
+
+The installed ISL model has **2 target signs**. The ASL model has **3 target signs**. Both ran from the same local React/FastAPI application on Windows x64 with an Intel Core i5-13420H CPU, Python 3.12.16, MediaPipe 0.10.21 and Microsoft Edge 158. The measurements below use the bundled models.
+
+## Held-out prerecorded recognition
+
+One trial is one clip. At 8 samples per second, the evaluator applies the signing-space filter, rolling window, class-specific distance and separation thresholds, then the required consecutive matches. The first confirmed prediction is scored. A missed confirmation counts against recall. Precision includes false utterances on negative clips. Small sample sizes and the use of intermediate evaluation results during development limit generalization.
+
+| Language | Sign | Correct / positive clips | Precision | Recall |
+| --- | --- | ---: | ---: | ---: |
+| ISL | Hello | 5 / 6 | 100% | 83.3% |
+| ISL | Thank you, two-handed | 3 / 6 | 100% | 50.0% |
+| ASL | Book, one-handed PopSign variant | 6 / 10 | 100% | 60.0% |
+| ASL | Drink, moving | 5 / 10 | 71.4% | 50.0% |
+| ASL | Shhh, held index finger at the lips | 4 / 6 | 100% | 66.7% |
+
+| Language | Train / validation / test clips | Idle clips activated | Other-sign clips activated | Confusions |
+| --- | ---: | ---: | ---: | --- |
+| ISL | 36 / 11 / 21 | 0 / 3 | 0 / 6 | No incorrect first utterances in this split. Four target clips were missed. |
+| ASL | 62 / 36 / 35 | 0 / 3 | 1 / 6 | One Book became Drink. One unfamiliar-sign control also became Drink. |
+
+ASL splits contain 26 training, 8 validation and 8 test signers with disjoint publisher-assigned IDs. ISL uses six manually matched recording groups across the three source glosses. Three groups are for training, one for validation and two for testing. Repeated takes of a group stay together. The ISL release lacks independently verifiable participant IDs. [ISL grouping notes](datasets/isl/ATTRIBUTION.md)
+
+ISL other-sign controls show Alright, which also has background rejection exemplars from training groups. ASL uses Airplane and Hat as unfamiliar-sign controls. The idle samples are short resting intervals extracted from videos in their original splits. False activations over a full day or a conversation have not been measured.
+
+## False-caption comparison
+
+**Current ASL handshape check.** The ASL model now requires clear index-finger extension before it confirms Shhh. Thresholds were derived from the original Shhh training clips and selected using native validation signs plus eight separate Apple/Tree validation recordings. The earlier Apple/Tree test set was known during development and serves as a regression check.
+
+| ASL test | Before the handshape check | With the handshape check |
+| --- | ---: | ---: |
+| Apple clips triggering any false caption | 4 / 5 | 0 / 5 |
+| Tree clips triggering any false caption | 3 / 5 | 3 / 5 |
+| New Nose or Duck clips triggering a false caption | 4 / 8 | 4 / 8 |
+| Original target recordings correctly captioned | 15 / 26 | 15 / 26 |
+| Additional target recordings correctly captioned | 3 / 9 | 3 / 9 |
+| Additional target recordings given the wrong caption | 2 / 9 | 1 / 9 |
+
+The nine additional clips contained three examples of each supported ASL sign. Each sign was correctly recognized once. One Book was captioned Drink and five recordings received no caption. The stricter check eliminated one Drink-to-Shhh confusion by abstaining. Among the eight new negative clips, three Nose and one Duck still triggered captions. The follow-up test clips are distinct from calibration clips and use publisher-assigned test signers. [Data selection and reproduction](datasets/handshape/ATTRIBUTION.md)
+
+**Earlier background-rejection release.** The following comparison documents the preceding update before adding the ASL handshape check.
+
+The updated models use examples of unsupported movements to suppress a caption when the sequence more closely resembles a background example. ISL uses 60 usable ASL training templates and ASL uses 24 ISL training templates. Each model still emits only its own vocabulary. We selected the rejection ratio using validation clips from both corpora. The native class thresholds and confirmation timing came from the original calibration.
+
+| Model and held-out input | Clips | Previous false captions | Updated false captions |
+| --- | ---: | ---: | ---: |
+| ISL receiving ASL Book, Drink or Shhh | 26 | 4 | 0 |
+| ASL receiving ISL Hello or Thank you | 12 | 5 | 1 |
+| ISL receiving new Apple or Tree recordings | 10 | 3 | 2 |
+| ASL receiving the same Apple or Tree recordings | 10 | 7 | 7 |
+
+All five supported signs retained their previous correct counts on the native test split. One ISL Hello still triggered ASL Drink. Among the new words, two Tree recordings triggered ISL Hello. Four Apple recordings triggered ASL Shhh. Three Tree recordings triggered ASL Drink or Book. Recognition remains unreliable for movements outside the small vocabulary.
+
+Apple and Tree were excluded from calibration for that earlier release. Its ten test clips were fixed before comparing candidate predictions. The earlier cross-language test recordings had already been examined during development. The current ASL release uses separate Apple and Tree validation clips. Run `python -m scripts.audit_rejection asl --prepare --handshape-audit` to reproduce the current results. [Original control data](datasets/audit/ATTRIBUTION.md)
+
+## Timing and speech
+
+The offline evaluator measured median classifier computation of **0.70 ms for ISL** and **0.36 ms for ASL** on windows reaching classification. Clip-start-to-first-confirmation medians on the recorded 8 Hz timeline were **1.06 seconds for ISL** and **1.25 seconds for ASL**. These measurements exclude live tracking, browser scheduling and speech.
+
+A separate Edge test supplied actual held-out video pixels as the webcam stream. It exercised JPEG capture, local hand/body/face tracking, model prediction, confirmation, caption rendering and the device speech engine. The updated models were tested on the same five selected held-out clips as the earlier release. These selected clips demonstrate integration and do not estimate accuracy.
+
+| Language | Expected and observed caption | Replay start to observed caption | Local English speech |
+| --- | --- | ---: | --- |
+| ISL | Hello | 12.65 s | Playback start event |
+| ISL | Thank you | 1.14 s | Playback start event |
+| ASL | Book | 1.02 s | Playback start event |
+| ASL | Drink | 1.41 s | Playback start event |
+| ASL | Shhh | 4.08 s | Playback start event |
+
+The replay source loops and the app samples at the rate the CPU can process. Long waits can include additional passes. The first trial includes tracker initialization. Each duration ends when the browser test observes the caption. All five native speech requests produced a playback-start event. Three local English voices were available. Speaker audibility and Hindi audio were not independently verified.
+
+The same browser session replayed all five Apple test recordings for two clip durations plus a half-second each. The backend returned 48 successful prediction responses. All five replays produced zero captions and zero speech requests.
+
+## Physical webcam and regression checks
+
+- A separate Edge session opened the laptop webcam at **640 × 480**, observed a live video track, stopped the camera and verified the preview released its stream. This check saved no images.
+- Live signing by an independently identified human participant and physical capture-to-caption latency remain unmeasured. Prerecorded browser replays supplied the real recognition and speech checks.
+- **Fourteen Python tests passed.** Coverage includes sustained index extension, exclusion of a resting second hand, rejection-only background matching, training-split enforcement, distinct language catalogs, missing and corrupt bundles, rejection of a model under the wrong language, invalid input, tracker overload, low light, no signer, reflection, confirmation, local request origins the complete personal shortcut API lifecycle and simultaneous attempts to activate similar shortcuts.
+- **Browser workflow tests passed** with controlled model, camera and voice fixtures. Checks covered keyboard-accessible launch choices, no early camera request, permission denial, uncertain movements, a held sign speaking once, deliberate repetition, an in-flight prediction during a language switch, canceled speech, switched voice preferences, camera release, mute, captions, transcript clearing, search, mobile width and a fresh language choice on reload.
+- The TypeScript type check, production frontend build and locked dependency install passed. The local root page returned HTTP 200.
+
+The camera recovery browser check simulated a stalled frame request and a stalled prediction request. Each released the stream after the 15-second limit and showed a retry message. Starting again restored captions and speech dispatch, while results released from the earlier session remained silent. A manual stop also prevented a later timeout message. Camera and inference responses were controlled fixtures for this check. The regular browser workflow and guided trials passed after this change.
+
+Model recovery was tested in both ISL and ASL with controlled browser responses. A missing model at launch kept prediction inactive. A model disappearing during recognition stopped the camera and updated readiness. Restoring availability and selecting Check again allowed recognition to resume. A replacement model's first response was discarded, and recognition resumed after refreshing the profile and restarting the camera.
+
+After adding the model-version guard, the real ASL Book replay check failed to observe its expected caption outcome in one five-second rest trial. A repeat passed both the rest and Book prompts using the installed recognizer. The initial failure's cause was not established. The guided replay remains sensitive to recognition variability.
+
+## Personal shortcut verification
+
+An Edge session used synthetic hand landmarks, a simulated speech voice and a temporary profile with the real shortcut API, database and recognition logic. It recovered from a two-second recording with no usable frames, taught a phrase, rejected a second movement that was too similar, then recognized the renamed original and dispatched it to speech. The test also verified language isolation and deletion. A separate concurrency test submitted two similar shortcuts simultaneously. Exactly one was saved, and both it and a subsequently added distinct shortcut were recognized.
+
+## Guided webcam check
+
+The browser workflow test covered a complete guided check with controlled camera and model responses, including an interrupted trial, an empty view, a confirmed sign, an unfamiliar movement, a false activation and a JSON download. The empty view required a retry. Switching signing languages started a fresh check.
+
+A separate browser run sent a looping held-out ASL **Book** video through the installed tracker and recognizer. Deliberately playing it during the rest prompt produced a **False activation** result. During the Book prompt the report recorded **Matched**, with the first confirmation 4.13 seconds from trial start and 117 ms from sampling the final frame. Both exported trials identified the same installed model. This checks prompt scoring on a replay. Recognition accuracy with a person following the prompts on a physical webcam still needs direct measurement.
+
+Per-split measurements and validation results are also inside each installed model archive in `evaluation.json`. Setup and test commands are in the [README](README.md).

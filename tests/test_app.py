@@ -1,0 +1,244 @@
+import os
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+from unittest.mock import patch
+from concurrent.futures import ThreadPoolExecutor
+from threading import Barrier
+import cv2
+import numpy as np
+from fastapi.testclient import TestClient
+from backend.app import app
+from backend.features import DIM, HAND, STEPS, index_handshape, reflect
+from backend.model import CONTRAST, ROOT, load, ranked, read_bundle
+from scripts.pipeline import add_rejection_examples, first_event
+
+
+class AppChecks(unittest.TestCase):
+    def test_shhh_requires_sustained_index_extension(self):
+        frames = np.zeros((STEPS, DIM), dtype=np.float32)
+        frames[:, 0] = 2
+        points = frames[:, 3:HAND].reshape(STEPS, 21, 2)
+        points[:, 5:9, 1] = [0.4, 0.7, 1.0, 1.3]
+        limits = [0.96, 0.6, 0.4]
+        np.testing.assert_allclose(
+            index_handshape(frames), index_handshape(reflect(frames))
+        )
+        examples = np.stack([frames.copy()])
+        labels = np.array(["shhh"])
+        self.assertEqual(
+            ranked(frames, examples, labels, index_minimum=limits)[0], "shhh"
+        )
+        # Only one recent frame still has a straight index finger.
+        points[-3:, 8, 1] = 0.45
+        self.assertIsNone(ranked(frames, examples, labels, index_minimum=limits)[0])
+        self.assertEqual(ranked(frames, examples, labels)[0], "shhh")
+        self.assertEqual(
+            ranked(frames, examples, np.array(["drink"]), index_minimum=limits)[0],
+            "drink",
+        )
+
+    def test_resting_hand_cannot_supply_the_shhh_handshape(self):
+        frames = np.zeros((4, DIM), dtype=np.float32)
+        frames[:, 0] = frames[:, HAND] = 2
+        frames[:, HAND + 2] = 1.2
+        far_hand = frames[:, HAND + 3 : 2 * HAND].reshape(4, 21, 2)
+        far_hand[:, 5:9, 1] = [0.4, 0.7, 1.0, 1.3]
+        self.assertTrue(np.all(index_handshape(frames) == 0))
+
+    def test_background_can_only_veto_a_native_match(self):
+        frames = np.zeros((STEPS, DIM), dtype=np.float32)
+        frames[:, 0] = 2
+        examples = np.stack([frames, frames, frames])
+        ids = np.array(["hello", "thank-you", CONTRAST])
+        # A moderately close background example must not reduce the native gap.
+        with patch(
+            "backend.model.distances", return_value=np.array([0.20, 0.65, 0.16])
+        ):
+            label, _, gap = ranked(frames, examples, ids, veto_ratio=0.5)
+            self.assertEqual(label, "hello")
+            self.assertAlmostEqual(gap, 0.45)
+            self.assertIsNone(ranked(frames, examples, ids, veto_ratio=1)[0])
+
+    def test_rejection_templates_require_training_clips(self):
+        for split in ("test", "validation"):
+            with self.assertRaisesRegex(ValueError, "training clips"):
+                add_rejection_examples(None, None, [{"split": split, "label": "drink"}])
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.env = patch.dict(os.environ, {"GESTURE_DATA_DIR": self.temp.name})
+        self.env.start()
+        self.addCleanup(self.env.stop)
+        self.client = TestClient(app)
+
+    def test_language_catalogs(self):
+        langs = self.client.get("/api/languages").json()
+        self.assertEqual({x["id"] for x in langs}, {"asl", "isl"})
+        for lang in langs:
+            entries = self.client.get(f"/api/{lang['id']}/vocabulary").json()
+            self.assertTrue(set(lang["supported"]) <= {x["id"] for x in entries})
+
+    def test_missing_model_fails_closed(self):
+        with patch(
+            "backend.app.load", return_value=(None, "Missing models/isl/model.gv")
+        ):
+            state = self.client.get("/api/isl/model").json()
+            self.assertFalse(state["ready"])
+            self.assertEqual(state["supported"], [])
+            answer = self.client.post(
+                "/api/isl/predict", json={"frames": [[0] * DIM] * 5}
+            )
+            self.assertEqual(answer.status_code, 503)
+            self.assertIn("isl/model.gv", answer.json()["detail"])
+
+    def test_corrupt_bundle(self):
+        original = ROOT / "models/asl/model.gv"
+        with zipfile.ZipFile(original) as z:
+            files = {k: z.read(k) for k in z.namelist()}
+        files["labels.json"] = b'["corrupted-label"]'
+        dest = Path(self.temp.name) / "bad.gv"
+        with zipfile.ZipFile(dest, "w") as z:
+            for k, v in files.items():
+                z.writestr(k, v)
+        with self.assertRaises(ValueError):
+            read_bundle(dest, "asl")
+        with self.assertRaises(ValueError):
+            read_bundle(original, "isl")
+
+    def test_idle_and_bad_frames(self):
+        for lang in ("asl", "isl"):
+            if load(lang)[0]:
+                result = self.client.post(
+                    f"/api/{lang}/predict", json={"frames": [[0] * DIM] * 10}
+                )
+                self.assertEqual(result.status_code, 200)
+                self.assertIsNone(result.json()["label"])
+                version = self.client.get(f"/api/{lang}/model").json()["model_id"]
+                self.assertRegex(version, r"^[0-9a-f]{64}$")
+                self.assertEqual(result.json()["model_id"], version)
+        self.assertEqual(
+            self.client.post("/api/asl/frame", content=b"invalid").status_code, 422
+        )
+        self.assertEqual(
+            self.client.post(
+                "/api/asl/predict", json={"frames": [[0] * DIM] * 37}
+            ).status_code,
+            422,
+        )
+
+    def test_dark_no_signer(self):
+        _, jpeg = cv2.imencode(".jpg", np.zeros((160, 240, 3), np.uint8))
+        res = self.client.post("/api/asl/frame", content=jpeg.tobytes())
+        self.assertEqual(res.status_code, 200)
+        self.assertTrue(res.json()["low_light"])
+        self.assertFalse(res.json()["signer"])
+        self.assertEqual(res.json()["hands"], 0)
+
+    def test_tracker_backpressure(self):
+        from backend.app import slot
+
+        with slot:
+            self.assertEqual(
+                self.client.post("/api/asl/frame", content=b"busy").status_code, 429
+            )
+
+    def test_personal_verification_scoping_and_crud(self):
+        def example(shift):
+            f = np.zeros((9, DIM))
+            f[:, 0] = 2
+            f[:, 1] = np.linspace(0.3, 0.6, 9) + shift
+            return f.tolist()
+
+        body = {
+            "phrase": "Water please",
+            "hindi": "पानी",
+            "examples": [example(0.01), example(0.02), example(0.03)],
+            "test": example(0.04),
+        }
+        self.assertTrue(
+            self.client.post("/api/isl/gestures", json=body).json()["verified"]
+        )
+        self.assertEqual(self.client.get("/api/isl/gestures").json(), [])
+        duplicate = {**body, "test": body["examples"][0], "activate": True}
+        self.assertEqual(
+            self.client.post("/api/isl/gestures", json=duplicate).status_code, 422
+        )
+        key = self.client.post(
+            "/api/isl/gestures", json={**body, "activate": True}
+        ).json()["id"]
+        payload = {"mode": "personal", "frames": example(0.05)}
+        self.assertEqual(
+            self.client.post("/api/isl/predict", json=payload).json()["label"], key
+        )
+        self.assertIsNone(
+            self.client.post("/api/asl/predict", json=payload).json()["label"]
+        )
+        self.assertEqual(
+            self.client.put(
+                "/api/asl/gestures/" + key, json={"phrase": "X"}
+            ).status_code,
+            404,
+        )
+        self.assertEqual(
+            self.client.put(
+                "/api/isl/gestures/" + key, json={"phrase": "Hello"}
+            ).status_code,
+            200,
+        )
+        self.assertEqual(
+            self.client.delete("/api/isl/gestures/" + key).status_code, 200
+        )
+        self.assertEqual(self.client.get("/api/isl/gestures").json(), [])
+
+    def test_concurrent_similar_shortcuts_preserve_existing_matches(self):
+        def recording(offset):
+            frames = np.zeros((12, DIM))
+            frames[:, 0] = 2
+            frames[:, 1] = np.linspace(0.3, 0.6, 12) + offset
+            return frames.tolist()
+
+        def gesture(name, offset):
+            return {"phrase": name, "activate": True,
+                    "examples": [recording(offset + d) for d in (0, 0.01, 0.02)],
+                    "test": recording(offset + 0.03)}
+
+        barrier = Barrier(2)
+        def post(body):
+            barrier.wait(timeout=5)
+            return self.client.post("/api/isl/gestures", json=body)
+
+        near = [gesture("Water", 0), gesture("Tea", 0.015)]
+        with ThreadPoolExecutor(2) as pool:
+            answers = list(pool.map(post, near))
+        self.assertEqual(sorted(r.status_code for r in answers), [200, 409])
+        winner = next(i for i, r in enumerate(answers) if r.status_code == 200)
+        original = answers[winner].json()["id"]
+        duplicate = near[1 - winner]
+        self.assertIn(near[winner]["phrase"], answers[1 - winner].json()["detail"])
+        preview = self.client.post("/api/isl/gestures", json={**duplicate, "activate": False})
+        self.assertEqual(preview.status_code, 409)
+        self.assertEqual(len(self.client.get("/api/isl/gestures").json()), 1)
+        self.assertEqual(self.client.post("/api/asl/gestures", json=duplicate).status_code, 200)
+
+        distinct = gesture("Finish", 1.3)
+        other = self.client.post("/api/isl/gestures", json=distinct).json()["id"]
+        for body, expected in [(near[winner], original), (distinct, other)]:
+            live = self.client.post("/api/isl/predict", json={"frames": body["test"], "mode": "personal"})
+            self.assertEqual(live.json()["label"], expected)
+
+    def test_mirroring_and_confirmation(self):
+        f = np.arange(3 * DIM).reshape(3, DIM)
+        np.testing.assert_array_equal(reflect(reflect(f)), f)
+        trace = [("yes", 0.1, 0.1), (None, 99, 0), ("yes", 0.1, 0.1), ("yes", 0.1, 0.1)]
+        self.assertEqual(first_event(trace, 0.2, 0.05, 2), ("yes", 3))
+
+    def test_local_origin(self):
+        res = self.client.post(
+            "/api/asl/frame",
+            content=b"",
+            headers={"origin": "https://elsewhere.example"},
+        )
+        self.assertEqual(res.status_code, 403)

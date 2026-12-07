@@ -1,0 +1,11 @@
+path,word,signer,archive,offset,size,sha256
+clips/apple/gtsignstudy4a.8038-apple-2023_01_27_12_50_40.319-0.mp4,apple,4a.8038,https://signdata.cc.gatech.edu/data/popsign_v1_0/game/test/apple.tar,1024,1432096,833afc090d988369488794ae7c5569496294968c0a0aa669f1d72643359be360
+clips/apple/gtsignstudy4a.8035-apple-2023_01_26_21_00_35.397-0.mp4,apple,4a.8035,https://signdata.cc.gatech.edu/data/popsign_v1_0/game/test/apple.tar,1434112,10032982,ea4fe3fcd0fe3403e740ed5d44c939949ee4616ef43d0f1827aa0d7d12f62d11
+clips/apple/gtsignstudy4a.8039-apple-2023_01_25_14_06_46.479-0.mp4,apple,4a.8039,https://signdata.cc.gatech.edu/data/popsign_v1_0/game/test/apple.tar,11467776,1160877,051bae08719715156826a464952c7610cf000062886a478fc74316f813335056
+clips/apple/gtsignstudy4a.8036-apple-2023_01_23_16_45_40.735-0.mp4,apple,4a.8036,https://signdata.cc.gatech.edu/data/popsign_v1_0/game/test/apple.tar,21475840,7598966,a7fcd0f327b03bce5dbfd50927f48279ba6cc5540f30098903274de158351066
+clips/apple/gtsignstudy4a.8037-apple-2023_01_25_17_27_10.677-0.mp4,apple,4a.8037,https://signdata.cc.gatech.edu/data/popsign_v1_0/game/test/apple.tar,29075456,5043702,58ad8e779aa134975eeef3d44f9b16f0381b8351411aa6e4da4dbee26cee1832
+clips/tree/gtsignstudy4a.8037-tree-2023_01_25_17_37_10.163-0.mp4,tree,4a.8037,https://signdata.cc.gatech.edu/data/popsign_v1_0/game/test/tree.tar,1024,4189487,9b6dc01d4e5bbb42b001cbd85731d1388445035ab06dc01daaabd5fda2b1a135
+clips/tree/gtsignstudy4a.8033-tree-2023_01_29_11_37_37.392-0.mp4,tree,4a.8033,https://signdata.cc.gatech.edu/data/popsign_v1_0/game/test/tree.tar,4191232,6192793,df22322b6a0ee59b573ef2d81326ec1a0b46c432041ae798409498ce4dda7b0b
+clips/tree/gtsignstudy4a.8036-tree-2023_01_25_22_37_09.734-0.mp4,tree,4a.8036,https://signdata.cc.gatech.edu/data/popsign_v1_0/game/test/tree.tar,10384896,5333847,899de9003257901469dc2a54c33940ab8947da5796ea1785d220d901ca5f4b44
+clips/tree/gtsignstudy4a.8035-tree-2023_02_01_15_20_25.043-0.mp4,tree,4a.8035,https://signdata.cc.gatech.edu/data/popsign_v1_0/game/test/tree.tar,15719424,5908416,c8cd5347b91f0f797ed1cd2e48d156ae5629e32f5d422cee7369b28a324669e8
+clips/tree/gtsignstudy4a.8039-tree-2023_01_25_13_48_18.480-0.mp4,tree,4a.8039,https://signdata.cc.gatech.edu/data/popsign_v1_0/game/test/tree.tar,21628416,1138425,7ddf4ea9ca1c37c862b75a6a4b12cde5594c2543a23da883f7fd94a809f68aa5
