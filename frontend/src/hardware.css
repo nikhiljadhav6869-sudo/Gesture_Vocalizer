@@ -1,0 +1,17 @@
+.hardware .panel-head {flex-wrap:wrap}
+.hardware .positive {color:#145d41;background:#ddf6e9}
+.board-body,.sensor-data {display:grid;gap:13px;min-width:0}
+.board-body {padding:16px 18px}
+.board-actions,.board-options,.motion-values {display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px}
+.board-options label,.hardware summary {font-size:.87rem;cursor:pointer;color:#354461}
+.board-options label {display:flex;align-items:center;gap:7px}
+.board-options input {width:16px;height:16px;margin:0;accent-color:var(--blue)}
+.hardware details p {padding-top:7px}
+.sensor-data {border-top:1px solid var(--line);padding-top:15px}
+.sensor-data h3 {font-size:1rem;letter-spacing:-.02em}
+.flex-values {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.flex-values>div {display:grid;gap:4px;font-size:.8rem;color:var(--muted)}
+.flex-values strong {font-size:1.1rem;color:var(--ink);font-variant-numeric:tabular-nums}
+.flex-values meter {width:100%;height:12px}
+.motion-values {padding:13px;background:#f4f7fc;color:#40516d;border-radius:8px;font-size:.85rem;line-height:1.6;align-items:start;justify-content:space-between;font-variant-numeric:tabular-nums}
+@media(max-width:480px){.flex-values{grid-template-columns:repeat(3,minmax(0,1fr))}.board-body{padding:13px}}

@@ -41,6 +41,10 @@ For other systems with a compatible MediaPipe wheel, use `python3.12 -m venv .ve
 
 The application supports isolated words. Fingerspelling and continuous sentence translation are outside its implemented vocabulary. See [evaluation results](EVALUATION.md) before relying on the recognizer.
 
+## Connect an optional ESP32 glove
+
+Use the [wiring and firmware guide](hardware/README.md) to set up USB or Bluetooth Classic serial. In desktop Edge or Chrome, select **Live recognition → Glove & display → Connect hardware**. You can calibrate five finger sensors, check wrist motion, test the speaker and send confirmed English captions to an OLED with optional LED and vibration feedback. Personal shortcuts require a separate opt-in. The laptop webcam remains the only camera. Glove readings are for monitoring and calibration and do not change which signs the app recognizes.
+
 ## Check recognition with your webcam
 
 Choose **Webcam check** in the language workspace. Start the camera, read the prompt and select **Begin trial**. Each five-second trial asks you to rest, perform one of the supported signs, or make an unfamiliar movement. The first confirmed caption determines the outcome. Stopping the camera, canceling a trial or hiding the tab interrupts the current attempt. You can retry it.
@@ -115,6 +119,7 @@ FastAPI's interactive API reference is at [localhost /docs](http://127.0.0.1:876
 pnpm --dir tests install
 # With the app running and Edge installed
 node tests/browser.cjs
+node tests/hardware.cjs
 node tests/browser.cjs --recovery
 node tests/browser.cjs --models
 # Test teaching and recognizing a personal shortcut in a temporary local profile

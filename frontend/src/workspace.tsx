@@ -6,6 +6,8 @@ import {CameraPane} from './camera-pane'
 import {WebcamCheck} from './webcam-check'
 import {useSpeech} from './speech'
 import {Teacher} from './teacher'
+import {useHardware} from './hardware'
+import {HardwarePane} from './hardware-pane'
 import type {View} from './main'
 
 export function Workspace({lang,view,speech,switchLanguage,onCamera,setView}:{lang:Language;view:View;speech:ReturnType<typeof useSpeech>;switchLanguage:()=>void;onCamera:(v:boolean)=>void;setView:(v:View)=>void}){
@@ -14,6 +16,7 @@ export function Workspace({lang,view,speech,switchLanguage,onCamera,setView}:{la
   const [practice,setPractice]=useState(''),[outcome,setOutcome]=useState(''),[search,setSearch]=useState('')
   const [transcript,setTranscript]=useState<{en:string;hi:string;time:string;personal:boolean}[]>([])
   const latest=transcript.at(-1)
+  const board=useHardware(lang,view==='Live recognition')
   const refresh=()=>setReload(n=>n+1)
   const cam=useCamera({lang,mode,modelId:model?.model_id,onModelChange:refresh,available:view==='Live recognition'&&(mode==='standard'?!!model?.ready:shortcuts.length>0),confirmations:mode==='standard'?model?.confirmations||3:3,onPhrase:label=>{
     const e=entries.find(item=>item.id===label),p=shortcuts.find(item=>item.id===label)
@@ -21,6 +24,7 @@ export function Workspace({lang,view,speech,switchLanguage,onCamera,setView}:{la
     if(!en)return
     setTranscript(t=>[...t,{en,hi,personal:mode==='personal',time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'})}].slice(-150))
     speech.speak(en,hi)
+    board.send(en,mode)
     if(practice)setOutcome(label===practice?'Matched your practice sign.':'Detected '+en+'. Try your practice sign again.')
   }})
   useLayoutEffect(()=>{cam.stop()},[view,mode])
@@ -47,6 +51,7 @@ export function Workspace({lang,view,speech,switchLanguage,onCamera,setView}:{la
       </section></div>
       <section className="caption"><div className="caption-head"><span><AudioLines size={17}/>LIVE CAPTION</span><button className="plain" disabled={!latest||!speech.voice||speech.muted} onClick={()=>latest&&speech.speak(latest.en,latest.hi)} aria-label="Replay last phrase" title="Replay last phrase"><RotateCcw size={18}/></button></div><div aria-live="polite" className={'caption-text '+(!latest?'empty':'')}>{latest?.en||'Waiting for a sign…'}</div>{latest?.personal&&<small>Personal shortcut</small>}</section>
       {selected&&<div className="practice-bar"><div><b>Practicing {selected.en}</b><p>{outcome||selected.practice}</p></div><button className="plain" aria-label="End practice" onClick={()=>{setPractice('');setOutcome('')}}><X size={18}/></button></div>}
+      <HardwarePane board={board} canSpeak={!!speech.voice&&!speech.muted} testSpeaker={()=>speech.speak('Speaker test','स्पीकर परीक्षण')}/>
       <section className="panel"><div className="panel-head"><h2><BookOpen size={18}/>{mode==='standard'?'Supported signs':'Personal shortcuts'}</h2><button className="text-btn" onClick={()=>setView(mode==='standard'?'Sign library':'Personal gestures')}>{mode==='standard'?'Open library':'Manage shortcuts'}<ChevronRight size={15}/></button></div>
       <div className="chips">{mode==='standard'?supported.length?supported.map(e=><button key={e.id} className="chip" onClick={()=>practiceEntry(e)}>{e.en}</button>):<span className="small">No standard signs available yet.</span>:shortcuts.length?shortcuts.map(p=><span className="chip" key={p.id}>{p.phrase}</span>):<span className="small">Teach a gesture to use this mode.</span>}</div></section>
       <section className="panel"><div className="panel-head"><h2><List size={19}/>Session transcript</h2><button className="text-btn" disabled={!transcript.length} onClick={()=>{setTranscript([]);window.speechSynthesis?.cancel()}}><Trash2 size={14}/>Clear transcript</button></div>

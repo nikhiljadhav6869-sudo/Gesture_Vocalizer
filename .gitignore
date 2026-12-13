@@ -13,5 +13,6 @@ __pycache__/
 *.sqlite3-*
 *.log
 .local/
+hardware/.pio/
 datasets/*/clips/
 datasets/*/features/
