@@ -1,0 +1,2603 @@
+{
+  "date": "2026-12-08",
+  "status": "METADATA_CANDIDATES_ONLY",
+  "language": "asl",
+  "source": "https://signdata.cc.gatech.edu/view/datasets/popsign_v1_0/index.html",
+  "license": "CC BY 4.0",
+  "publisher_signers": [
+    "4a.7003",
+    "4a.8014",
+    "4a.8017",
+    "4a.8028",
+    "4a.8043"
+  ],
+  "known_labels": [
+    "book",
+    "drink",
+    "shhh"
+  ],
+  "unknown_control_words": [
+    "airplane",
+    "hat"
+  ],
+  "recordings": 315,
+  "selection": "All metadata-listed game recordings for the five words from people absent from existing ASL manifests and named local videos; each person must have all three known signs and at least one unknown-control word. No model scores used.",
+  "freshness_limits": "No evidence of prior use in inspected workspace manifests or video filenames; this does not independently prove identity across publishers or exposure outside this workspace.",
+  "metadata_hashes": {
+    "book": "e8e34d98d4207cbbaccbd059dbc5c7246fa4256540b9ce4af6ec0a05ea4a6beb",
+    "drink": "5a841ddfe9b93c963e571dc6c26a1a2b54dedb4c4ee82165c9b3a81827eaf22e",
+    "shhh": "62cd5e317ec64125d6797b474558b243f20fe9881dd7562d4fa3e5b5e2bce033",
+    "airplane": "719ffe683835cec167eb002dbc129d591a711935905c4b56b0bfd79f84709ab2",
+    "hat": "722161f75564111d6cd41b1645f8b3d31f77b8cc663e323aaf34b90d60ab6d5f"
+  },
+  "new_video_downloads": 0,
+  "new_video_decodes": 0,
+  "new_training_runs": 0,
+  "final_split_locked": false,
+  "excluded_prior_signers": [
+    "4a.6001",
+    "4a.7002",
+    "4a.7005",
+    "4a.7007",
+    "4a.7041",
+    "4a.7042",
+    "4a.7043",
+    "4a.8005",
+    "4a.8006",
+    "4a.8008",
+    "4a.8012",
+    "4a.8013",
+    "4a.8015",
+    "4a.8018",
+    "4a.8019",
+    "4a.8020",
+    "4a.8021",
+    "4a.8022",
+    "4a.8025",
+    "4a.8027",
+    "4a.8030",
+    "4a.8031",
+    "4a.8032",
+    "4a.8033",
+    "4a.8035",
+    "4a.8036",
+    "4a.8037",
+    "4a.8038",
+    "4a.8039",
+    "4a.8040",
+    "4a.8041",
+    "4a.8044",
+    "4a.8045",
+    "4a.8046",
+    "4a.8047",
+    "4a.8048",
+    "4a.8049",
+    "4a.8050",
+    "4a.8051",
+    "4a.8053",
+    "4a.8054",
+    "4a.8902"
+  ],
+  "clips": [
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "airplane",
+      "label": "__unknown__",
+      "filename": "4a.7003-airplane-2022_12_26_19_22_42.053-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/airplane.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.7003-book-2022_12_15_13_02_23.213-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.7003-book-2022_12_15_15_44_40.050-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.7003-book-2022_12_15_15_56_34.336-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.7003-book-2022_12_16_20_21_24.128-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.7003-book-2022_12_16_20_40_40.466-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.7003-book-2022_12_17_19_01_58.533-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.7003-book-2022_12_17_19_36_07.149-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.7003-book-2022_12_18_18_57_12.151-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.7003-book-2022_12_18_19_12_22.362-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.7003-book-2022_12_18_19_36_54.705-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.7003-book-2022_12_26_18_38_17.962-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.7003-book-2022_12_26_19_11_41.092-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.7003-book-2022_12_26_19_26_39.576-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.7003-book-2022_12_26_21_42_43.034-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.7003-book-2022_12_26_21_51_36.750-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.7003-book-2022_12_27_10_52_42.677-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.7003-book-2022_12_27_11_03_09.511-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.7003-book-2022_12_29_21_10_28.922-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.7003-book-2022_12_29_21_26_52.815-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.7003-book-2023_01_01_13_41_37.487-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.7003-drink-2022_12_15_12_56_06.563-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.7003-drink-2022_12_15_13_27_10.538-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.7003-drink-2022_12_16_19_39_32.485-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.7003-drink-2022_12_16_20_31_34.426-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.7003-drink-2022_12_16_20_41_10.950-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.7003-drink-2022_12_17_19_06_03.270-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.7003-drink-2022_12_17_19_28_12.076-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.7003-drink-2022_12_18_18_58_40.624-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.7003-drink-2022_12_18_19_07_54.848-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.7003-drink-2022_12_18_19_34_35.215-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.7003-drink-2022_12_26_18_21_11.339-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.7003-drink-2022_12_26_19_10_02.111-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.7003-drink-2022_12_26_19_27_12.009-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.7003-drink-2022_12_26_21_44_53.336-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.7003-drink-2022_12_27_09_18_27.865-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.7003-drink-2022_12_27_10_55_25.124-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.7003-drink-2022_12_29_20_41_10.811-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.7003-drink-2022_12_29_21_10_59.570-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.7003-drink-2022_12_29_21_21_25.943-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.7003-drink-2023_01_01_13_49_44.471-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.7003-hat-2022_12_15_13_01_25.373-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.7003-hat-2022_12_15_15_43_02.937-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.7003-hat-2022_12_15_15_53_49.234-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.7003-hat-2022_12_16_19_47_11.339-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.7003-hat-2022_12_16_20_37_08.630-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.7003-hat-2022_12_17_19_02_32.661-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.7003-hat-2022_12_17_19_21_52.969-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.7003-hat-2022_12_18_18_59_43.153-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.7003-hat-2022_12_18_19_22_27.974-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.7003-hat-2022_12_18_19_24_44.904-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.7003-hat-2022_12_18_19_38_58.867-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.7003-hat-2022_12_26_18_33_54.633-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.7003-hat-2022_12_26_19_05_03.655-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.7003-hat-2022_12_26_19_22_42.053-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.7003-hat-2022_12_26_21_39_01.903-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.7003-hat-2022_12_26_21_51_36.750-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.7003-hat-2022_12_27_10_55_25.124-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.7003-hat-2022_12_29_20_41_10.811-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.7003-hat-2022_12_29_21_09_19.859-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.7003-hat-2022_12_29_21_16_47.951-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.7003-hat-2023_01_01_13_48_01.099-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.7003-shhh-2022_12_15_12_53_08.792-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.7003-shhh-2022_12_15_13_31_31.232-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.7003-shhh-2022_12_15_15_56_34.336-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.7003-shhh-2022_12_16_20_11_27.514-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.7003-shhh-2022_12_16_20_37_37.252-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.7003-shhh-2022_12_17_19_10_38.712-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.7003-shhh-2022_12_17_19_33_16.723-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.7003-shhh-2022_12_18_19_00_17.331-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.7003-shhh-2022_12_18_19_05_42.644-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.7003-shhh-2022_12_18_19_14_28.621-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.7003-shhh-2022_12_18_19_36_54.705-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.7003-shhh-2022_12_26_18_38_17.962-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.7003-shhh-2022_12_26_19_19_58.956-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.7003-shhh-2022_12_26_19_36_14.991-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.7003-shhh-2022_12_26_21_43_16.167-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.7003-shhh-2022_12_27_09_19_35.410-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.7003-shhh-2022_12_27_10_58_58.059-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.7003-shhh-2022_12_27_11_03_35.252-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.7003-shhh-2022_12_29_21_05_53.966-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.7003-shhh-2022_12_29_21_29_29.375-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.7003",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.7003-shhh-2023_01_01_13_53_37.926-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "airplane",
+      "label": "__unknown__",
+      "filename": "4a.8014-airplane-2023_01_04_18_49_29.140-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/airplane.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "airplane",
+      "label": "__unknown__",
+      "filename": "4a.8014-airplane-2023_01_05_11_02_06.866-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/airplane.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "airplane",
+      "label": "__unknown__",
+      "filename": "4a.8014-airplane-2023_01_05_12_41_12.694-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/airplane.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "airplane",
+      "label": "__unknown__",
+      "filename": "4a.8014-airplane-2023_01_05_18_52_03.862-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/airplane.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "airplane",
+      "label": "__unknown__",
+      "filename": "4a.8014-airplane-2023_01_05_22_43_51.125-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/airplane.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "airplane",
+      "label": "__unknown__",
+      "filename": "4a.8014-airplane-2023_01_05_23_13_31.067-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/airplane.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "airplane",
+      "label": "__unknown__",
+      "filename": "4a.8014-airplane-2023_01_06_14_50_31.005-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/airplane.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "airplane",
+      "label": "__unknown__",
+      "filename": "4a.8014-airplane-2023_01_06_15_09_26.658-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/airplane.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "airplane",
+      "label": "__unknown__",
+      "filename": "4a.8014-airplane-2023_01_06_19_38_02.130-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/airplane.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "airplane",
+      "label": "__unknown__",
+      "filename": "4a.8014-airplane-2023_01_06_21_17_45.438-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/airplane.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "airplane",
+      "label": "__unknown__",
+      "filename": "4a.8014-airplane-2023_01_07_00_03_21.837-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/airplane.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "airplane",
+      "label": "__unknown__",
+      "filename": "4a.8014-airplane-2023_01_07_17_44_41.936-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/airplane.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "airplane",
+      "label": "__unknown__",
+      "filename": "4a.8014-airplane-2023_01_07_19_51_13.758-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/airplane.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "airplane",
+      "label": "__unknown__",
+      "filename": "4a.8014-airplane-2023_01_08_02_09_26.522-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/airplane.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "airplane",
+      "label": "__unknown__",
+      "filename": "4a.8014-airplane-2023_01_08_15_36_39.388-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/airplane.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "airplane",
+      "label": "__unknown__",
+      "filename": "4a.8014-airplane-2023_01_08_15_53_41.710-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/airplane.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "airplane",
+      "label": "__unknown__",
+      "filename": "4a.8014-airplane-2023_01_08_21_56_36.224-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/airplane.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "airplane",
+      "label": "__unknown__",
+      "filename": "4a.8014-airplane-2023_01_09_00_18_36.105-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/airplane.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "airplane",
+      "label": "__unknown__",
+      "filename": "4a.8014-airplane-2023_01_09_15_13_58.176-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/airplane.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "airplane",
+      "label": "__unknown__",
+      "filename": "4a.8014-airplane-2023_01_09_15_28_59.636-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/airplane.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8014-book-2023_01_04_18_40_48.118-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8014-book-2023_01_04_19_24_50.570-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8014-book-2023_01_05_11_21_51.100-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8014-book-2023_01_05_18_50_31.009-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8014-book-2023_01_05_22_04_08.918-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8014-book-2023_01_05_23_17_00.568-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8014-book-2023_01_05_23_26_57.454-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8014-book-2023_01_06_14_55_18.913-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8014-book-2023_01_06_19_35_58.459-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8014-book-2023_01_06_21_20_02.693-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8014-book-2023_01_07_00_11_52.234-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8014-book-2023_01_07_00_23_12.496-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8014-book-2023_01_07_17_56_02.728-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8014-book-2023_01_08_02_10_04.997-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8014-book-2023_01_08_15_41_09.661-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8014-book-2023_01_08_15_49_03.800-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8014-book-2023_01_09_00_06_57.919-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8014-book-2023_01_09_14_48_08.228-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8014-book-2023_01_09_14_59_20.205-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8014-book-2023_01_09_16_06_47.816-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8014-drink-2023_01_04_18_50_45.017-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8014-drink-2023_01_05_12_36_57.033-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8014-drink-2023_01_05_18_43_19.310-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8014-drink-2023_01_05_22_08_20.802-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8014-drink-2023_01_05_22_47_52.840-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8014-drink-2023_01_05_23_23_56.462-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8014-drink-2023_01_06_14_59_42.561-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8014-drink-2023_01_06_19_29_35.334-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8014-drink-2023_01_06_21_22_08.378-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8014-drink-2023_01_07_00_00_08.513-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8014-drink-2023_01_07_00_26_42.033-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8014-drink-2023_01_07_17_56_02.728-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8014-drink-2023_01_07_20_00_55.460-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8014-drink-2023_01_08_15_36_39.388-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8014-drink-2023_01_08_21_52_01.631-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8014-drink-2023_01_09_00_11_11.191-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8014-drink-2023_01_09_00_18_36.105-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8014-drink-2023_01_09_14_57_26.980-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8014-drink-2023_01_09_16_05_27.314-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8014-shhh-2023_01_04_18_54_58.187-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8014-shhh-2023_01_05_11_05_38.045-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8014-shhh-2023_01_05_11_23_04.678-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8014-shhh-2023_01_05_18_39_59.107-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8014-shhh-2023_01_05_22_07_39.503-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8014-shhh-2023_01_05_23_12_42.282-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8014-shhh-2023_01_05_23_21_43.499-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8014-shhh-2023_01_06_14_57_21.679-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8014-shhh-2023_01_06_19_35_14.659-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8014-shhh-2023_01_06_21_25_37.992-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8014-shhh-2023_01_07_00_06_29.666-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8014-shhh-2023_01_07_00_23_12.496-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8014-shhh-2023_01_07_19_48_35.362-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8014-shhh-2023_01_07_20_00_14.388-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8014-shhh-2023_01_08_15_43_41.694-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8014-shhh-2023_01_08_15_50_21.766-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8014-shhh-2023_01_09_00_11_11.191-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8014-shhh-2023_01_09_14_53_35.960-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8014-shhh-2023_01_09_15_20_03.874-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8014",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8014-shhh-2023_01_09_16_10_11.839-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8017",
+      "publisher_split": "train",
+      "word": "airplane",
+      "label": "__unknown__",
+      "filename": "4a.8017-airplane-2023_02_01_00_12_56.601-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/airplane.tar"
+    },
+    {
+      "publisher_signer": "4a.8017",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8017-book-2023_01_26_21_05_02.482-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8017",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8017-book-2023_01_27_21_37_19.551-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8017",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8017-book-2023_01_31_23_44_32.922-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8017",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8017-book-2023_02_01_00_03_20.933-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8017",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8017-book-2023_02_01_02_10_26.113-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8017",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8017-book-2023_02_01_02_46_15.745-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8017",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8017-book-2023_02_01_03_14_07.687-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8017",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8017-book-2023_02_01_03_21_55.742-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8017",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8017-book-2023_02_01_03_28_18.004-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8017",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8017-drink-2023_01_15_16_27_07.101-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8017",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8017-drink-2023_01_25_23_49_23.945-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8017",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8017-drink-2023_01_25_23_55_04.837-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8017",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8017-drink-2023_01_27_21_35_43.518-1.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8017",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8017-drink-2023_01_27_22_07_28.451-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8017",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8017-drink-2023_01_27_22_14_33.930-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8017",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8017-drink-2023_01_31_23_47_42.852-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8017",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8017-drink-2023_02_01_00_06_30.610-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8017",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8017-drink-2023_02_01_02_14_33.845-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8017",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8017-drink-2023_02_01_02_31_43.316-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8017",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8017-drink-2023_02_01_02_54_19.382-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8017",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8017-drink-2023_02_01_03_13_12.806-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8017",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8017-drink-2023_02_01_03_21_18.931-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8017",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8017-drink-2023_02_01_03_28_18.004-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8017",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.8017-hat-2023_01_15_16_28_20.773-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.8017",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.8017-hat-2023_01_25_23_52_29.713-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.8017",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.8017-hat-2023_01_26_21_07_35.743-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.8017",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.8017-hat-2023_01_27_21_49_37.939-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.8017",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.8017-hat-2023_01_27_22_06_09.921-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.8017",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.8017-hat-2023_02_01_01_06_16.987-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.8017",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.8017-hat-2023_02_01_02_27_54.276-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.8017",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.8017-hat-2023_02_01_02_58_59.916-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.8017",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8017-shhh-2023_01_26_20_57_00.216-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8017",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8017-shhh-2023_01_27_21_13_52.052-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8017",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8017-shhh-2023_01_27_21_18_35.981-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8017",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8017-shhh-2023_01_27_22_00_48.896-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8017",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8017-shhh-2023_01_27_22_19_36.108-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8017",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8017-shhh-2023_01_31_23_03_28.505-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8017",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8017-shhh-2023_01_31_23_56_43.350-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8017",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8017-shhh-2023_02_01_02_30_28.236-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8017",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8017-shhh-2023_02_01_02_40_56.419-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8017",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8017-shhh-2023_02_01_03_09_13.331-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8017",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8017-shhh-2023_02_01_03_34_21.342-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8028-book-2023_01_10_15_26_28.538-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8028-book-2023_01_10_16_32_40.559-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8028-book-2023_01_10_16_41_31.955-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8028-book-2023_01_10_20_35_44.700-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8028-book-2023_01_11_16_53_26.955-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8028-book-2023_01_11_17_05_19.103-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8028-book-2023_01_11_17_21_36.719-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8028-book-2023_01_11_17_39_02.454-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8028-book-2023_01_11_17_39_24.498-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8028-book-2023_01_11_18_02_54.010-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8028-book-2023_01_11_18_14_26.731-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8028-book-2023_01_12_18_43_08.983-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8028-book-2023_01_12_18_46_11.193-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8028-book-2023_01_13_11_55_43.648-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8028-book-2023_01_13_12_49_41.157-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8028-book-2023_01_13_13_47_21.719-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8028-book-2023_01_15_14_23_45.815-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8028-book-2023_01_17_14_57_17.136-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8028-book-2023_01_17_15_10_01.663-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "4a.8028-book-2023_01_17_15_23_59.829-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8028-drink-2023_01_10_15_11_59.515-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8028-drink-2023_01_10_16_26_29.145-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8028-drink-2023_01_10_16_47_28.186-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8028-drink-2023_01_10_20_35_44.700-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8028-drink-2023_01_11_16_54_49.424-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8028-drink-2023_01_11_17_11_19.003-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8028-drink-2023_01_11_17_20_08.994-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8028-drink-2023_01_11_17_34_46.497-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8028-drink-2023_01_11_17_52_34.814-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8028-drink-2023_01_11_18_04_58.596-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8028-drink-2023_01_12_16_37_17.122-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8028-drink-2023_01_12_18_44_48.028-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8028-drink-2023_01_13_11_44_49.843-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8028-drink-2023_01_13_12_01_25.930-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8028-drink-2023_01_13_12_43_05.418-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8028-drink-2023_01_13_13_48_04.491-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8028-drink-2023_01_15_14_27_28.545-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8028-drink-2023_01_17_14_58_57.399-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8028-drink-2023_01_17_15_09_22.499-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "4a.8028-drink-2023_01_17_15_20_33.926-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.8028-hat-2023_01_10_15_26_53.979-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.8028-hat-2023_01_10_16_33_34.337-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.8028-hat-2023_01_10_19_19_18.582-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.8028-hat-2023_01_10_19_20_57.098-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.8028-hat-2023_01_11_16_59_24.164-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.8028-hat-2023_01_11_17_10_57.103-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.8028-hat-2023_01_11_17_27_19.610-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.8028-hat-2023_01_11_17_32_05.672-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.8028-hat-2023_01_11_17_53_43.840-1.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.8028-hat-2023_01_11_18_06_15.511-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.8028-hat-2023_01_11_18_14_06.529-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.8028-hat-2023_01_12_18_37_34.496-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.8028-hat-2023_01_13_11_49_24.185-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.8028-hat-2023_01_13_12_01_06.009-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.8028-hat-2023_01_13_12_48_50.372-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.8028-hat-2023_01_13_13_42_54.534-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.8028-hat-2023_01_15_14_24_07.261-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.8028-hat-2023_01_17_14_58_01.068-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.8028-hat-2023_01_17_15_12_32.011-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "4a.8028-hat-2023_01_17_15_25_02.936-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8028-shhh-2023_01_10_15_07_09.231-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8028-shhh-2023_01_10_16_28_49.717-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8028-shhh-2023_01_10_16_42_24.340-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8028-shhh-2023_01_10_19_26_32.684-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8028-shhh-2023_01_11_16_54_00.770-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8028-shhh-2023_01_11_17_11_42.601-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8028-shhh-2023_01_11_17_21_36.719-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8028-shhh-2023_01_11_17_37_09.138-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8028-shhh-2023_01_11_17_40_33.020-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8028-shhh-2023_01_11_18_07_54.723-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8028-shhh-2023_01_11_18_13_47.558-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8028-shhh-2023_01_12_18_43_52.833-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8028-shhh-2023_01_13_11_50_55.361-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8028-shhh-2023_01_13_11_57_56.013-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8028-shhh-2023_01_13_13_37_22.356-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8028-shhh-2023_01_13_13_39_54.603-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8028-shhh-2023_01_15_14_22_56.638-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8028-shhh-2023_01_17_14_57_40.039-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8028-shhh-2023_01_17_15_08_07.121-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8028",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "4a.8028-shhh-2023_01_17_15_19_22.343-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8043",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "gtsignstudy4a.8043-book-2023_01_29_19_05_42.429-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8043",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "gtsignstudy4a.8043-book-2023_01_30_16_38_57.539-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8043",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "gtsignstudy4a.8043-book-2023_01_30_17_11_47.414-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8043",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "gtsignstudy4a.8043-book-2023_01_30_17_14_34.342-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8043",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "gtsignstudy4a.8043-book-2023_01_30_18_30_27.816-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8043",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "gtsignstudy4a.8043-book-2023_01_31_17_12_15.985-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8043",
+      "publisher_split": "train",
+      "word": "book",
+      "label": "book",
+      "filename": "gtsignstudy4a.8043-book-2023_01_31_17_36_28.786-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/book.tar"
+    },
+    {
+      "publisher_signer": "4a.8043",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "gtsignstudy4a.8043-drink-2023_01_29_19_08_46.292-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8043",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "gtsignstudy4a.8043-drink-2023_01_30_16_37_46.696-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8043",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "gtsignstudy4a.8043-drink-2023_01_30_17_10_25.945-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8043",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "gtsignstudy4a.8043-drink-2023_01_30_17_35_59.675-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8043",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "gtsignstudy4a.8043-drink-2023_01_30_18_31_37.706-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8043",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "gtsignstudy4a.8043-drink-2023_01_31_17_16_26.138-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8043",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "gtsignstudy4a.8043-drink-2023_01_31_17_36_28.786-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8043",
+      "publisher_split": "train",
+      "word": "drink",
+      "label": "drink",
+      "filename": "gtsignstudy4a.8043-drink-2023_01_31_17_48_55.100-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/drink.tar"
+    },
+    {
+      "publisher_signer": "4a.8043",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "gtsignstudy4a.8043-hat-2023_01_29_19_05_13.133-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.8043",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "gtsignstudy4a.8043-hat-2023_01_30_16_38_33.447-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.8043",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "gtsignstudy4a.8043-hat-2023_01_30_17_13_00.433-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.8043",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "gtsignstudy4a.8043-hat-2023_01_30_17_35_05.013-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.8043",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "gtsignstudy4a.8043-hat-2023_01_30_18_02_42.656-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.8043",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "gtsignstudy4a.8043-hat-2023_01_31_17_14_01.219-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.8043",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "gtsignstudy4a.8043-hat-2023_01_31_17_39_21.611-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.8043",
+      "publisher_split": "train",
+      "word": "hat",
+      "label": "__unknown__",
+      "filename": "gtsignstudy4a.8043-hat-2023_01_31_17_49_41.713-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hat.tar"
+    },
+    {
+      "publisher_signer": "4a.8043",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "gtsignstudy4a.8043-shhh-2023_01_30_06_39_32.544-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8043",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "gtsignstudy4a.8043-shhh-2023_01_30_16_44_40.507-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8043",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "gtsignstudy4a.8043-shhh-2023_01_30_16_53_04.824-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8043",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "gtsignstudy4a.8043-shhh-2023_01_30_17_35_30.848-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8043",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "gtsignstudy4a.8043-shhh-2023_01_30_18_32_49.205-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8043",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "gtsignstudy4a.8043-shhh-2023_01_31_17_13_21.489-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    },
+    {
+      "publisher_signer": "4a.8043",
+      "publisher_split": "train",
+      "word": "shhh",
+      "label": "shhh",
+      "filename": "gtsignstudy4a.8043-shhh-2023_01_31_17_35_20.566-0.mp4",
+      "archive": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/shhh.tar"
+    }
+  ]
+}

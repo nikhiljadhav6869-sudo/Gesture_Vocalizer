@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-08",
+  "status": "ASL_CANDIDATES_FOUND_ISL_UNRESOLVED",
+  "asl": {
+    "candidate_report": "datasets/multilingual/fresh-asl-candidates.json",
+    "people": 5,
+    "recordings": 315,
+    "known_recordings": 236,
+    "unknown_recordings": 79,
+    "ready_for_final_evaluation": false
+  },
+  "isl": [
+    {
+      "dataset": "ISL500",
+      "finding": "All 15 publisher participants already used in the closed pilot; no new people in that acquired release."
+    },
+    {
+      "dataset": "Amrita SLR",
+      "source": "https://data.mendeley.com/datasets/dtg9s785v8/1",
+      "published_signers": 7,
+      "access_check": "Metadata-file endpoint returned HTTP 403 on this review; signer map not inspected."
+    },
+    {
+      "dataset": "FDMSE-ISL",
+      "source": "https://cs.rkmvu.ac.in/~isl/dataset.html",
+      "published_signers": 20,
+      "access_check": "Research-access endpoint returned HTTP 503. Earlier terms review required an institutional application and prohibited commercial use/redistribution. No request sent."
+    },
+    {
+      "dataset": "Agricultural words ISL",
+      "source": "https://data.mendeley.com/datasets/6v53kfxf46/1",
+      "license": "CC BY 4.0",
+      "finding": "Real primary source found; signer map and framing not yet verified. Different vocabulary; not a verified replacement for Hello/Thankyou."
+    },
+    {
+      "dataset": "ISLW",
+      "source": "https://doi.org/10.1145/3530989",
+      "finding": "Paper describes seven signers and 500 words but its repetition and total-video counts are internally inconsistent. No verified download/license/signer mapping obtained; not acquisition-ready."
+    }
+  ],
+  "new_real_training_runs": 0,
+  "old_final_evidence_reused": false,
+  "next_action": "Resolve access, signer metadata, vocabulary and framing for an ISL candidate. Review the combined fresh-evidence plan before acquisition or training."
+}

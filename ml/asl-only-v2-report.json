@@ -1,0 +1,187 @@
+{
+  "status": "FINAL_SCORING_COMPLETE",
+  "languages": {
+    "asl": {
+      "split": "test",
+      "status": "FAILED",
+      "samples": 62,
+      "known_samples": 45,
+      "unknown_samples": 17,
+      "top1": 0.5777777777777777,
+      "top5": 0.9777777777777777,
+      "top5_effective_k": 3,
+      "top5_note": "Raw ranking among known labels; when vocabulary <=5 this is not a useful accuracy measure",
+      "unknown_false_accept_rate": 0.0,
+      "threshold": 0.5,
+      "labels": [
+        "__unknown__",
+        "book",
+        "drink",
+        "shhh"
+      ],
+      "confusion_matrix": [
+        [
+          17,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          3,
+          2,
+          7
+        ],
+        [
+          4,
+          0,
+          11,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          12
+        ]
+      ],
+      "confusion_axes": "rows actual, columns predicted; includes unknown/rejected",
+      "per_sign": {
+        "book": {
+          "samples": 15,
+          "recall": 0.2
+        },
+        "drink": {
+          "samples": 15,
+          "recall": 0.7333333333333333
+        },
+        "shhh": {
+          "samples": 15,
+          "recall": 0.8
+        }
+      },
+      "fixture_only": false,
+      "pass_mark": 0.85,
+      "pack_sha256": "757d10a16615fd47eefa2e68f249585e8cd138a761a637bc0f921ba5461da671",
+      "signers": [
+        "popsign:4a.7003",
+        "popsign:4a.8014",
+        "popsign:4a.8017",
+        "popsign:4a.8028",
+        "popsign:4a.8043"
+      ],
+      "all_test_samples_retained": true,
+      "deaf_verified": false,
+      "beta": true,
+      "app_enabled": false,
+      "supported_signs": [],
+      "signs_meeting_85_percent_recall": [],
+      "per_signer": {
+        "popsign:4a.7003": {
+          "known_samples": 9,
+          "known_correct": 6
+        },
+        "popsign:4a.8014": {
+          "known_samples": 9,
+          "known_correct": 3
+        },
+        "popsign:4a.8017": {
+          "known_samples": 9,
+          "known_correct": 5
+        },
+        "popsign:4a.8028": {
+          "known_samples": 9,
+          "known_correct": 6
+        },
+        "popsign:4a.8043": {
+          "known_samples": 9,
+          "known_correct": 6
+        }
+      }
+    }
+  },
+  "selection_sha256": "d037373dc8b54be940ea25496a028f36a5d0b395f83de896febae5f14d382cf4",
+  "manifest_sha256": "fd8462e84915d432eaae71c2b4bce728f8b551f37bd94a07f72ac254463ef72e",
+  "fixture_only": false,
+  "data_purpose": "research",
+  "sources": {
+    "popsign-v1": {
+      "url": "https://signdata.cc.gatech.edu/view/datasets/popsign_v1_0/index.html",
+      "license": "CC BY 4.0",
+      "license_evidence": "https://signdata.cc.gatech.edu/view/datasets/popsign_v1_0/index.html",
+      "license_reviewed": true,
+      "training_allowed": true,
+      "commercial_allowed": true
+    }
+  },
+  "data_limitations": [
+    "Learning gate on three ASL signs; not an expanded or whole-language release",
+    "Five new publisher signer IDs; a small cohort, no independent Deaf-signer review",
+    "Existing development data has influenced earlier model design; final recordings remain untouched until final scoring"
+  ],
+  "prediction_sha256": {
+    "asl-v2-final-0000.json": "b05e89503c61023cc55fa6a4afb898ae74b1967c5ce0deec6003b07a61e174c5",
+    "asl-v2-final-0001.json": "2408648c70ea978afda2426b385264ec262597a62050929311a52930709e268b",
+    "asl-v2-final-0002.json": "39459ffdff96f17eba705d47c77de9d2d73ff0019c35222a0fef44ac046903b1",
+    "asl-v2-final-0003.json": "7cd449a1c765f4872aa22ac4dd2e5ddff065dbf0a8333312c78d7a0cbdea2f42",
+    "asl-v2-final-0004.json": "d0046fef46d0a983e3316bcbcf0f04b4108f5dfdd02171d61a39f76cf7ce755b",
+    "asl-v2-final-0005.json": "acc95db13463b2a3c33eb0d76e0139ac0053779ef3e982807fbf26616edb3947",
+    "asl-v2-final-0006.json": "af5f6f778726b67aaab2e96f6fd0aa50dd52e204e682e3b7a242b1aca068d1a6",
+    "asl-v2-final-0007.json": "51b97ac35ae3f47b69181659a59ddb1ba9e9936043643fd8f6058f64e51197cc",
+    "asl-v2-final-0008.json": "f97e821de95106076c7df23600ae6d1a4d86d767740fdce8754e801991f9bbdd",
+    "asl-v2-final-0009.json": "e7ac5808e785a8d778434b649d91f2c53494d90a612e793e43cc5877fcafbc5f",
+    "asl-v2-final-0010.json": "cf883e5f952a1671f1b3309c6186d7192c448ce191d4153c22775e3db180f64e",
+    "asl-v2-final-0011.json": "27446036fa77c7e546856a5323995b215bde67924cd6d2e95d0e0a34812a9e8f",
+    "asl-v2-final-0012.json": "7c2db53110a5163e2cf3ab03c6dd150160418203fa7dfc886f11f1a655bcb110",
+    "asl-v2-final-0013.json": "c5b115e0998216db12cad65a782f9e78f41107c6d45a63ced1e869d5f801cd3c",
+    "asl-v2-final-0014.json": "006ae1fb035c38b5104d5cb42c2d8a84b4f762e2390444c7824068604d02718d",
+    "asl-v2-final-0015.json": "f31d2934984240580a9fec582e6bcb35fb02d389c7f8c4256110bed8c936f730",
+    "asl-v2-final-0016.json": "aeb2af03d5e698cad41627299193c484f30c28fa987648d2f37ccf533f0f6be8",
+    "asl-v2-final-0017.json": "079ff33c45e9eb826fbb8de1fe007862bbfe0b8ebd80d6fb898825e360dc3b30",
+    "asl-v2-final-0018.json": "c3f69c7ec0bdd8eeb2608b7074456b8fdea6d9dfd26e106b13c573fb995daa68",
+    "asl-v2-final-0019.json": "3a271321c871d5274d905528bf277d199e38d0377e195cd34595e1db236ce3be",
+    "asl-v2-final-0020.json": "551aef9827e76fbba9185a9676c3ff93b9bf95de1867ee1fe7e90a4ef6dff44e",
+    "asl-v2-final-0021.json": "c9827a4c1fd10423442de99cfb2005fbd5b00c8f10545a7fb09035250672a84a",
+    "asl-v2-final-0022.json": "285cdcaaf9b3f8f5f01fe299975747ce880df94d56d79f3b3cb09982b88a7bc6",
+    "asl-v2-final-0023.json": "2d0bea02bc129beb80848a2b00f2d85446d97af18b87ca4299064a4938031ea4",
+    "asl-v2-final-0024.json": "95d502a921d8709361cd947fd6ef81edf4db6fe4da66a4029127d1a06c8e60d1",
+    "asl-v2-final-0025.json": "7a9edaad3ff2fbc5fd6238f87d5585583c5789c9501efdcd95a2a2bd30321247",
+    "asl-v2-final-0026.json": "d74794d245ef53857043b1eeeb40a0cf2e2a20de830a4d1fb6339209a2b3e384",
+    "asl-v2-final-0027.json": "d4372adcebc4c55b8b5fe848b4c832f42cdeee308c5dac68db5266891577afba",
+    "asl-v2-final-0028.json": "72b68fbba0f74db66c6f2947363dd163fbb19b21827fcd15ec9e7eb7a423ccef",
+    "asl-v2-final-0029.json": "34a4f3a30c0f9c6c7bdfdaadd937a0db7dd9058995619fd64e67296de2827d76",
+    "asl-v2-final-0030.json": "2eefe0d349e29d71e43b7d7bf19cc618ef63eafdf5ff1b825af16d6499545857",
+    "asl-v2-final-0031.json": "b2be4dac59f5ab1a74f7f210eb326d39e76084e0c4ee5654731bc73f4c1b8aa4",
+    "asl-v2-final-0032.json": "8ce2adefab17479185c7fa3fe30c389bcfb5782c957646c429e161c21644a126",
+    "asl-v2-final-0033.json": "2c3e921b08a2e0c4f89584e3b94c58cea1ec1e84ae3cb3ddb7773c2a57a89058",
+    "asl-v2-final-0034.json": "fb2c021cded63c8fadea6653f0e00d5b7fb97842509be3fabb7a01992f61304f",
+    "asl-v2-final-0035.json": "0c838a8f1c877785a3dad629f921621cc5ae034036c4b054588f91b6546b67b9",
+    "asl-v2-final-0036.json": "4ffde860e0aac720b4697a5c937fd358b942a7762055d91da7aa0a49dbbb002f",
+    "asl-v2-final-0037.json": "275f634721f828666dc21b2e117020fb042597a31ea996395fe9f0674df85671",
+    "asl-v2-final-0038.json": "2170d91f1b32c7fa2fe31f8bc74ac335120824b28f4db84c25e98ce19719d148",
+    "asl-v2-final-0039.json": "01dee2f96c2ed03fa71ffc4f0eacfe03079b91f884d080bf94bdcf4b4854ae7c",
+    "asl-v2-final-0040.json": "1980332d0d82162224d53d6642c6dca8652cbf65d4407e8ec062ac7312380a0a",
+    "asl-v2-final-0041.json": "0ea71b406536af1042898d1674c774e3b281d9edb3419ed1adbda456420d7825",
+    "asl-v2-final-0042.json": "389b857dcc0686944ed06197e030b338ad827e5e40955208a8e4fc6bb51467f1",
+    "asl-v2-final-0043.json": "4a78b393f2c31f1c1a31e846353032cfc0f9edf26e9f3e3c89626985cfd6d00a",
+    "asl-v2-final-0044.json": "6fb159b07f6565f1af51c11157e4722549ed2983f7efd4404d97ce24196d4459",
+    "asl-v2-final-0045.json": "37b4a31d2e0572a0a1ed2215a2d87bf6b0eeb9f4ec55ac5f3ff64acc3277d606",
+    "asl-v2-final-0046.json": "4e06bac9fe682d4613a491de682ffe350019d3cae7d9d7e2e70271f6a0933d1c",
+    "asl-v2-final-0047.json": "17f9c62bcf45c987f4beb9f09f80dc3ff1755d0348bc8a654f9d6d347cdb3026",
+    "asl-v2-final-0048.json": "e796038791c30c1367710fc1f4f46d514935f4c76b4bf89e915d928bdcbe5c3d",
+    "asl-v2-final-0049.json": "8396eb09b7b6edc4a14075bacb9b271f1f22b2373254fd8bb28d7e9dd6f1a3fb",
+    "asl-v2-final-0050.json": "c4696b4bd5e6468e5542ca072a0ffed8ae3d5a0828860973f5a7a1d9f1111258",
+    "asl-v2-final-0051.json": "c6079b22e0754129a66e9e34ed140662bb91cd3b6dc640a715ffac66e56db5f0",
+    "asl-v2-final-0052.json": "ae9fa48d0e5842fbe99bb2dcf2806513260ff534c1e1471a3da52f2fa9807015",
+    "asl-v2-final-0053.json": "5352bf632b0b22d5698d6c381e4b2d266427c213205348f4279ff5910d8cabf5",
+    "asl-v2-final-0054.json": "7ac8c23b850aee5b99a7130ccb34395bd1a92eb9cf94a18a3d8c604b8ae25940",
+    "asl-v2-final-0055.json": "69f41765f422f891abbb6e750d145a5ccaeaf4f19f66a92e055154fbcdd9c40d",
+    "asl-v2-final-0056.json": "76ec9f90127dfd54b10a8da1f857b3a977486d39a9c05029538336afe9ecfa47",
+    "asl-v2-final-0057.json": "954eb99ed607225d7b50af3a6acab2ec37b950a98c5c4ccca71b2c61bdcb60b8",
+    "asl-v2-final-0058.json": "4a2e1fbab5de13f32ef2ca22f77da3ddd0a6bf95653804dd3e1762685f82e502",
+    "asl-v2-final-0059.json": "defa180e4515e95c4d9a70c335b4b7921803fc35b1e313511bb1adffcde90bd4",
+    "asl-v2-final-0060.json": "db2e1a595dbca5523b87046727fb5a29dd77e158cd4795e27faa24ae695da03e",
+    "asl-v2-final-0061.json": "af42588ba96b7c29a1035552feb1bace4ca338a5f1716996bd151d41a17bca16"
+  },
+  "app_activation": "Requires Step 4 app tests and reviewed release; no models activated"
+}

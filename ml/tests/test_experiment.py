@@ -13,9 +13,12 @@ from ml.training import train
 from tests.test_sequence_data import fixture_directory, fixture_manifest
 
 
-def experiment_fixture():
+def experiment_fixture(languages=None):
     folder = fixture_directory()
     manifest, doc = fixture_manifest(folder)
+    if languages is not None:
+        doc["samples"] = [row for row in doc["samples"] if row["language"] in languages]
+        manifest.write_text(json.dumps(doc), encoding="utf-8")
     locked = folder / "lock.json"
     lock(manifest, locked)
     cache = folder / "cache"
@@ -37,6 +40,22 @@ def experiment_fixture():
 
 
 class ExperimentChecks(unittest.TestCase):
+    def test_asl_only_study_trains_and_scores_without_isl(self):
+        _, output, _, _, _ = experiment_fixture({"asl"})
+        progress = experiment.run(output)
+        self.assertEqual(set(progress["languages"]), {"asl"})
+        self.assertTrue(progress["loop_finished"])
+        frames = np.zeros((8, DIM), np.float32)
+        frames.reshape(8, 543, 3)[..., 2] = 1
+        with (
+            patch("ml.experiment.Extractor"),
+            patch("ml.experiment.read_clip", return_value=frames),
+        ):
+            result = experiment.final_score(output)
+        self.assertEqual(set(result["languages"]), {"asl"})
+        self.assertEqual(result["languages"]["asl"]["status"], "NOT TESTED")
+        self.assertFalse((output / "final-isl.gvseq").exists())
+
     def test_exact_stopping_and_pass_boundaries(self):
         self.assertFalse(experiment.gain_stops(None, 0.2))
         self.assertFalse(experiment.gain_stops(0.50, 0.51))

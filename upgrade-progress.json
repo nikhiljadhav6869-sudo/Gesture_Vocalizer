@@ -1,6 +1,6 @@
 {
   "step": 3,
-  "status": "TRAINING_REMEDIATION_IMPLEMENTED",
+  "status": "ASL_DEVELOPMENT_EXPANSION_COMPLETE_NO_FRESH_FINAL_COHORT",
   "survey": "datasets/survey-2026-12-04.json",
   "language_count": 20,
   "code_changes_this_step": true,
@@ -22,6 +22,9 @@
       "paid compute",
       "deployment",
       "file deletion"
+    ],
+    "current_language_scope": [
+      "asl"
     ]
   },
   "step_1_approved": true,
@@ -31,7 +34,7 @@
   "verification": "ml/step3-verification.json",
   "step_2_implementation": "IMPLEMENTED_AND_SOFTWARE_TESTED",
   "step_2_real_training": "SHARED_GRU_AND_TCN_TRAINED",
-  "next_action": "Review the draft new-study plan and acquire qualifying fresh final evidence before another real training study.",
+  "next_action": "Verify a fresh independent final cohort and reviewed correspondence for all three sign variants before another training study. No new signs enabled.",
   "language_results": {
     "isl": {
       "status": "FAILED",
@@ -56,56 +59,124 @@
       ],
       "supported_signs": [],
       "enabled": false,
-      "scope": "Small research pilot; not release certification",
-      "release_status": "NOT TESTED"
+      "scope": "Historical joint pilot; no new ISL training in the ASL-only study",
+      "release_status": "NOT TESTED",
+      "report": "ml/public-pilot-report.json"
     },
     "asl": {
+      "split": "test",
       "status": "FAILED",
-      "top1": 0.0,
-      "top5": 0.9791666666666666,
+      "samples": 62,
+      "known_samples": 45,
+      "unknown_samples": 17,
+      "top1": 0.5777777777777777,
+      "top5": 0.9777777777777777,
+      "top5_effective_k": 3,
+      "top5_note": "Raw ranking among known labels; when vocabulary <=5 this is not a useful accuracy measure",
+      "unknown_false_accept_rate": 0.0,
+      "threshold": 0.5,
+      "labels": [
+        "__unknown__",
+        "book",
+        "drink",
+        "shhh"
+      ],
       "confusion_matrix": [
         [
-          30,
+          17,
           0,
           0,
           0
         ],
         [
-          16,
+          3,
+          3,
+          2,
+          7
+        ],
+        [
+          4,
           0,
-          0,
+          11,
           0
         ],
         [
-          16,
           0,
+          3,
           0,
-          0
-        ],
-        [
-          16,
-          0,
-          0,
-          0
+          12
         ]
       ],
+      "confusion_axes": "rows actual, columns predicted; includes unknown/rejected",
+      "per_sign": {
+        "book": {
+          "samples": 15,
+          "recall": 0.2
+        },
+        "drink": {
+          "samples": 15,
+          "recall": 0.7333333333333333
+        },
+        "shhh": {
+          "samples": 15,
+          "recall": 0.8
+        }
+      },
+      "fixture_only": false,
+      "pass_mark": 0.85,
+      "pack_sha256": "757d10a16615fd47eefa2e68f249585e8cd138a761a637bc0f921ba5461da671",
+      "signers": [
+        "popsign:4a.7003",
+        "popsign:4a.8014",
+        "popsign:4a.8017",
+        "popsign:4a.8028",
+        "popsign:4a.8043"
+      ],
+      "all_test_samples_retained": true,
+      "deaf_verified": false,
+      "beta": true,
+      "app_enabled": false,
       "supported_signs": [],
+      "signs_meeting_85_percent_recall": [],
+      "per_signer": {
+        "popsign:4a.7003": {
+          "known_samples": 9,
+          "known_correct": 6
+        },
+        "popsign:4a.8014": {
+          "known_samples": 9,
+          "known_correct": 3
+        },
+        "popsign:4a.8017": {
+          "known_samples": 9,
+          "known_correct": 5
+        },
+        "popsign:4a.8028": {
+          "known_samples": 9,
+          "known_correct": 6
+        },
+        "popsign:4a.8043": {
+          "known_samples": 9,
+          "known_correct": 6
+        }
+      },
+      "scope": "Three-sign PopSign learning gate on five previously unused publisher participants; not release certification",
+      "release_status": "NOT TESTED",
       "enabled": false,
-      "scope": "Small research pilot; not release certification",
-      "release_status": "NOT TESTED"
+      "report": "ml/asl-only-v2-report.json"
     }
   },
   "step_3_approved": true,
   "step_3_implementation": "IMPLEMENTED_AND_SOFTWARE_TESTED",
-  "step_3_real_training": "FINAL_SCORING_COMPLETE",
+  "step_3_real_training": "ASL_ONLY_FINAL_SCORING_COMPLETE",
   "data_review": "datasets/multilingual/data-review-step3.json",
   "user_reports_dataset_or_signer_map_available": false,
   "user_dataset_path": null,
   "pending_input": null,
   "public_pilot": ".local/public-pilot-v1/manifest.json",
-  "updated_date": "2026-12-08",
-  "prepared_development_clips": 225,
-  "required_development_clips": 225,
+  "updated_date": "2026-12-13",
+  "prepared_development_clips": 177,
+  "required_development_clips": 177,
   "test_feature_files": 0,
   "public_pilot_experiment": "C:\\Users\\Nikhil Jadhav\\OneDrive\\Documents\\ChatGPT\\Gesture Vocalizer\\.local\\public-pilot-v1\\rounds",
   "rounds_per_language": {
@@ -123,6 +194,28 @@
     "guarded_repeat_identical": true
   },
   "future_training_policy": "balanced-validation-v2",
-  "new_real_training_runs": 0,
-  "next_study_plan": "ml/next-study-plan.json"
+  "new_real_training_runs": 4,
+  "next_study_plan": "ml/next-study-plan.json",
+  "fresh_evidence_review": "datasets/multilingual/fresh-evidence-review.json",
+  "current_study": "ml/asl-only-study.json",
+  "asl_first_approved": true,
+  "current_final_report": "ml/asl-only-v2-report.json",
+  "current_verification": "ml/asl-only-v2-verification.json",
+  "current_study_rounds": {
+    "asl": 2
+  },
+  "current_training_fits": 4,
+  "current_data_phase": ".local/asl-development-v3/acquisition-plan.json",
+  "current_source_review": "datasets/multilingual/asl-fresh-evidence-2026-12-11.json",
+  "data_phase_approved": true,
+  "current_phase_training_runs": 0,
+  "data_phase_status": "COMPLETE_WITH_FINAL_COHORT_UNRESOLVED",
+  "data_phase_report": "ml/asl-development-v3-acquisition.json",
+  "data_phase_verification": "ml/asl-development-v3-verification.json",
+  "data_phase_summary": "ml/asl-development-v3-results.md",
+  "available_development_clips": 563,
+  "available_training_clips": 527,
+  "available_validation_clips": 36,
+  "additional_development_clips": 386,
+  "python_environments_repaired": true
 }

@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-08",
-  "status": "DRAFT_NOT_READY_FOR_TRAINING",
+  "date": "2026-12-13",
+  "status": "DEVELOPMENT_READY_FRESH_FINAL_COHORT_UNVERIFIED",
   "training_policy": {
     "version": "balanced-validation-v2",
     "class_balance": "inverse training frequency, effective example-weight mean 1",
@@ -13,7 +13,6 @@
     "exact_tie": "retain earlier epoch"
   },
   "languages": [
-    "isl",
     "asl"
   ],
   "pass_top1": 0.85,
@@ -26,11 +25,25 @@
     "Review rights for every shared-base source; ISL500 remains research-only"
   ],
   "unresolved": [
-    "No new qualifying final dataset has been acquired or locked",
-    "No new real-data accuracy result exists",
-    "Independent Deaf-signer verification and mobile/app measurements remain outstanding"
+    "All 47 reviewed PopSign v1 participants are already exposed in project history.",
+    "PopSign v2.1 uses renamed IDs for these known labels; exact word/timestamp matches link all 47 to v1. They are excluded from fresh-person claims.",
+    "ASL Citizen and MS-ASL lack exact SHHH labels. Cross-source participant identity and sign-variant correspondence remain unverified. ASL Citizen is non-commercial research only.",
+    "No new trained model or accuracy result; the last ASL result remains FAILED at 26/45."
   ],
-  "closed_experiment": ".local/public-pilot-v1/rounds",
+  "closed_experiment": ".local/asl-only-v2/rounds",
   "closed_test_reuse_allowed": false,
-  "approval_checkpoint": "Review data and protocol before starting a new real training study"
+  "approval_checkpoint": "Data phase complete. A new study still requires verified fresh final participants and reviewed sign labels; no test reuse, pass-mark reduction or activation.",
+  "fresh_evidence_review": "datasets/multilingual/fresh-evidence-review.json",
+  "deferred_languages": [
+    "isl"
+  ],
+  "current_study": "ml/asl-only-study.json",
+  "authorization": "User approved next data phase on 2026-12-11",
+  "historical_closed_experiment": ".local/public-pilot-v1/rounds",
+  "final_report": "ml/asl-only-v2-report.json",
+  "current_source_review": "datasets/multilingual/asl-fresh-evidence-2026-12-11.json",
+  "development_acquisition": ".local/asl-development-v3/acquisition-plan.json",
+  "development_report": "ml/asl-development-v3-acquisition.json",
+  "development_verification": "ml/asl-development-v3-verification.json",
+  "development_summary": "ml/asl-development-v3-results.md"
 }

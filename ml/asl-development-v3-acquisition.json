@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-11",
+  "status": "DEVELOPMENT_ONLY_NO_FINAL_COHORT",
+  "experiment_ready": false,
+  "additional_clips": 386,
+  "additional_counts": {
+    "book": 104,
+    "drink": 104,
+    "shhh": 104,
+    "airplane": 28,
+    "hat": 46
+  },
+  "total_development_clips": 563,
+  "split_counts": {
+    "train": 527,
+    "validation": 36
+  },
+  "training_label_counts": {
+    "book": 128,
+    "drink": 128,
+    "shhh": 118,
+    "__unknown__": 153
+  },
+  "train_people": 26,
+  "validation_people": 8,
+  "new_final_clips": 0,
+  "new_training_runs": 0,
+  "video_decodes": 0,
+  "closed_evidence_unchanged": true,
+  "reserved_test_hash_overlap": 0,
+  "inventory_sha256": "3c79142af7a2490b301bed9010736d25950cfe3df1b628d8498aa19a4d1c3dcf",
+  "acquisition_plan_sha256": "d7bc4f36f8e481a554467d047bad63eb52abe3ce3005c3452aac9553dd49f6e1",
+  "download_bytes": 2338295405,
+  "enabled_signs": []
+}

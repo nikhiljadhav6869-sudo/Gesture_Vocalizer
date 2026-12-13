@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-10",
+  "report": "ml/asl-only-v2-report.json",
+  "report_sha256": "4994e022a242966d60c2a0c7f9cae3229296803b79ef9b132fcbc0d7e2172695",
+  "completed_report_replay_identical": true,
+  "test_video_decodes_during_verification": 0,
+  "prediction_records_verified": 62,
+  "all_62_samples_retained": true,
+  "historical_pilot_artifacts_unchanged": true,
+  "rounds_completed": 2,
+  "selected_architecture": "gru",
+  "stop_reason": "IMPROVEMENT_UNDER_ONE_PERCENTAGE_POINT",
+  "new_signs_enabled": []
+}

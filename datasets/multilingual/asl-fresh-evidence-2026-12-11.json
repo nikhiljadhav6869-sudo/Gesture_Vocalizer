@@ -1,0 +1,254 @@
+{
+  "date": "2026-12-11",
+  "status": "NO_VERIFIED_FRESH_FINAL_COHORT",
+  "scope": [
+    "book",
+    "drink",
+    "shhh"
+  ],
+  "new_test_people_verified": 0,
+  "new_test_clips_downloaded": 0,
+  "test_video_decodes": 0,
+  "new_training_runs": 0,
+  "popsign_v1": {
+    "source": "https://signdata.cc.gatech.edu/view/datasets/popsign_v1_0/index.html",
+    "license": "CC BY 4.0",
+    "commercial_allowed": true,
+    "people_in_reviewed_five_word_metadata": 47,
+    "people_already_present_in_workspace_history": 47,
+    "fresh_people_remaining": 0
+  },
+  "popsign_v2_1": {
+    "source": "https://signdata.cc.gatech.edu/view/datasets/popsign_v2_1/index.html",
+    "license": "CC BY 4.0",
+    "commercial_allowed": true,
+    "word_metadata": {
+      "book": {
+        "metadata_clips": 852,
+        "publisher_ids": 47,
+        "matching_word_timestamp_suffixes": 849,
+        "ids_without_v1_suffix_match": []
+      },
+      "drink": {
+        "metadata_clips": 851,
+        "publisher_ids": 47,
+        "matching_word_timestamp_suffixes": 850,
+        "ids_without_v1_suffix_match": []
+      },
+      "shhh": {
+        "metadata_clips": 887,
+        "publisher_ids": 47,
+        "matching_word_timestamp_suffixes": 886,
+        "ids_without_v1_suffix_match": []
+      },
+      "airplane": {
+        "metadata_clips": 485,
+        "publisher_ids": 40,
+        "matching_word_timestamp_suffixes": 431,
+        "ids_without_v1_suffix_match": []
+      },
+      "hat": {
+        "metadata_clips": 753,
+        "publisher_ids": 43,
+        "matching_word_timestamp_suffixes": 753,
+        "ids_without_v1_suffix_match": []
+      }
+    },
+    "mapped_id_count": 47,
+    "mapping_conflicts": {},
+    "mapping_evidence": ".local/asl-fresh-review-2026-12-11/v2-renaming-audit.json",
+    "mapping_sha256": "9f1cfdbc417fb9fe6912d2cbc5fc3616c54c4623b42f53cadf4e826bc5935ba0",
+    "interpretation": "Evidence of renamed v1 recordings; different ID strings are not proof of fresh people. This inferred map is only used to exclude candidates, not to certify identities.",
+    "fresh_test_cohort_verified": false,
+    "paper_context": "The 2026 v2.0 paper reports 76 signers overall. The checked v2.1 metadata for each current known label has 47 IDs; all have matching v1 word/timestamp suffixes. Overall corpus counts do not establish fresh people for these three labels.",
+    "paper": "https://ieeexplore.ieee.org/abstract/document/11556933"
+  },
+  "asl_citizen": {
+    "source": "https://www.microsoft.com/en-us/research/project/asl-citizen/",
+    "license_evidence": "https://www.microsoft.com/en-us/research/project/asl-citizen/dataset-license/",
+    "license": "Microsoft Research License: non-commercial, non-revenue-generating research only; no redistribution of data or modifications",
+    "commercial_allowed": false,
+    "download": "https://download.microsoft.com/download/b/8/8/b88c0bae-e6c1-43e1-8726-98cf5af36ca4/ASL_Citizen.zip",
+    "publisher_samples": 83399,
+    "publisher_signs": 2731,
+    "publisher_signers": 52,
+    "relevant_counts": {
+      "train": {
+        "BOOK": {
+          "clips": 15,
+          "signers": 15,
+          "asl_lex_codes": [
+            "A_01_027"
+          ]
+        },
+        "DRINK1": {
+          "clips": 14,
+          "signers": 14,
+          "asl_lex_codes": [
+            "B_02_012"
+          ]
+        },
+        "DRINK2": {
+          "clips": 14,
+          "signers": 13,
+          "asl_lex_codes": [
+            "K_03_092"
+          ]
+        },
+        "QUIET": {
+          "clips": 15,
+          "signers": 14,
+          "asl_lex_codes": [
+            "C_01_037"
+          ]
+        }
+      },
+      "val": {
+        "BOOK": {
+          "clips": 4,
+          "signers": 4,
+          "asl_lex_codes": [
+            "A_01_027"
+          ]
+        },
+        "DRINK1": {
+          "clips": 4,
+          "signers": 4,
+          "asl_lex_codes": [
+            "B_02_012"
+          ]
+        },
+        "DRINK2": {
+          "clips": 5,
+          "signers": 3,
+          "asl_lex_codes": [
+            "K_03_092"
+          ]
+        },
+        "QUIET": {
+          "clips": 4,
+          "signers": 4,
+          "asl_lex_codes": [
+            "C_01_037"
+          ]
+        }
+      },
+      "test": {
+        "BOOK": {
+          "clips": 12,
+          "signers": 11,
+          "asl_lex_codes": [
+            "A_01_027"
+          ]
+        },
+        "DRINK1": {
+          "clips": 13,
+          "signers": 11,
+          "asl_lex_codes": [
+            "B_02_012"
+          ]
+        },
+        "DRINK2": {
+          "clips": 11,
+          "signers": 11,
+          "asl_lex_codes": [
+            "K_03_092"
+          ]
+        },
+        "QUIET": {
+          "clips": 12,
+          "signers": 11,
+          "asl_lex_codes": [
+            "C_01_037"
+          ]
+        }
+      }
+    },
+    "exact_shhh_label": false,
+    "label_mapping_reviewed": false,
+    "cross_source_person_overlap_verified": false,
+    "disposition": "Metadata-only lead. BOOK, DRINK1, DRINK2 and QUIET must not be automatically equated to PopSign labels. No videos acquired or used."
+  },
+  "ms_asl": {
+    "source": "https://www.microsoft.com/en-us/research/project/ms-asl/",
+    "catalog": "https://microsoft.github.io/data-for-society/dataset?d=MS-ASL-American-Sign-Language-Dataset",
+    "download": "https://download.microsoft.com/download/3/c/a/3ca92c78-1c4a-4a91-a7ee-6980c1d242ec/MS-ASL.zip",
+    "license": "C-UDA 0.1 supplied with official metadata; full use/underlying-video rights review pending",
+    "commercial_allowed": null,
+    "metadata_class_count": 1000,
+    "relevant_counts": {
+      "train": {
+        "book": {
+          "clips": 36,
+          "signers": 20
+        },
+        "drink": {
+          "clips": 43,
+          "signers": 24
+        },
+        "quiet": {
+          "clips": 25,
+          "signers": 14
+        }
+      },
+      "val": {
+        "book": {
+          "clips": 12,
+          "signers": 9
+        },
+        "drink": {
+          "clips": 7,
+          "signers": 6
+        },
+        "quiet": {
+          "clips": 2,
+          "signers": 2
+        }
+      },
+      "test": {
+        "book": {
+          "clips": 10,
+          "signers": 7
+        },
+        "drink": {
+          "clips": 4,
+          "signers": 4
+        },
+        "quiet": {
+          "clips": 7,
+          "signers": 3
+        }
+      }
+    },
+    "exact_shhh_label": false,
+    "quiet_shhh_synonym_mapping_found": false,
+    "cross_source_person_overlap_verified": false,
+    "video_availability_verified": false,
+    "disposition": "Metadata-only lead. URL annotations are not acquired playable recordings. No videos downloaded or used."
+  },
+  "metadata_hashes": {
+    "airplane.json": "01c5fc7b11ba909a0fd5631fb7daa8d8b3346c4e41e137a15bacf4bf543bc6da",
+    "book.json": "7b3a928dc226da2b94b36c3795413dd42a3df8d8488a163ca455b43857313d3f",
+    "citizen-relevant-counts.json": "019bf8a419d2e0c68f9340bbc5a766eee6a7d02229e250e2e8ad0ccd30d31cdd",
+    "citizen-test.csv": "b1dee8f81204895ca1760f6bd582eec84cf390b9c97c4387e49b9cc6b906b21e",
+    "citizen-train.csv": "87a105649b98ea577182ebfce49d59fe9ca834a2489384f6fe7bc03f14966329",
+    "citizen-val.csv": "6ac78c9d551dfcc81d225a5279d7637c2891a4490851234be6e4674666e21366",
+    "citizen-vocabulary-check.json": "71ca8b68f5e550eea368a632ca7210a4f0d3146be94d4c23068ea9e49a771050",
+    "citizen-zip-metadata.json": "0aec552d7462a0e09acfe1875f7fb206b8b06b614f914da422d165f8f1f3d370",
+    "drink.json": "85416d7993516157fb4ce6d26321e42d84ce866daf2bd0fb9647a73c330bfe9e",
+    "fetch-results.json": "4c4281000a550113cacf6d1dcc0d1a63fa94337ecb0501a55bf81c80003d7504",
+    "hat.json": "3594f2b3090ffb501abd7bf644bb898ebcaf2390c253b049222b1bc7798dfc41",
+    "MS-ASL.zip": "a8562008309eea4129e1bc0ed7f654a314fee195227222859657e307b6434c34",
+    "msasl-metadata-review.json": "e3f43d8fdc1944ed48f51eea3bbbc8f7f10df5e772139faa6ca07be14e895889",
+    "shhh.json": "a0205efc44c39f87e7a739b2d1c2a16c62ebfe62f21aab7344759a4972cc61f8",
+    "v2-renaming-audit.json": "9f1cfdbc417fb9fe6912d2cbc5fc3616c54c4623b42f53cadf4e826bc5935ba0"
+  },
+  "required_before_new_study": [
+    "Verify a genuinely fresh final participant cohort against previous development and evaluation exposure.",
+    "Obtain reviewed correspondence for all three sign variants if using another corpus; do not substitute QUIET for SHHH without evidence.",
+    "Review applicable dataset/video rights, preserve original recordings, then freeze a new budget and signer-disjoint split before training."
+  ],
+  "training_data_acquisition": ".local/asl-development-v3/acquisition-plan.json",
+  "previous_final_results_unchanged": true,
+  "new_signs_enabled": []
+}

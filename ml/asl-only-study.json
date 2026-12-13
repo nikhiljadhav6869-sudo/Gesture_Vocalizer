@@ -1,0 +1,157 @@
+{
+  "date": "2026-12-10",
+  "status": "FINAL_SCORING_COMPLETE_FAILED",
+  "scope": "ASL_ONLY_LEARNING_GATE",
+  "authorization": "User approved ASL-first development and controlled study",
+  "language": "asl",
+  "candidate_signs": [
+    "book",
+    "drink",
+    "shhh"
+  ],
+  "counts": {
+    "train": 141,
+    "validation": 36,
+    "test": 62,
+    "test_people": 5
+  },
+  "epochs_per_fit": 40,
+  "maximum_rounds": 5,
+  "stop_gain_under": 0.01,
+  "pass_top1": 0.85,
+  "source": "https://signdata.cc.gatech.edu/view/datasets/popsign_v1_0/index.html",
+  "source_license": "CC BY 4.0",
+  "isl_weights_used": false,
+  "training_policy": "balanced-validation-v2",
+  "directory": ".local/asl-only-v2",
+  "feature_cache": ".local/public-pilot-v1/features",
+  "final_set_selection": "First up to three filenames per word per previously unused person; fixed before download or scoring",
+  "planned_expansion": "datasets/multilingual/asl-expansion-plan.json",
+  "software_checks": {
+    "app_and_data": 23,
+    "neural_and_protocol": 19
+  },
+  "current_accuracy": 0.5777777777777777,
+  "enabled_new_signs": [],
+  "rounds_completed": 2,
+  "selected_architecture": "gru",
+  "stop_reason": "IMPROVEMENT_UNDER_ONE_PERCENTAGE_POINT",
+  "transformer_tested": false,
+  "validation_rounds": [
+    {
+      "round": 1,
+      "architecture": "gru",
+      "top1": 0.8461538461538461,
+      "unknown_false_accept_rate": 0.0
+    },
+    {
+      "round": 2,
+      "architecture": "tcn",
+      "top1": 0.7692307692307693,
+      "unknown_false_accept_rate": 0.0
+    }
+  ],
+  "final_result": {
+    "split": "test",
+    "status": "FAILED",
+    "samples": 62,
+    "known_samples": 45,
+    "unknown_samples": 17,
+    "top1": 0.5777777777777777,
+    "top5": 0.9777777777777777,
+    "top5_effective_k": 3,
+    "top5_note": "Raw ranking among known labels; when vocabulary <=5 this is not a useful accuracy measure",
+    "unknown_false_accept_rate": 0.0,
+    "threshold": 0.5,
+    "labels": [
+      "__unknown__",
+      "book",
+      "drink",
+      "shhh"
+    ],
+    "confusion_matrix": [
+      [
+        17,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        3,
+        2,
+        7
+      ],
+      [
+        4,
+        0,
+        11,
+        0
+      ],
+      [
+        0,
+        3,
+        0,
+        12
+      ]
+    ],
+    "confusion_axes": "rows actual, columns predicted; includes unknown/rejected",
+    "per_sign": {
+      "book": {
+        "samples": 15,
+        "recall": 0.2
+      },
+      "drink": {
+        "samples": 15,
+        "recall": 0.7333333333333333
+      },
+      "shhh": {
+        "samples": 15,
+        "recall": 0.8
+      }
+    },
+    "fixture_only": false,
+    "pass_mark": 0.85,
+    "pack_sha256": "757d10a16615fd47eefa2e68f249585e8cd138a761a637bc0f921ba5461da671",
+    "signers": [
+      "popsign:4a.7003",
+      "popsign:4a.8014",
+      "popsign:4a.8017",
+      "popsign:4a.8028",
+      "popsign:4a.8043"
+    ],
+    "all_test_samples_retained": true,
+    "deaf_verified": false,
+    "beta": true,
+    "app_enabled": false,
+    "supported_signs": [],
+    "signs_meeting_85_percent_recall": [],
+    "per_signer": {
+      "popsign:4a.7003": {
+        "known_samples": 9,
+        "known_correct": 6
+      },
+      "popsign:4a.8014": {
+        "known_samples": 9,
+        "known_correct": 3
+      },
+      "popsign:4a.8017": {
+        "known_samples": 9,
+        "known_correct": 5
+      },
+      "popsign:4a.8028": {
+        "known_samples": 9,
+        "known_correct": 6
+      },
+      "popsign:4a.8043": {
+        "known_samples": 9,
+        "known_correct": 6
+      }
+    }
+  },
+  "final_report": "ml/asl-only-v2-report.json",
+  "verification": "ml/asl-only-v2-verification.json",
+  "results_summary": "ml/asl-only-v2-results.md",
+  "next_action": "Await review of this closed study. Proposed next phase: expand development recordings for the same vocabulary and verify a fresh independent final cohort before a new study.",
+  "test_set_closed": true
+}

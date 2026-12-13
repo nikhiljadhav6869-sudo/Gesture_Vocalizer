@@ -1,0 +1,64 @@
+{
+  "stage": "WAITING_FOR_LEARNING_GATE_PASS",
+  "current_gate": [
+    "book",
+    "drink",
+    "shhh"
+  ],
+  "proposed_additions": [
+    {
+      "word": "water",
+      "status": "METADATA_VERIFIED_NOT_TRAINED",
+      "source": "https://signdata.cc.gatech.edu/view/datasets/popsign_v1_0/game/water/index.html",
+      "publisher_clip_counts": {
+        "test": 150,
+        "train": 393,
+        "val": 93
+      }
+    },
+    {
+      "word": "food",
+      "status": "METADATA_VERIFIED_NOT_TRAINED",
+      "source": "https://signdata.cc.gatech.edu/view/datasets/popsign_v1_0/game/food/index.html",
+      "publisher_clip_counts": {
+        "test": 145,
+        "train": 576,
+        "val": 155
+      }
+    },
+    {
+      "word": "please",
+      "status": "METADATA_VERIFIED_NOT_TRAINED",
+      "source": "https://signdata.cc.gatech.edu/view/datasets/popsign_v1_0/game/please/index.html",
+      "publisher_clip_counts": {
+        "test": 155,
+        "train": 569,
+        "val": 159
+      }
+    },
+    {
+      "word": "hello",
+      "status": "METADATA_VERIFIED_NOT_TRAINED",
+      "source": "https://signdata.cc.gatech.edu/view/datasets/popsign_v1_0/game/hello/index.html",
+      "publisher_clip_counts": {
+        "test": 151,
+        "train": 552,
+        "val": 157
+      }
+    },
+    {
+      "word": "thankyou",
+      "status": "METADATA_VERIFIED_NOT_TRAINED",
+      "source": "https://signdata.cc.gatech.edu/view/datasets/popsign_v1_0/game/thankyou/index.html",
+      "publisher_clip_counts": {
+        "test": 155,
+        "train": 557,
+        "val": 152
+      }
+    }
+  ],
+  "enable_only_after_85_percent_test_and_app_checks": true,
+  "new_accuracy_results": null,
+  "learning_gate_result": "FAILED",
+  "learning_gate_report": "ml/asl-only-v2-report.json"
+}

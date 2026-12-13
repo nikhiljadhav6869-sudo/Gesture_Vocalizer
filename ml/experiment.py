@@ -84,8 +84,9 @@ def start(lock_path, cache, output, epochs=10, batch_size=16, seed=42):
         lambda p: Path(p).resolve(), (lock_path, cache, output)
     )
     locked, doc = locked_data(lock_path)
-    if {row["language"] for row in doc["samples"]} != {"isl", "asl"}:
-        raise ValueError("Both ISL and ASL are required for the first shared base")
+    study_languages = sorted({row["language"] for row in doc["samples"]})
+    if set(study_languages) not in ({"asl"}, {"isl", "asl"}):
+        raise ValueError("Supported study scopes are ASL-only or ISL plus ASL")
     features = feature_snapshot(doc, cache)
     # Claim the existing data lock before any training. A new output folder cannot reset its budget.
     owner = lock_path.with_suffix(".experiment.json")
@@ -100,6 +101,7 @@ def start(lock_path, cache, output, epochs=10, batch_size=16, seed=42):
     output.mkdir(parents=True, exist_ok=False)
     spec = {
         "version": 1,
+        "languages": study_languages,
         "lock": str(lock_path),
         "lock_sha256": sha256(lock_path),
         "manifest_sha256": locked["manifest_sha256"],
@@ -192,7 +194,7 @@ def status(folder):
     spec = read_json(folder / "experiment.json")
     languages = {
         lang: {"rounds": 0, "best": None, "stopped": False, "stop_reason": None}
-        for lang in ("isl", "asl")
+        for lang in spec.get("languages", ["isl", "asl"])
     }
     rounds = sorted(folder.glob("round-*/started.json"))
     for marker in rounds:

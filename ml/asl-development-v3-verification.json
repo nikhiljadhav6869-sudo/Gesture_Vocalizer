@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-13",
+  "acquisition_report": "ml/asl-development-v3-acquisition.json",
+  "report_sha256": "1dafec42903cc735d6abdca8fc88d7795cfac7150bdde22b10dcc62cf2be9847",
+  "clips_verified": 563,
+  "additional_clips_verified": 386,
+  "all_baseline_development_rows_unchanged": true,
+  "validation_rows_unchanged": 36,
+  "completed_acquisition_replayed_without_network": true,
+  "training_audit_rejects_missing_final_split": true,
+  "closed_study_evidence_unchanged": true,
+  "software_tests": {
+    "acquisition": 6,
+    "app_and_data": 23
+  },
+  "python_environments_repaired": true,
+  "training_runs": 0,
+  "video_decodes": 0,
+  "new_signs_enabled": []
+}

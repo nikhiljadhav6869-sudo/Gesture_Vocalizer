@@ -214,8 +214,8 @@ def train(
         lang: sorted({r["label"] for r in doc["samples"] if r["language"] == lang})
         for lang in sorted({r["language"] for r in doc["samples"]})
     }
-    if set(labels) != {"isl", "asl"}:
-        raise ValueError("The first shared base requires both ISL and ASL")
+    if set(labels) not in ({"asl"}, {"isl", "asl"}):
+        raise ValueError("Supported study scopes are ASL-only or ISL plus ASL")
     seed_everything(seed)
     if base is not None:
         if language not in labels:
