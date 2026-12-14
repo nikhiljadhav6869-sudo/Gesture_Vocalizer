@@ -5,13 +5,44 @@ const assert=require('node:assert/strict')
 const args=process.argv.slice(2)
 const appleControls=args.includes('--apple-controls')
 const webcamCheck=args.includes('--webcam-check')
-const langs=args.filter(arg=>arg!=='--apple-controls'&&arg!=='--webcam-check')
+const glove=args.includes('--glove')
+const langs=args.filter(arg=>!['--apple-controls','--webcam-check','--glove'].includes(arg))
+if(glove&&!langs.length)throw Error('Specify a language for --glove, e.g. isl asl --glove')
 ;(async()=>{
  const browser=await chromium.launch({channel:process.env.GV_BROWSER||'msedge',headless:true,args:['--autoplay-policy=no-user-gesture-required']})
  try{
  const page=await browser.newPage()
- let predictions=0
- page.on('response',response=>{if(response.ok()&&response.url().endsWith('/predict'))predictions++})
+ const errors=[]
+ page.on('pageerror',e=>errors.push(e.message))
+ if(glove)await page.addInitScript(()=>{
+   // Only the serial device is simulated. Use the installed models and normal caption path.
+   const device=window.replayBoard={messages:[],open:false}
+   Object.defineProperty(navigator,'serial',{value:{async requestPort(){
+     let timer,rx
+     return {
+       readable:new ReadableStream({start(c){rx=c},cancel(){clearInterval(timer)}}),
+       writable:new WritableStream({write(bytes){
+         const line=new TextDecoder().decode(bytes)
+         const match=/^GV1\t([1-9]\d{0,8})\t(ASL|ISL)\t0\t([ -~]{1,100})\n$/.exec(line)
+         if(!match)throw Error('Invalid board caption')
+         device.messages.push({language:match[2],caption:match[3],ms:Math.round(performance.now()-window.videoStart)})
+         rx.enqueue(new TextEncoder().encode(JSON.stringify({gv:1,ack:Number(match[1])})+'\n'))
+       }}),
+       async open({baudRate}){
+         if(baudRate!==115200||device.open)throw Error('Unexpected serial session')
+         device.open=true
+         const data=new TextEncoder().encode('{"gv":1,"flex":[900,900,900,900,900],"imu":null,"oled":true}\n')
+         timer=setInterval(()=>rx.enqueue(data),100)
+       },
+       async close(){clearInterval(timer);device.open=false}
+     }
+   }}})
+ })
+ let predictions=0,frames=0
+ page.on('response',response=>{
+   if(response.ok()&&response.url().endsWith('/predict'))predictions++
+   if(response.ok()&&response.url().endsWith('/frame'))frames++
+ })
  await page.addInitScript(()=>{
    window.audioEvents=[]
    if(window.speechSynthesis){
@@ -37,10 +68,15 @@ const langs=args.filter(arg=>arg!=='--apple-controls'&&arg!=='--webcam-check')
    const name=(lang==='asl'?'American':'Indian')+' Sign Language ('+lang.toUpperCase()+')'
    await page.getByRole('button',{name,exact:true}).click()
    await page.getByText(/Model ready ·/).waitFor()
+   if(glove){
+     if(lang==='asl'&&appleControls)assert.equal(items.filter(c=>c.label===null).length,5)
+     await page.getByRole('button',{name:'Connect hardware',exact:true}).click()
+     await page.getByText('Connected',{exact:true}).waitFor()
+   }
    for(const clip of items){
      file=clip.path
-     predictions=0
-     await page.evaluate(()=>{window.audioEvents=[]})
+     predictions=frames=0
+     await page.evaluate(()=>{window.audioEvents=[];if(window.replayBoard)window.replayBoard.messages=[]})
      await page.getByRole('button',{name:'Start camera',exact:true}).click()
      let metric
      if(clip.label===null){
@@ -58,21 +94,43 @@ const langs=args.filter(arg=>arg!=='--apple-controls'&&arg!=='--webcam-check')
        }
        metric.audio=await page.evaluate(()=>window.audioEvents)
      }catch(e){metric={caption:null,state:await page.locator('.camera-controls').innerText(),error:await page.locator('.alert').allTextContents()}}
-     results.push({language:lang,expected:clip.label,source:clip.source,...metric})
      if(await page.getByRole('button',{name:'Stop camera',exact:true}).count())await page.getByRole('button',{name:'Stop camera',exact:true}).click()
      await page.evaluate(()=>window.srcVideo?.pause())
+     if(glove){
+       if(metric.caption)await page.getByText('Board acknowledged the message.',{exact:true}).waitFor({timeout:2500}).catch(()=>{})
+       metric.simulatedBoard=await page.evaluate(()=>window.replayBoard.messages)
+       const expected=clip.label?.replaceAll('-',' ')??null
+       metric.frames=frames
+       metric.predictions=predictions
+       metric.elapsedMs=await page.evaluate(()=>Math.round(performance.now()-window.videoStart))
+       metric.recognitionCheck=predictions>0 && (metric.caption?.toLowerCase()??null)===expected
+       const connected=await page.getByText('Connected',{exact:true}).isVisible()
+       const sent=metric.simulatedBoard
+       if(!connected)metric.boardStatus='disconnected'
+       else if(!metric.caption)metric.boardStatus=sent.length?'unexpected output':'silent'
+       else if(sent.length===1 && sent[0].language===lang.toUpperCase() &&
+         sent[0].caption===metric.caption && await page.getByText('Board acknowledged the message.',{exact:true}).isVisible()){
+         metric.boardStatus='acknowledged'
+       }else metric.boardStatus='delivery failed'
+       if(!metric.recognitionCheck || !['acknowledged','silent'].includes(metric.boardStatus)){
+         console.error('Replay mismatch',lang,clip.label,{caption:metric.caption,board:metric.boardStatus,frames,predictions})
+         process.exitCode=1
+       }
+     }
+     results.push({language:lang,expected:clip.label,source:clip.source,...metric})
      const clear=page.getByRole('button',{name:'Clear transcript'})
      if(await clear.isEnabled())await clear.click()
    }
    await page.getByRole('button',{name:'Switch signing language'}).click()
- }
- if(langs.length){
-   console.log(JSON.stringify(results,null,2))
-   fs.writeFileSync('.local/replays/browser-'+langs.join('-')+'.json',JSON.stringify(results,null,2))
+   if(glove)await page.waitForFunction(()=>!window.replayBoard.open)
  }
  for(const lang of langs){
    const response=await page.request.get((process.env.GV_URL||'http://127.0.0.1:8765')+'/api/'+lang+'/model')
    const model=await response.json()
+   if(glove){
+     assert.ok(model.ready && model.model_id && model.supported.length)
+     for(const item of results.filter(r=>r.language===lang))item.modelId=model.model_id
+   }
    for(const id of model.supported){
      const result=results.find(r=>r.language===lang&&r.expected===id)
      if(result?.caption?.toLowerCase()!==id.replaceAll('-',' ')||(result.voices&&!result.audio?.includes('start'))){
@@ -80,6 +138,13 @@ const langs=args.filter(arg=>arg!=='--apple-controls'&&arg!=='--webcam-check')
        process.exitCode=1
      }
    }
+ }
+ if(langs.length){
+   console.log(JSON.stringify(results,null,2))
+   const stem='.local/replays/browser-'+langs.join('-')+(glove?'-glove':'')
+   const report=JSON.stringify(results,null,2)
+   if(glove)fs.writeFileSync(stem+'-'+Date.now()+'.json',report,{flag:'wx'})
+   fs.writeFileSync(stem+'.json',report)
  }
  if(webcamCheck){
    file=JSON.parse(fs.readFileSync('.local/replays/asl.json','utf8')).find(item=>item.label==='book').path
@@ -111,5 +176,6 @@ const langs=args.filter(arg=>arg!=='--apple-controls'&&arg!=='--webcam-check')
    await page.getByRole('button',{name:'Stop camera'}).click()
    console.log('PASS · prerecorded ASL Book produced a false activation on the rest prompt and a match on the Book prompt through the local recognizer.')
  }
+ assert.deepEqual(errors,[])
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

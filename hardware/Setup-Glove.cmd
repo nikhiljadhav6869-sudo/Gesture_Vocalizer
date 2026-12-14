@@ -6,6 +6,14 @@ if not exist ".local\board-tools\Scripts\python.exe" (
   pause
   exit /b 1
 )
+".local\board-tools\Scripts\python.exe" -I -S -c "pass" >nul 2>&1
+if errorlevel 1 (
+  powershell.exe -NoProfile -File "scripts\Repair-ProjectPython.ps1" -Target glove
+  if errorlevel 1 (
+    pause
+    exit /b 1
+  )
+)
 ".local\board-tools\Scripts\python.exe" hardware\setup_glove.py
 set "result=%errorlevel%"
 pause

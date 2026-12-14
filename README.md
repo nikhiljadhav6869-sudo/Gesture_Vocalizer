@@ -128,6 +128,7 @@ node tests/browser.cjs --models
 .\.venv\Scripts\python.exe -m tests.make_replay isl
 .\.venv\Scripts\python.exe -m tests.make_replay asl --apple-controls
 node tests/replay.cjs isl asl --apple-controls
+node tests/replay.cjs isl asl --apple-controls --glove
 node tests/replay.cjs --webcam-check
 # Optional physical webcam start/stop check
 node tests/device.cjs
@@ -135,7 +136,11 @@ node tests/device.cjs
 
 The deterministic browser suite supplies simulated camera, model and voice responses. The replay suite uses actual local tracking, inference, captions and device voices with a prerecorded video stream. The device check opens and releases the physical camera without saving its video.
 
+Use `--glove` to connect a simulated serial board during replay. This checks that each expected caption reaches the board once in the correct language, unknown controls send nothing and changing language disconnects the board. The report in `.local/replays/browser-isl-asl-glove.json` records recognition, board status and milliseconds from playback start to each serial write. Each completed run also gets a timestamped copy. The known clips were selected for previous correct matches and can loop. These timings include signing time and any repeats. This is a software integration check only. It cannot establish physical device latency or accuracy on new signers. See the [recorded checks](hardware/replay-results.md).
+
 ## Recovery
+
+On Windows, the app and glove shortcuts check their Python environments before launching. If a Windows update removed a versioned Codex Python runtime, the shortcut looks for an installed 64-bit Python 3.12 runtime from the same publisher, backs up `pyvenv.cfg` beside the original and updates the environment path. No packages are downloaded. For a training environment with the same issue, run `powershell.exe -NoProfile -File scripts/Repair-ProjectPython.ps1 -Target ml`. Ordinary Python installations are left alone.
 
 | Symptom | Action |
 | --- | --- |
