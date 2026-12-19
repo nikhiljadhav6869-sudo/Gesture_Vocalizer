@@ -1,7 +1,9 @@
 from contextlib import asynccontextmanager
+import asyncio
 import io
+import logging
 import sqlite3
-from threading import BoundedSemaphore
+from threading import BoundedSemaphore, Lock
 from typing import Annotated, Literal
 
 import cv2
@@ -26,15 +28,37 @@ Phrase = Annotated[
 ]
 graph = None
 slot = BoundedSemaphore(1)
+graph_lock = Lock()
+
+
+def get_tracker():
+    global graph
+    with graph_lock:
+        if graph is None:
+            graph = Extractor()
+        return graph
+
+
+async def warm_tracker():
+    try:
+        await run_in_threadpool(get_tracker)
+    except Exception:
+        # Keep the library and shortcuts available. A camera request can retry.
+        logging.getLogger(__name__).warning("Tracker warmup failed", exc_info=True)
 
 
 @asynccontextmanager
 async def lifespan(app):
     global graph
-    yield
-    if graph:
-        graph.close()
-        graph = None
+    # Initialize the landmark graph during language selection, without camera access.
+    warmup = asyncio.create_task(warm_tracker())
+    try:
+        yield
+    finally:
+        await warmup
+        if graph:
+            graph.close()
+            graph = None
 
 
 app = FastAPI(title="Gesture Vocalizer", version="1.0", lifespan=lifespan)
@@ -101,7 +125,6 @@ def vocabulary(lang: Lang):
 
 
 def extract(raw):
-    global graph
     try:
         with Image.open(io.BytesIO(raw)) as image:
             if image.format != "JPEG" or max(image.size) > 1280 or min(image.size) < 16:
@@ -113,15 +136,14 @@ def extract(raw):
         raise HTTPException(
             422, "Expected a JPEG frame with sides between 16 and 1280 pixels."
         ) from exc
-    if graph is None:
-        try:
-            graph = Extractor()
-        except Exception as exc:
-            raise HTTPException(
-                503,
-                "Landmark tracker could not load. Reinstall the pinned MediaPipe wheel and restart.",
-            ) from exc
-    vec, quality = graph.frame(bgr)
+    try:
+        tracker = get_tracker()
+    except Exception as exc:
+        raise HTTPException(
+            503,
+            "Landmark tracker could not load. Reinstall the pinned MediaPipe wheel and restart.",
+        ) from exc
+    vec, quality = tracker.frame(bgr)
     raised = signing_space(vec)
     return {
         "features": vec.round(4).tolist(),

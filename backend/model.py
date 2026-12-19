@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LANGUAGES = {"isl": "Indian Sign Language", "asl": "American Sign Language"}
 NEGATIVES = {"__unknown__", "__idle__"}
 CONTRAST = "__contrast__"
+EARLY_DISTANCE = 0.10
 
 
 def catalog(lang):
@@ -77,9 +78,30 @@ def cutoff(value, label):
     return value.get(label, 0.0) if isinstance(value, dict) else value
 
 
+def live_ranked(frames, examples, ids, veto_ratio=0.0, index_minimum=None):
+    """Score raised-hand frames. A short prefix may start a confirmation streak."""
+    label, distance, gap = ranked(frames, examples, ids, veto_ratio, index_minimum)
+    if len(frames) == 3 and distance > EARLY_DISTANCE:
+        label = None
+    if label == "drink":
+        # Shoulder-width units. Require two observations of the same hand
+        # below the nose and near the face. Image Y increases downwards.
+        recent = np.asarray(frames[-4:])
+        hands = recent[:, : 2 * HAND].reshape(-1, 2, HAND)
+        offset = hands[:, :, 1:3] - recent[:, None, -5:-3]
+        near_mouth = (
+            (hands[:, :, 0] > 0)
+            & (offset[:, :, 1] > 0)
+            & (np.linalg.norm(offset, axis=2) <= 0.85)
+        )
+        if not np.any(near_mouth.sum(axis=0) >= 2):
+            label = None
+    return label, distance, gap
+
+
 def classify(frames, model):
     meta, examples, ids = model
-    label, distance, gap = ranked(
+    label, distance, gap = live_ranked(
         signing_space(frames),
         examples,
         ids,

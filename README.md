@@ -16,6 +16,8 @@ From PowerShell in the project folder, run:
 
 This opens the default browser, reusing the local service if it is already running. The default address is [127.0.0.1:8765](http://127.0.0.1:8765/). To run in a terminal without opening a browser, use `.\.venv\Scripts\python.exe run.py`. Use Ctrl+C in the server terminal to stop it.
 
+Run `.\Start-GestureVocalizer.cmd --check` to verify startup without opening a browser or the webcam. This checks the frontend entry point, both language bundles and MediaPipe processing of a blank frame. Normal startup prepares the tracker in the background during language selection.
+
 ## Set up a fresh checkout on Windows
 
 Use 64-bit CPython **3.12**, Node.js **24 LTS** and a browser with webcam support such as Edge or Chrome. An internet connection is needed for dependency installation. The model bundles are under `models/isl/model.gv` and `models/asl/model.gv`. Normal recognition works offline.
@@ -39,6 +41,8 @@ For other systems with a compatible MediaPipe wheel, use `python3.12 -m venv .ve
 4. A confirmed sign adds an English caption and transcript entry. Hold the sign and it speaks once. Rest your hands briefly before repeating it. Speech output can use English or a provided Hindi translation independently of the signing language. The voice list shows matching device-local voices. A missing local voice leaves captions available.
 5. **Switch signing language** releases the webcam, cancels speech and clears the session. Select the new language and start the webcam again. Voice and mute preferences carry across that switch.
 
+If the preview says tracking is slow, choose **Capture one sign** under the live camera in standard mode. Start signing when “Sign now” appears. The browser samples up to 16 frames over two seconds and checks them in order. Rest your hands while the frames are processed. **Stop camera** cancels a pending result. Automatic recognition resumes after the check. This option temporarily holds JPEGs in memory and never saves them to disk.
+
 The application supports isolated words. Fingerspelling and continuous sentence translation are outside its implemented vocabulary. See [evaluation results](EVALUATION.md) before relying on the recognizer.
 
 ## Connect an optional ESP32 glove
@@ -46,6 +50,10 @@ The application supports isolated words. Fingerspelling and continuous sentence 
 Use the [wiring and firmware guide](hardware/README.md) to set up USB or Bluetooth Classic serial. In desktop Edge or Chrome, select **Live recognition → Glove & display → Connect hardware**. You can calibrate five finger sensors, check wrist motion, test the speaker and send confirmed English captions to an OLED with optional LED and vibration feedback. Personal shortcuts require a separate opt-in. The laptop webcam remains the only camera. Glove readings are for monitoring and calibration and do not change which signs the app recognizes.
 
 ## Check recognition with your webcam
+
+For standard signs, a close match from three active frames can now start the confirmation count. Both installed languages still require two consecutive matches. ASL Drink also requires two recent observations of the same wrist below the nose and within 0.85 shoulder widths of it. These checks leave personal shortcuts and the installed bundles unchanged.
+
+Run `.\.venv\Scripts\python.exe -m scripts.validate_live` in the original workspace to compare the previous and revised rules using the cached development recordings. The [validation report](live-validation.json) covers the five existing signs. Its counts are for development only. The older bundle scores in [EVALUATION.md](EVALUATION.md) predate the live changes.
 
 Choose **Webcam check** in the language workspace. Start the camera, read the prompt and select **Begin trial**. Each five-second trial asks you to rest, perform one of the supported signs, or make an unfamiliar movement. The first confirmed caption determines the outcome. Stopping the camera, canceling a trial or hiding the tab interrupts the current attempt. You can retry it.
 
@@ -119,6 +127,8 @@ FastAPI's interactive API reference is at [localhost /docs](http://127.0.0.1:876
 pnpm --dir tests install
 # With the app running and Edge installed
 node tests/browser.cjs
+node tests/browser.cjs --timing
+node tests/browser.cjs --single
 node tests/hardware.cjs
 node tests/browser.cjs --recovery
 node tests/browser.cjs --models
@@ -129,6 +139,7 @@ node tests/browser.cjs --models
 .\.venv\Scripts\python.exe -m tests.make_replay asl --apple-controls
 node tests/replay.cjs isl asl --apple-controls
 node tests/replay.cjs isl asl --apple-controls --glove
+node tests/replay.cjs isl asl --apple-controls --glove --capture
 node tests/replay.cjs --webcam-check
 # Optional physical webcam start/stop check
 node tests/device.cjs
@@ -140,13 +151,16 @@ Use `--glove` to connect a simulated serial board during replay. This checks tha
 
 ## Recovery
 
-On Windows, the app and glove shortcuts check their Python environments before launching. If a Windows update removed a versioned Codex Python runtime, the shortcut looks for an installed 64-bit Python 3.12 runtime from the same publisher, backs up `pyvenv.cfg` beside the original and updates the environment path. No packages are downloaded. For a training environment with the same issue, run `powershell.exe -NoProfile -File scripts/Repair-ProjectPython.ps1 -Target ml`. Ordinary Python installations are left alone.
+On Windows, the app and glove shortcuts check Python before launching. If an update removed the configured Codex runtime, the shortcut locates 64-bit Python 3.12 from the same publisher. It copies the interpreter and standard library to `%LOCALAPPDATA%\GestureVocalizer\Python`, backs up `pyvenv.cfg` beside the original and updates the environment path. If caching fails, it tries the installed package directly. No packages are downloaded. This private copy stays on its current patch version until you update it. Ordinary Python installations are left alone.
+
+For a training environment with the same issue, run `powershell.exe -NoProfile -File scripts/Repair-ProjectPython.ps1 -Target ml`. If a new runtime is required, recreate the environments with a maintained 64-bit Python 3.12 installation using the setup instructions.
 
 | Symptom | Action |
 | --- | --- |
 | Browser denies the camera | Allow camera access for the local site and in Windows Privacy & security → Camera. Click Start camera again. |
 | Camera already in use | Close the application holding the device, then retry. |
 | Camera processing timed out | A processing step exceeded 15 seconds and the camera was released. Close other camera apps and select Start camera to retry. If this repeats, restart Gesture Vocalizer. |
+| Tracking is slow | The app lost at least half a second of standard sign tracking. Close extra camera tabs and busy applications, rest your hands, then repeat the sign. |
 | No signer, poor framing or low light | Move back until your head and shoulders are visible, face a light source, and bring the active hand into the upper-body signing space. |
 | Uncertain prediction | Check the language and reference example. Start from rest and complete one supported sign. |
 | Speech unavailable | Switch to an installed local voice or install the matching Windows voice. Use captions in the meantime. |

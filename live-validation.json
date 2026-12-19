@@ -1,0 +1,135 @@
+{
+  "scope": "Development only. No independent accuracy or release claim.",
+  "asl": {
+    "bundle_id": "a156aa73ce88a7e7310f6fca53020e392a1d094e954812ce01a46f19962889e3",
+    "validation": {
+      "original": {
+        "known": 26,
+        "controls": 24,
+        "correct_known": 14,
+        "wrong_known": 0,
+        "false_controls": 1
+      },
+      "live": {
+        "known": 26,
+        "controls": 24,
+        "correct_known": 16,
+        "wrong_known": 0,
+        "false_controls": 0
+      },
+      "correct_by_sign": {
+        "book": {
+          "clips": 10,
+          "original": 4,
+          "live": 5
+        },
+        "drink": {
+          "clips": 10,
+          "original": 7,
+          "live": 8
+        },
+        "shhh": {
+          "clips": 6,
+          "original": 3,
+          "live": 3
+        }
+      },
+      "regressions": []
+    },
+    "training_signer_excluded": {
+      "original": {
+        "known": 62,
+        "controls": 0,
+        "correct_known": 38,
+        "wrong_known": 0,
+        "false_controls": 0
+      },
+      "live": {
+        "known": 62,
+        "controls": 0,
+        "correct_known": 42,
+        "wrong_known": 0,
+        "false_controls": 0
+      },
+      "correct_by_sign": {
+        "book": {
+          "clips": 24,
+          "original": 17,
+          "live": 18
+        },
+        "drink": {
+          "clips": 24,
+          "original": 11,
+          "live": 13
+        },
+        "shhh": {
+          "clips": 14,
+          "original": 10,
+          "live": 11
+        }
+      },
+      "regressions": []
+    }
+  },
+  "isl": {
+    "bundle_id": "e734887e71af95a8a027f60441dcc91bf55a6963b05fe93d9cef30306a0afbb8",
+    "validation": {
+      "original": {
+        "known": 6,
+        "controls": 39,
+        "correct_known": 6,
+        "wrong_known": 0,
+        "false_controls": 0
+      },
+      "live": {
+        "known": 6,
+        "controls": 39,
+        "correct_known": 6,
+        "wrong_known": 0,
+        "false_controls": 0
+      },
+      "correct_by_sign": {
+        "hello": {
+          "clips": 3,
+          "original": 3,
+          "live": 3
+        },
+        "thank-you": {
+          "clips": 3,
+          "original": 3,
+          "live": 3
+        }
+      },
+      "regressions": []
+    },
+    "training_signer_excluded": {
+      "original": {
+        "known": 24,
+        "controls": 12,
+        "correct_known": 22,
+        "wrong_known": 0,
+        "false_controls": 0
+      },
+      "live": {
+        "known": 24,
+        "controls": 12,
+        "correct_known": 23,
+        "wrong_known": 0,
+        "false_controls": 0
+      },
+      "correct_by_sign": {
+        "hello": {
+          "clips": 12,
+          "original": 11,
+          "live": 12
+        },
+        "thank-you": {
+          "clips": 12,
+          "original": 11,
+          "live": 11
+        }
+      },
+      "regressions": []
+    }
+  }
+}

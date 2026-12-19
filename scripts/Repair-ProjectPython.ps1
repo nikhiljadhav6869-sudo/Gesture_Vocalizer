@@ -12,7 +12,10 @@ $cfg = Join-Path $folder 'pyvenv.cfg'
 $launcher = Join-Path $folder 'Scripts\python.exe'
 $original = [IO.File]::ReadAllText($cfg)
 $oldHome = [regex]::Match($original, '(?m)^home = ([^\r\n]+)').Groups[1].Value
-if ($oldHome -notmatch '\\WindowsApps\\OpenAI\.CodexPrimaryRuntime\.[^\\]+_x64__3k8sg7r9htsxt\\dependencies\\python$' -or
+$stableRoot = Join-Path $env:LOCALAPPDATA 'GestureVocalizer\Python'
+$stablePattern = '^' + [regex]::Escape($stableRoot) + '\\3\.12\.\d+-x64$'
+if (($oldHome -notmatch '\\WindowsApps\\OpenAI\.CodexPrimaryRuntime\.[^\\]+_x64__3k8sg7r9htsxt\\dependencies\\python$' -and
+     $oldHome -notmatch $stablePattern) -or
     $original -notmatch '(?m)^version = 3\.12\.\d+\s*$') {
     throw "This environment needs manual setup. See README.md for Python 3.12 instructions."
 }
@@ -34,6 +37,12 @@ foreach ($package in $packages) {
     & $exe -I -S -c "import sys; sys.exit(0 if sys.version_info[:2] == (3, 12) and sys.maxsize > 2**32 else 1)"
     if ($LASTEXITCODE -ne 0) { continue }
 
+    $cached = & $exe -I -X utf8 (Join-Path $PSScriptRoot 'cache_runtime.py')
+    if ($LASTEXITCODE -eq 0 -and $cached -match $stablePattern -and (Test-Path -LiteralPath $cached)) {
+        $candidate = $cached
+    } else {
+        Write-Warning "Could not cache Python. Using the installed package for this repair."
+    }
     $backup = "$cfg.$([guid]::NewGuid()).bak"
     $pending = "$backup.new"
     [IO.File]::WriteAllText($pending, $original.Replace($oldHome, $candidate))

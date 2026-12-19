@@ -1,5 +1,44 @@
 # Gesture Vocalizer verification
 
+## Startup and live recognition update
+
+The revised Windows launcher passed `Start-GestureVocalizer.cmd --check` after the old Python installation disappeared. It validated both bundles and ran a blank frame through MediaPipe without accessing the webcam. The normal launcher also served the new browser build.
+
+The five installed sign labels and weights are unchanged. The live recognizer now allows the first of two confirmations to come from a three-frame prefix when the distance is at most 0.10. The existing margin, handshape and rejection checks still apply. Drink also requires two recent observations of the same wrist near the face and below the nose. A half-second interruption clears incomplete live matches.
+
+### Development comparison
+
+| Measure | Previous | Revised |
+| --- | ---: | ---: |
+| ASL Book | 4/10 | 5/10 |
+| ASL Drink | 7/10 | 8/10 |
+| ASL Shhh | 3/6 | 3/6 |
+| ASL known clips | 14/26 (53.8%) | 16/26 (61.5%) |
+| ASL false captions on controls | 1/24 | 0/24 |
+| ISL known clips | 6/6 | 6/6 |
+| ISL false captions on controls | 0/39 | 0/39 |
+
+Run `python -m scripts.validate_live` with the original cached development data to reproduce the [counts and bundle IDs](live-validation.json). This compares first confirmations at the target eight samples per second. Controls include native idle and unknown clips, other-language signs and additional handshape controls. The data informed these changes. In particular, one Hat recording was mistaken for Drink. ISL session labels do not prove separate signer identities.
+
+An additional diagnostic excluded each training signer's own templates while checking that person's recordings. Correct ASL matches rose from 38/62 to 42/62 and ISL matches rose from 22/24 to 23/24. The calibration parameters were shared across folds. No new incorrect captions appeared in this comparison. The diagnostic and validation counts cannot certify accuracy on unseen people. The closed neural-model study and its 85% release requirement are unchanged.
+
+### Browser replays
+
+Each run used the same five previously selected sign videos and five Apple controls with the installed models and a simulated serial board. Timing and system load varied. An unscored control with no prediction does not count as a successful rejection. The two-second option processes a short sample in memory, while normal live replay can loop each video for up to 18 seconds.
+
+| Local replay file suffix | Known captions | Controls with predictions and no caption | Observations |
+| --- | ---: | ---: | --- |
+| 1797617922699 | 0/5 | 0/5 | Slow processing. No predictions on any clip. |
+| 1797618290541 | 1/5 | 5/5 | Shhh appeared twice during looping playback while waiting for speech. The delivery check failed. |
+| 1797706112398 | 1/5 | 4/5 | Only Shhh matched. Four known clips and one control had no predictions. |
+| capture-1797706289413 | 4/5 | 5/5 | The initial capture missed Hello. |
+| capture-1797706395301 | 4/5 | 5/5 | With asynchronous JPEG encoding the missed sign was Shhh. All four captions reached the simulated board and started speech. |
+| 1797706523716 | 4/5 | 5/5 | Final live replay missed Book despite 12 predictions. Hello took 12.89 s including loops, Thank you 1.30 s, Drink 1.78 s and Shhh 1.69 s. |
+
+Reports are saved in `.local/replays/browser-isl-asl-glove-*.json`. These runs are integration checks. They do not measure physical glove latency or independent live signing accuracy.
+
+## Earlier installed bundle measurements
+
 The installed ISL model has **2 target signs**. The ASL model has **3 target signs**. Both ran from the same local React/FastAPI application on Windows x64 with an Intel Core i5-13420H CPU, Python 3.12.16, MediaPipe 0.10.21 and Microsoft Edge 158. The measurements below use the bundled models.
 
 ## Held-out prerecorded recognition

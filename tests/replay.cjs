@@ -6,7 +6,8 @@ const args=process.argv.slice(2)
 const appleControls=args.includes('--apple-controls')
 const webcamCheck=args.includes('--webcam-check')
 const glove=args.includes('--glove')
-const langs=args.filter(arg=>!['--apple-controls','--webcam-check','--glove'].includes(arg))
+const capture=args.includes('--capture')
+const langs=args.filter(arg=>!['--apple-controls','--webcam-check','--glove','--capture'].includes(arg))
 if(glove&&!langs.length)throw Error('Specify a language for --glove, e.g. isl asl --glove')
 ;(async()=>{
  const browser=await chromium.launch({channel:process.env.GV_BROWSER||'msedge',headless:true,args:['--autoplay-policy=no-user-gesture-required']})
@@ -79,7 +80,25 @@ if(glove&&!langs.length)throw Error('Specify a language for --glove, e.g. isl as
      await page.evaluate(()=>{window.audioEvents=[];if(window.replayBoard)window.replayBoard.messages=[]})
      await page.getByRole('button',{name:'Start camera',exact:true}).click()
      let metric
-     if(clip.label===null){
+     if(capture){
+       const button=page.getByRole('button',{name:'Capture one sign',exact:true})
+       await button.waitFor()
+       await button.evaluate(el=>{
+         window.srcVideo.currentTime=0
+         window.videoStart=performance.now()
+         el.click()
+       })
+       await page.getByText('Sign now.',{exact:true}).waitFor()
+       await button.waitFor({timeout:90000})
+       metric=await page.evaluate(()=>({
+         caption:document.querySelector('.caption-text:not(.empty)')?.textContent??null,
+         voices:speechSynthesis.getVoices().filter(x=>x.localService&&x.lang.startsWith('en')).length,
+         hint:document.querySelector('.camera-hint')?.textContent
+       }))
+       if(metric.caption&&metric.voices)await page.waitForFunction(()=>window.audioEvents.includes('start'),null,{timeout:5000}).catch(()=>{})
+       metric.audio=await page.evaluate(()=>window.audioEvents)
+       if(clip.label===null&&(metric.caption||metric.audio.length||!predictions))process.exitCode=1
+     }else if(clip.label===null){
        await page.getByRole('button',{name:'Stop camera',exact:true}).waitFor()
        const duration=await page.evaluate(()=>window.srcVideo.duration)
        if(!Number.isFinite(duration)||duration<=0)throw Error('Control duration unavailable')
@@ -141,7 +160,7 @@ if(glove&&!langs.length)throw Error('Specify a language for --glove, e.g. isl as
  }
  if(langs.length){
    console.log(JSON.stringify(results,null,2))
-   const stem='.local/replays/browser-'+langs.join('-')+(glove?'-glove':'')
+   const stem='.local/replays/browser-'+langs.join('-')+(glove?'-glove':'')+(capture?'-capture':'')
    const report=JSON.stringify(results,null,2)
    if(glove)fs.writeFileSync(stem+'-'+Date.now()+'.json',report,{flag:'wx'})
    fs.writeFileSync(stem+'.json',report)

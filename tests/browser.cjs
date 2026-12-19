@@ -30,6 +30,10 @@ if(!root)throw Error('Run python -m tests.personal_browser to test in a temporar
  let overloaded=false,offset=0
  let stalledAction='',releaseStall
  let modelReady=true,modelVersion=1,predictionVersion=1,predictions=0
+ const timingTest=process.argv.includes('--timing')
+ const singleTest=process.argv.includes('--single')
+ const windows=[]
+ let busy=false
  const wait=new Promise(resolve=>{unblock=resolve})
  const ids={isl:'isl-fixture',asl:'asl-fixture'}
  await page.route('**/api/**',async route=>{
@@ -46,8 +50,15 @@ if(!root)throw Error('Run python -m tests.personal_browser to test in a temporar
    if(action==='vocabulary')data=[{id,en:lang.toUpperCase()+' word',hi:'शब्द',practice:'Fixture'}]
    if(action==='gestures')data=[]
    if(action==='frame'){if(!active)idleFrames++;data={features:Array(95).fill(0),signer:framed,framed,hands:active?1:0,signing_hands:active?1:0,low_light:false}}
+   if(timingTest&&action==='frame'&&busy)return route.fulfill({status:429})
+   if(singleTest&&action==='frame')await new Promise(done=>setTimeout(done,550))
    if(action==='predict'){
      predictions++
+     if(singleTest)windows.push(route.request().postDataJSON().frames.length)
+     if(timingTest){
+       windows.push(route.request().postDataJSON().frames.length)
+       if(predictions===1||predictions===3)busy=true
+     }
      if(!modelReady)return route.fulfill({status:503,json:{detail:'Missing models/'+lang+'/model.gv.'}})
      if(late&&lang==='isl'){blocked=true;await wait}
      data={label:unknown?null:id,model_id:id+predictionVersion}
@@ -60,6 +71,46 @@ if(!root)throw Error('Run python -m tests.personal_browser to test in a temporar
  assert.equal(await page.evaluate(()=>window.fixture.calls),0)
  if(process.env.GV_SCREENSHOT)await page.screenshot({path:process.env.GV_SCREENSHOT,fullPage:true})
  const select=lang=>page.getByRole('button',{name:(lang==='isl'?'Indian Sign Language (ISL)':'American Sign Language (ASL)'),exact:true}).click()
+ if(singleTest){
+   await select('asl')
+   await page.getByText('Model ready · 1 isolated signs').waitFor()
+   const click=name=>page.getByRole('button',{name,exact:true}).click()
+   await click('Start camera')
+   await page.getByText(/Tracking is slow/).waitFor()
+   await click('Capture one sign')
+   await page.getByText('Sign now.',{exact:true}).waitFor()
+   await page.getByText(/Capture complete/).waitFor()
+   await page.waitForFunction(()=>window.fixture.said.length===1)
+   assert.deepEqual(windows,[3,4])
+   await click('Capture one sign')
+   await page.getByText(/Capture complete/).waitFor()
+   await click('Stop camera')
+   await page.waitForTimeout(1000)
+   assert.equal(await page.evaluate(()=>window.fixture.said.length),1)
+   assert.deepEqual(errors,[])
+   console.log('PASS · two-second capture, slow inference, one caption and cancellation.')
+   return
+ }
+ if(timingTest){
+   await select('asl')
+   await page.getByText('Model ready · 1 isolated signs').waitFor()
+   await page.getByRole('button',{name:'Start camera',exact:true}).click()
+   const slow=page.getByText(/Tracking is slow/)
+   await slow.waitFor({timeout:6000})
+   assert.deepEqual(windows,[3])
+   assert.deepEqual(await page.evaluate(()=>window.fixture.said),[])
+   busy=false
+   await page.waitForFunction(()=>window.fixture.said.length===1)
+   await slow.waitFor({timeout:6000})
+   assert.deepEqual(windows,[3,3,4])
+   busy=false
+   await page.waitForTimeout(1200)
+   assert.equal(await page.evaluate(()=>window.fixture.said.length),1)
+   await page.getByRole('button',{name:'Stop camera',exact:true}).click()
+   assert.deepEqual(errors,[])
+   console.log('PASS · early evidence, busy tracker warning, reset on gaps and held-sign suppression.')
+   return
+ }
  if(modelTest){
    const button=name=>page.getByRole('button',{name,exact:true})
    for(const lang of ['isl','asl']){

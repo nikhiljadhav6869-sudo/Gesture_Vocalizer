@@ -34,6 +34,7 @@ from backend.model import (
     catalog,
     cutoff,
     digest,
+    live_ranked,
     ranked,
     read_bundle,
 )
@@ -101,7 +102,10 @@ def materialize(rows):
             row["frames"] = saved["frames"]
 
 
-def traces(rows, examples, ids, veto_ratio=0.0, index_minimum=None):
+def traces(rows, examples, ids, veto_ratio=0.0, index_minimum=None, *, live=False):
+    # Keep the original bundle calibration and historical evaluations reproducible.
+    scorer = live_ranked if live else ranked
+    first_window = 3 if live else 4
     for row in rows:
         trace, delays = [], []
         arr = signing_space(row["frames"])
@@ -120,9 +124,9 @@ def traces(rows, examples, ids, veto_ratio=0.0, index_minimum=None):
                     rest_start = end
                 if (end - rest_start) / FPS >= 0.45:
                     active_frames.clear()
-            if rest_start is None and len(active_frames) >= 4:
+            if rest_start is None and len(active_frames) >= first_window:
                 trace.append(
-                    ranked(
+                    scorer(
                         [f for _, f in active_frames],
                         examples,
                         ids,

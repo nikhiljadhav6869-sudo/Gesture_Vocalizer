@@ -11,11 +11,46 @@ import numpy as np
 from fastapi.testclient import TestClient
 from backend.app import app
 from backend.features import DIM, HAND, STEPS, index_handshape, reflect
-from backend.model import CONTRAST, ROOT, load, ranked, read_bundle
+from backend.model import CONTRAST, ROOT, classify, load, ranked, read_bundle
 from scripts.pipeline import add_rejection_examples, first_event
 
 
 class AppChecks(unittest.TestCase):
+    def test_short_prefix_requires_a_close_match_and_normal_margin(self):
+        frames = np.zeros((4, DIM))
+        frames[:, 0] = 2
+        model = ({"threshold": 0.5, "margin": 0.025}, None, None)
+        with patch("backend.model.ranked", return_value=("book", 0.11, 0.09)):
+            self.assertIsNone(classify(frames[:3], model)["label"])
+            self.assertEqual(classify(frames, model)["label"], "book")
+        with patch("backend.model.ranked", return_value=("book", 0.09, 0.01)):
+            self.assertIsNone(classify(frames[:3], model)["label"])
+        with patch("backend.model.ranked", return_value=("book", 0.09, 0.03)):
+            self.assertEqual(classify(frames[:3], model)["label"], "book")
+
+    def test_drink_requires_repeated_near_face_wrist_on_the_same_hand(self):
+        frames = np.zeros((6, DIM))
+        frames[:, 0] = 2
+        frames[:, -4] = -0.6
+        frames[:, 2] = [-0.2, -0.3, -0.8, -0.9, 0.5, -0.3]
+        frames[-2, HAND] = 2
+        frames[-2, HAND + 2] = -0.3
+        model = ({"threshold": 0.5, "margin": 0.025}, None, None)
+        with patch("backend.model.ranked", return_value=("drink", 0.09, 0.03)):
+            self.assertIsNone(classify(frames, model)["label"])
+            frames[-2, 2] = -0.2
+            self.assertEqual(classify(frames, model)["label"], "drink")
+            self.assertEqual(classify(reflect(frames), model)["label"], "drink")
+
+    def test_tracker_warmup_reuses_and_closes_one_tracker(self):
+        with patch("backend.app.graph", None), patch("backend.app.Extractor") as extractor:
+            from backend.app import get_tracker
+            with TestClient(app):
+                self.assertIs(get_tracker(), extractor.return_value)
+            extractor.assert_called_once_with()
+            extractor.return_value.frame.assert_not_called()
+            extractor.return_value.close.assert_called_once_with()
+
     def test_shhh_requires_sustained_index_extension(self):
         frames = np.zeros((STEPS, DIM), dtype=np.float32)
         frames[:, 0] = 2
