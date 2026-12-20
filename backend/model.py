@@ -32,7 +32,20 @@ def catalog(lang):
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
-def distances(query, examples):
+def finger_geometry(frames):
+    """Return finger reach and adjacent fingertip spacing in palm units."""
+    hands = frames[..., : 2 * HAND].reshape(*frames.shape[:-1], 2, HAND)
+    points = hands[..., 3:].reshape(*hands.shape[:-1], 21, 2)
+    tips = points[..., 4::4, :]
+    bases = points[..., 1::4, :]
+    reach = np.linalg.norm(tips - bases, axis=-1)
+    spread = np.linalg.norm(np.diff(tips, axis=-2), axis=-1)
+    return reach, spread
+
+
+def distances(query, examples, *, fingers=False):
+    geometry = finger_geometry(examples) if fingers else None
+
     def compare(candidate):
         delta = np.abs(examples - candidate)
         shape = (
@@ -46,18 +59,22 @@ def distances(query, examples):
             np.diff(examples[:, :, [1, 2, HAND + 1, HAND + 2]], axis=1)
             - np.diff(candidate[:, [1, 2, HAND + 1, HAND + 2]], axis=0)
         ).mean(axis=(1, 2))
-        return (0.44 * shape + 0.29 * wrist + 0.24 * presence + 0.03 * face).mean(
+        score = (0.44 * shape + 0.29 * wrist + 0.24 * presence + 0.03 * face).mean(
             axis=1
         ) + 0.12 * motion
+        if geometry is not None:
+            for reference, observed in zip(geometry, finger_geometry(candidate)):
+                score = score + 0.12 * np.abs(reference - observed).mean(axis=(1, 2, 3))
+        return score
 
     return np.minimum(compare(query), compare(reflect(query)))
 
 
-def ranked(frames, examples, ids, veto_ratio=0.0, index_minimum=None):
+def ranked(frames, examples, ids, veto_ratio=0.0, index_minimum=None, *, fingers=False):
     query = sequence(frames)
     if query is None:
         return None, 99.0, 0.0
-    scores = distances(query, examples)
+    scores = distances(query, examples, fingers=fingers)
     order = sorted(
         (float(scores[ids == label].min()), str(label))
         for label in np.unique(ids)
@@ -78,9 +95,24 @@ def cutoff(value, label):
     return value.get(label, 0.0) if isinstance(value, dict) else value
 
 
-def live_ranked(frames, examples, ids, veto_ratio=0.0, index_minimum=None):
+def live_ranked(
+    frames, examples, ids, veto_ratio=0.0, index_minimum=None, *, margins=None
+):
     """Score raised-hand frames. A short prefix may start a confirmation streak."""
     label, distance, gap = ranked(frames, examples, ids, veto_ratio, index_minimum)
+    # Only reconsider a narrow lead after the original index and background
+    # checks passed. Both rankings must agree. Never replace a confident result.
+    if (
+        label == "shhh"
+        and index_minimum is not None
+        and margins is not None
+        and gap < cutoff(margins, label)
+    ):
+        second, cost, lead = ranked(
+            frames, examples, ids, veto_ratio, index_minimum, fingers=True
+        )
+        if second == label and lead >= cutoff(margins, label):
+            distance, gap = cost, lead
     if len(frames) == 3 and distance > EARLY_DISTANCE:
         label = None
     if label == "drink":
@@ -94,7 +126,14 @@ def live_ranked(frames, examples, ids, veto_ratio=0.0, index_minimum=None):
             & (offset[:, :, 1] > 0)
             & (np.linalg.norm(offset, axis=2) <= 0.85)
         )
-        if not np.any(near_mouth.sum(axis=0) >= 2):
+        repeated = near_mouth.sum(axis=0) >= 2
+        # Replay of the previous live rules omits margins. In the current
+        # rules, require that same wrist to come within half a shoulder
+        # width of the nose horizontally at least once.
+        if margins is not None:
+            centered = near_mouth & (np.abs(offset[:, :, 0]) <= 0.5)
+            repeated &= centered.any(axis=0)
+        if not repeated.any():
             label = None
     return label, distance, gap
 
@@ -107,6 +146,7 @@ def classify(frames, model):
         ids,
         meta.get("veto_ratio", 0),
         meta.get("index_minimum"),
+        margins=meta["margin"],
     )
     accepted = (
         label is not None

@@ -51,9 +51,9 @@ Use the [wiring and firmware guide](hardware/README.md) to set up USB or Bluetoo
 
 ## Check recognition with your webcam
 
-For standard signs, a close match from three active frames can now start the confirmation count. Both installed languages still require two consecutive matches. ASL Drink also requires two recent observations of the same wrist below the nose and within 0.85 shoulder widths of it. These checks leave personal shortcuts and the installed bundles unchanged.
+For standard signs, a close match from three active frames can start the confirmation count. Both installed languages require two consecutive matches. When ASL Shhh has a narrow lead, the app checks finger reach and fingertip spacing before accepting it. ASL Drink requires two recent observations of the same wrist below the nose and within 0.85 shoulder widths of it. At least one must also be within half a shoulder width horizontally. Personal shortcuts and installed bundles are unchanged.
 
-Run `.\.venv\Scripts\python.exe -m scripts.validate_live` in the original workspace to compare the previous and revised rules using the cached development recordings. The [validation report](live-validation.json) covers the five existing signs. Its counts are for development only. The older bundle scores in [EVALUATION.md](EVALUATION.md) predate the live changes.
+Run `.\.venv\Scripts\python.exe -m scripts.validate_live --refined` in the original workspace to compare the latest rules with the previous version on cached development recordings. See [evaluation instructions](EVALUATION.md) for the additional training recordings and [the results](refined-validation.json) for the five existing labels. These checks do not establish accuracy on new signers.
 
 Choose **Webcam check** in the language workspace. Start the camera, read the prompt and select **Begin trial**. Each five-second trial asks you to rest, perform one of the supported signs, or make an unfamiliar movement. The first confirmed caption determines the outcome. Stopping the camera, canceling a trial or hiding the tab interrupts the current attempt. You can retry it.
 

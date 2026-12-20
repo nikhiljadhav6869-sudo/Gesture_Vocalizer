@@ -11,11 +11,69 @@ import numpy as np
 from fastapi.testclient import TestClient
 from backend.app import app
 from backend.features import DIM, HAND, STEPS, index_handshape, reflect
-from backend.model import CONTRAST, ROOT, classify, load, ranked, read_bundle
+from backend.model import (
+    CONTRAST,
+    ROOT,
+    classify,
+    distances,
+    finger_geometry,
+    load,
+    ranked,
+    read_bundle,
+)
 from scripts.pipeline import add_rejection_examples, first_event
 
 
 class AppChecks(unittest.TestCase):
+    def test_finger_geometry_and_mirrored_distance(self):
+        sample = np.zeros((STEPS, DIM), dtype=np.float32)
+        sample[:, 0] = 2
+        hand = sample[:, 3:HAND].reshape(-1, 21, 2)
+        hand[:, 5] = [0, 0.4]
+        hand[:, 8] = [0, 1.4]
+        hand[:, 12] = [0.3, 1.4]
+        reach, spread = finger_geometry(sample)
+        np.testing.assert_allclose(reach[:, 0, 1], 1.0)
+        np.testing.assert_allclose(spread[:, 0, 1], 0.3)
+        self.assertFalse(reach[:, 1].any())
+        alternate = sample.copy()
+        alternate[:, 3 + 8 * 2 + 1] = 0.5
+        examples = np.stack([sample, alternate])
+        cost = distances(sample, examples, fingers=True)
+        self.assertEqual(cost[0], 0)
+        self.assertGreater(cost[1], distances(sample, examples)[1])
+        np.testing.assert_allclose(
+            distances(reflect(sample), examples, fingers=True), cost
+        )
+
+    def test_second_check_only_confirms_the_same_ambiguous_shhh(self):
+        frames = np.zeros((4, DIM))
+        frames[:, 0] = 2
+        meta = {"threshold": 0.14, "margin": 0.025, "index_minimum": [0.9, 0.5, 0.4]}
+        model = (meta, None, None)
+        close = ("shhh", 0.07, 0.015)
+        for second, expected in [
+            (("shhh", 0.10, 0.04), "shhh"),
+            (("shhh", 0.16, 0.04), None),  # outside the original radius
+            (("shhh", 0.08, 0.02), None),  # still ambiguous
+            (("book", 0.08, 0.04), None),
+            ((None, 0.08, 0.04), None),  # veto
+        ]:
+            with patch("backend.model.ranked", side_effect=[close, second]) as scorer:
+                self.assertEqual(classify(frames, model)["label"], expected)
+                self.assertTrue(scorer.call_args.kwargs["fingers"])
+        for label, gap in [
+            (None, 0.01),
+            ("book", 0.01),
+            ("drink", 0.01),
+            ("shhh", 0.03),
+        ]:
+            with patch(
+                "backend.model.ranked", return_value=(label, 0.08, gap)
+            ) as scorer:
+                classify(frames, model)
+                scorer.assert_called_once()
+
     def test_short_prefix_requires_a_close_match_and_normal_margin(self):
         frames = np.zeros((4, DIM))
         frames[:, 0] = 2
@@ -42,9 +100,24 @@ class AppChecks(unittest.TestCase):
             self.assertEqual(classify(frames, model)["label"], "drink")
             self.assertEqual(classify(reflect(frames), model)["label"], "drink")
 
+    def test_drink_needs_one_centered_observation_of_the_repeated_wrist(self):
+        frames = np.zeros((4, DIM))
+        frames[:, :3] = [2, 0.65, 0.25]
+        frames[-1, HAND : HAND + 3] = [2, 0.1, 0.25]
+        model = ({"threshold": 0.5, "margin": 0.025}, None, None)
+        with patch("backend.model.ranked", return_value=("drink", 0.09, 0.03)):
+            self.assertIsNone(classify(frames, model)["label"])
+            frames[-2, 1] = 0.45
+            self.assertEqual(classify(frames, model)["label"], "drink")
+            self.assertEqual(classify(reflect(frames), model)["label"], "drink")
+
     def test_tracker_warmup_reuses_and_closes_one_tracker(self):
-        with patch("backend.app.graph", None), patch("backend.app.Extractor") as extractor:
+        with (
+            patch("backend.app.graph", None),
+            patch("backend.app.Extractor") as extractor,
+        ):
             from backend.app import get_tracker
+
             with TestClient(app):
                 self.assertIs(get_tracker(), extractor.return_value)
             extractor.assert_called_once_with()
@@ -236,11 +309,15 @@ class AppChecks(unittest.TestCase):
             return frames.tolist()
 
         def gesture(name, offset):
-            return {"phrase": name, "activate": True,
-                    "examples": [recording(offset + d) for d in (0, 0.01, 0.02)],
-                    "test": recording(offset + 0.03)}
+            return {
+                "phrase": name,
+                "activate": True,
+                "examples": [recording(offset + d) for d in (0, 0.01, 0.02)],
+                "test": recording(offset + 0.03),
+            }
 
         barrier = Barrier(2)
+
         def post(body):
             barrier.wait(timeout=5)
             return self.client.post("/api/isl/gestures", json=body)
@@ -253,15 +330,21 @@ class AppChecks(unittest.TestCase):
         original = answers[winner].json()["id"]
         duplicate = near[1 - winner]
         self.assertIn(near[winner]["phrase"], answers[1 - winner].json()["detail"])
-        preview = self.client.post("/api/isl/gestures", json={**duplicate, "activate": False})
+        preview = self.client.post(
+            "/api/isl/gestures", json={**duplicate, "activate": False}
+        )
         self.assertEqual(preview.status_code, 409)
         self.assertEqual(len(self.client.get("/api/isl/gestures").json()), 1)
-        self.assertEqual(self.client.post("/api/asl/gestures", json=duplicate).status_code, 200)
+        self.assertEqual(
+            self.client.post("/api/asl/gestures", json=duplicate).status_code, 200
+        )
 
         distinct = gesture("Finish", 1.3)
         other = self.client.post("/api/isl/gestures", json=distinct).json()["id"]
         for body, expected in [(near[winner], original), (distinct, other)]:
-            live = self.client.post("/api/isl/predict", json={"frames": body["test"], "mode": "personal"})
+            live = self.client.post(
+                "/api/isl/predict", json={"frames": body["test"], "mode": "personal"}
+            )
             self.assertEqual(live.json()["label"], expected)
 
     def test_mirroring_and_confirmation(self):

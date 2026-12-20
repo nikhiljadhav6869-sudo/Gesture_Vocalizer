@@ -102,9 +102,12 @@ def materialize(rows):
             row["frames"] = saved["frames"]
 
 
-def traces(rows, examples, ids, veto_ratio=0.0, index_minimum=None, *, live=False):
+def traces(
+    rows, examples, ids, veto_ratio=0.0, index_minimum=None, *, live=False, margins=None
+):
     # Keep the original bundle calibration and historical evaluations reproducible.
     scorer = live_ranked if live else ranked
+    options = {"margins": margins} if live else {}
     first_window = 3 if live else 4
     for row in rows:
         trace, delays = [], []
@@ -132,6 +135,7 @@ def traces(rows, examples, ids, veto_ratio=0.0, index_minimum=None, *, live=Fals
                         ids,
                         veto_ratio,
                         index_minimum,
+                        **options,
                     )
                 )
                 delays.append((time.perf_counter() - tick) * 1000)

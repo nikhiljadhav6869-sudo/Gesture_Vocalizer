@@ -1,6 +1,36 @@
 # Gesture Vocalizer verification
 
-## Startup and live recognition update
+## ASL Shhh and Drink update
+
+The [development report](refined-validation.json) compares the first confirmed caption per recording with commit `962feaa`. A missing caption on a known sign counts as a miss. The matrices use actual labels as rows and predictions as columns. Unknown includes both unrelated gestures and silence on the corresponding axes.
+
+| Recordings | Before | After |
+| --- | ---: | ---: |
+| ASL validation, correct | 16/26 (61.5%) | 17/26 (65.4%) |
+| ASL validation, false captions | 0/24 | 0/24 |
+| ISL validation, correct | 6/6 | 6/6 |
+| ISL validation, false captions | 0/39 | 0/39 |
+| Additional ASL training clips, correct | 56/78 | 57/78 |
+| Additional ASL training clips, false captions | 5/38 | 3/38 |
+
+Shhh improved from 3/6 to 4/6 in validation. Book stayed at 5/10 and Drink at 8/10. If Shhh leads but misses the margin, a second comparison adds finger reach and fingertip spacing to the distance. Both comparisons must pick Shhh and pass the background and handshape checks. The second must pass the existing distance and margin limits. Drink now requires at least one of its two near-face observations to put the same wrist within half a shoulder width horizontally of the nose. Both signs still require consecutive confirmations.
+
+The additional sample uses the first added training ID per participant and word from the [development inventory](ml/asl-development-v3-acquisition.json), covering 26 participants. The remaining errors on unrelated gestures were Hat called Drink once and Airplane called Drink once and Shhh once. Both development sets informed rule selection. The locked test was untouched. These counts cannot establish the 85% unseen-signer target.
+
+The local prediction API reproduced the offline first-caption decisions on all 166 ASL and 45 ISL replays using cached landmarks rounded to four decimals. This checks consistency with the evaluation code. It does not test webcam capture or establish that every caption was correct.
+
+### Reproduce in the original workspace
+
+Use the original development clips, cached landmarks and local ASL v3 inventory. The preparation step verifies the inventory and clip hashes and reuses cached features.
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.live_probe --prepare
+.\.venv\Scripts\python.exe -m scripts.validate_live --refined --probe
+```
+
+Omit `--probe` and skip preparation to use only the original development data. Running without either flag reproduces the historical comparison below.
+
+## Previous startup and live recognition update
 
 The revised Windows launcher passed `Start-GestureVocalizer.cmd --check` after the old Python installation disappeared. It validated both bundles and ran a blank frame through MediaPipe without accessing the webcam. The normal launcher also served the new browser build.
 
