@@ -17,6 +17,7 @@ from backend.model import (
     classify,
     distances,
     finger_geometry,
+    limit_hand_scale,
     load,
     ranked,
     read_bundle,
@@ -25,6 +26,64 @@ from scripts.pipeline import add_rejection_examples, first_event
 
 
 class AppChecks(unittest.TestCase):
+    def test_hand_scale_preserves_wrist_face_and_original_landmarks(self):
+        frames = np.zeros((3, DIM), dtype=np.float32)
+        frames[:, :3] = [2, 0.2, 0.3]
+        frames[:, 3 + 12 * 2 + 1] = -3
+        frames[:, -5] = 0.1
+        expected = frames.copy()
+        expected[:, 3 + 12 * 2 + 1] = -2
+        np.testing.assert_allclose(limit_hand_scale(frames), expected)
+        np.testing.assert_allclose(limit_hand_scale(reflect(frames)), reflect(expected))
+        np.testing.assert_allclose(limit_hand_scale(expected), expected)
+        self.assertEqual(frames[0, 3 + 12 * 2 + 1], -3)
+
+    def test_book_retry_needs_repeated_open_hand_and_strong_match(self):
+        frames = np.zeros((3, DIM))
+        frames[:, :3] = [2, 0.2, 0.6]
+        points = frames[:, 3:HAND].reshape(3, 21, 2)
+        points[:, [8, 12, 16], 1] = -2.5
+        meta = {"threshold": 0.5, "margin": 0.01, "index_minimum": [0.9, 0.5, 0.4]}
+        model = (meta, frames[None], None)
+        early = ("book", 0.12, 0.08)
+        for second, expected in [
+            (("book", 0.09, 0.03), "book"),
+            (("book", 0.11, 0.03), None),
+            (("book", 0.09, 0.005), None),
+            (("drink", 0.09, 0.03), None),
+            ((None, 0.09, 0.03), None),
+        ]:
+            with patch("backend.model.ranked", side_effect=[early, second]):
+                self.assertEqual(classify(frames, model)["label"], expected)
+        with patch("backend.model.ranked", return_value=(None, 0.1, 0.1)) as scorer:
+            self.assertIsNone(classify(frames, model)["label"])
+            scorer.assert_called_once()
+        frames[1] = reflect(frames[1])
+        frames[2, 3:HAND] = 0
+        with patch("backend.model.ranked", return_value=early) as scorer:
+            self.assertIsNone(classify(frames, model)["label"])
+            scorer.assert_called_once()
+
+    def test_reject_repeated_airplane_shapes_and_stale_drink(self):
+        frames = np.zeros((4, DIM))
+        frames[:, :3] = [2, 0.3, 0.4]
+        points = frames[:, 3:HAND].reshape(4, 21, 2)
+        points[:, [8, 20], 1] = -1.5
+        points[:, [9, 13], 1] = -1
+        meta = {"threshold": 0.5, "margin": 0.01, "index_minimum": [0.9, 0.5, 0.4]}
+        model = (meta, frames[None], None)
+        with patch("backend.model.ranked", return_value=("drink", 0.08, 0.05)):
+            self.assertIsNone(classify(frames, model)["label"])
+            points[:, 20, 1] = 0
+            self.assertEqual(classify(frames, model)["label"], "drink")
+            frames[-2:, 2] = -0.3
+            self.assertIsNone(classify(frames, model)["label"])
+        frames[:, :3] = [2, -0.6, 0.4]
+        with patch("backend.model.ranked", return_value=("shhh", 0.08, 0.05)):
+            self.assertEqual(classify(frames, model)["label"], "shhh")
+            points[-2:, 20, 1] = -1.5
+            self.assertIsNone(classify(reflect(frames), model)["label"])
+
     def test_finger_geometry_and_mirrored_distance(self):
         sample = np.zeros((STEPS, DIM), dtype=np.float32)
         sample[:, 0] = 2

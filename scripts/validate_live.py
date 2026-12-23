@@ -21,7 +21,7 @@ def development(name):
     return rows
 
 
-def compare(rows, model, *, refined=False):
+def compare(rows, model, *, refined=False, book=False):
     meta, examples, labels = model
     if any(r["split"] not in {"train", "validation"} for r in rows):
         raise ValueError("Only development clips are allowed")
@@ -35,8 +35,9 @@ def compare(rows, model, *, refined=False):
             labels,
             meta.get("veto_ratio", 0),
             meta.get("index_minimum"),
-            live=refined or revised,
-            margins=meta["margin"] if refined and revised else None,
+            live=book or refined or revised,
+            margins=meta["margin"] if book or (refined and revised) else None,
+            book_checks=book and revised,
         )
         events = []
         for row, trace, _ in trials:
@@ -48,7 +49,7 @@ def compare(rows, model, *, refined=False):
     return list(zip(rows, outcomes["original"], outcomes["live"], strict=True))
 
 
-def training_folds(rows, model, *, refined=False):
+def training_folds(rows, model, *, refined=False, book=False):
     # Remove all templates belonging to the current signer. Bundle calibration
     # is shared, so these checks are development diagnostics, never test scores.
     meta, examples, labels = model
@@ -68,7 +69,9 @@ def training_folds(rows, model, *, refined=False):
         held = [r for r in training if r["signer"] == signer]
         keep = np.ones(len(labels), dtype=bool)
         keep[: len(owners)] = np.array(owners) != signer
-        yield from compare(held, (meta, examples[keep], labels[keep]), refined=refined)
+        yield from compare(
+            held, (meta, examples[keep], labels[keep]), refined=refined, book=book
+        )
 
 
 def summarize(events, signs, *, matrix=False):
@@ -104,10 +107,16 @@ def summarize(events, signs, *, matrix=False):
     return summary
 
 
-def evaluate(*, refined=False, probe=False):
+def evaluate(*, refined=False, probe=False, book=False):
+    options = {"refined": refined, "book": book}
     data = {name: development(name) for name in ("asl", "isl", "handshape")}
     report = {"scope": "Development only. No independent accuracy or release claim."}
-    if refined:
+    if book:
+        report["comparison"] = {
+            "original": "Live rules at 3b1e1ec",
+            "live": "Short Book retry and additional Drink and Shhh rejection checks",
+        }
+    elif refined:
         report["comparison"] = {
             "original": "Live rules at 962feaa",
             "live": "Finger reach and spacing on ambiguous Shhh leads and a centered wrist check on Drink",
@@ -128,21 +137,25 @@ def evaluate(*, refined=False, probe=False):
         report[lang] = {
             "bundle_id": meta["model_id"],
             "validation": summarize(
-                compare(native + foreign + controls, model, refined=refined),
+                compare(native + foreign + controls, model, **options),
                 signs,
-                matrix=refined,
+                matrix=refined or book,
             ),
             "training_signer_excluded": summarize(
-                training_folds(data[lang], model, refined=refined), signs
+                training_folds(data[lang], model, **options), signs
             ),
         }
-        if probe and lang == "asl":
+        if not probe or lang != "asl":
+            continue
+        for followup in [False, True] if book else [False]:
             from scripts.live_probe import probe_rows
 
-            rows = probe_rows()
-            events = compare(rows, model, refined=refined)
-            report[lang]["additional_training_clips"] = {
-                "selection": "First added training ID by participant and source word. Signers can overlap training.",
+            rows = probe_rows(followup=followup)
+            events = compare(rows, model, **options)
+            key = "followup_training_clips" if followup else "additional_training_clips"
+            ordinal = "Second" if followup else "First"
+            report[lang][key] = {
+                "selection": f"{ordinal} added training ID by participant and source word. Signers can overlap training.",
                 "participants": len({r["signer"] for r in rows}),
                 "by_source_word": {
                     word: {
@@ -160,14 +173,18 @@ def evaluate(*, refined=False, probe=False):
                     for r, a, b in events
                     if a != b
                 ],
-                **summarize(events, signs, matrix=refined),
+                **summarize(events, signs, matrix=refined or book),
             }
     return report
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
+    versions = parser.add_mutually_exclusive_group()
+    versions.add_argument(
+        "--book", action="store_true", help="Compare the current rules against 3b1e1ec"
+    )
+    versions.add_argument(
         "--refined",
         action="store_true",
         help="Compare the Shhh and Drink checks against 962feaa",
@@ -176,4 +193,8 @@ if __name__ == "__main__":
         "--probe", action="store_true", help="Include the additional training sample"
     )
     args = parser.parse_args()
-    print(json.dumps(evaluate(refined=args.refined, probe=args.probe), indent=2))
+    print(
+        json.dumps(
+            evaluate(refined=args.refined, probe=args.probe, book=args.book), indent=2
+        )
+    )

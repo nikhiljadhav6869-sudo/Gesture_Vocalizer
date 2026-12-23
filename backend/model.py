@@ -95,11 +95,92 @@ def cutoff(value, label):
     return value.get(label, 0.0) if isinstance(value, dict) else value
 
 
+def limit_hand_scale(frames):
+    """Cap the longest wrist-to-landmark distance at two palm lengths."""
+    result = np.array(frames, copy=True)
+    hands = result[..., : 2 * HAND].reshape(*result.shape[:-1], 2, HAND)
+    points = hands[..., 3:].reshape(*hands.shape[:-1], 21, 2)
+    span = np.linalg.norm(points, axis=-1).max(axis=-1)
+    points /= np.maximum(1, span / 2)[..., None, None]
+    return result
+
+
+def recent_hand_checks(
+    frames, examples, ids, veto_ratio, index_minimum, margins, result
+):
+    """Check recent hand positions without replacing a confident caption."""
+    label, distance, gap = result
+    if label == "book" and gap >= cutoff(margins, label):
+        return result
+    recent = np.asarray(frames[-3:])
+    hands = recent[:, : 2 * HAND].reshape(-1, 2, HAND)
+    visible = hands[:, :, 0] > 0
+    offset = hands[:, :, 1:3] - recent[:, None, -5:-3]
+    points = hands[:, :, 3:].reshape(-1, 2, 21, 2)
+    radius = np.linalg.norm(points, axis=-1)
+    extension = radius[:, :, 8::4] - radius[:, :, 5::4]
+    if label == "shhh":
+        # A lateral hand with an extended little finger also occurs in Airplane.
+        lateral = (
+            visible & (np.abs(offset[:, :, 0]) > 0.5) & (extension[:, :, 3] > 0.25)
+        )
+        if (lateral.sum(axis=0) >= 2).any():
+            return None, distance, gap
+    if label == "drink":
+        # Reject a raised index and little finger with both middle fingers folded.
+        spread = (
+            visible
+            & (extension[:, :, 0] > 0.5)
+            & (extension[:, :, 3] > 0.5)
+            & (extension[:, :, 1:3] < 0).all(axis=-1)
+        )
+        near = (
+            visible & (offset[:, :, 1] > 0) & (np.linalg.norm(offset, axis=-1) <= 0.85)
+        )
+        if (spread.sum(axis=0) >= 2).any() or not near[-2:].any():
+            return None, distance, gap
+    if label is not None and gap >= cutoff(margins, label):
+        return result
+
+    # The overlapping palms in Book can leave only one track. Require the
+    # same hand to show three extended fingers twice before retrying.
+    opened = (
+        visible
+        & (offset[:, :, 1] > 0.25)
+        & (extension[:, :, :3] > 0.65).all(axis=-1)
+        & (points[:, :, 12, 1] < -1)
+    )
+    if (opened.sum(axis=0) >= 2).any():
+        second, cost, lead = ranked(
+            limit_hand_scale(recent),
+            limit_hand_scale(examples),
+            ids,
+            veto_ratio,
+            index_minimum,
+        )
+        if (
+            second == "book"
+            and cost <= EARLY_DISTANCE
+            and lead >= cutoff(margins, second)
+        ):
+            return second, cost, lead
+    return result
+
+
 def live_ranked(
-    frames, examples, ids, veto_ratio=0.0, index_minimum=None, *, margins=None
+    frames,
+    examples,
+    ids,
+    veto_ratio=0.0,
+    index_minimum=None,
+    *,
+    margins=None,
+    book_checks=True,
 ):
     """Score raised-hand frames. A short prefix may start a confirmation streak."""
     label, distance, gap = ranked(frames, examples, ids, veto_ratio, index_minimum)
+    if label is None:
+        return label, distance, gap
     # Only reconsider a narrow lead after the original index and background
     # checks passed. Both rankings must agree. Never replace a confident result.
     if (
@@ -135,6 +216,16 @@ def live_ranked(
             repeated &= centered.any(axis=0)
         if not repeated.any():
             label = None
+    if book_checks and index_minimum is not None and margins is not None:
+        return recent_hand_checks(
+            frames,
+            examples,
+            ids,
+            veto_ratio,
+            index_minimum,
+            margins,
+            (label, distance, gap),
+        )
     return label, distance, gap
 
 

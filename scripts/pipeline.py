@@ -103,11 +103,19 @@ def materialize(rows):
 
 
 def traces(
-    rows, examples, ids, veto_ratio=0.0, index_minimum=None, *, live=False, margins=None
+    rows,
+    examples,
+    ids,
+    veto_ratio=0.0,
+    index_minimum=None,
+    *,
+    live=False,
+    margins=None,
+    book_checks=False,
 ):
     # Keep the original bundle calibration and historical evaluations reproducible.
     scorer = live_ranked if live else ranked
-    options = {"margins": margins} if live else {}
+    options = {"margins": margins, "book_checks": book_checks} if live else {}
     first_window = 3 if live else 4
     for row in rows:
         trace, delays = [], []

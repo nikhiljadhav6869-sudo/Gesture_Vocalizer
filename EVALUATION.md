@@ -1,6 +1,40 @@
 # Gesture Vocalizer verification
 
-## ASL Shhh and Drink update
+## ASL Book and false captions
+
+The [current report](book-validation.json) compares first confirmed captions against commit `3b1e1ec`. Missing a known sign counts as a miss. The app still requires two confirmations. No installed labels, model weights or acceptance thresholds changed.
+
+| Development recordings | Before | After |
+| --- | ---: | ---: |
+| Book validation, correct | 5/10 | 6/10 |
+| All ASL validation, correct | 17/26 | 18/26 |
+| ASL validation, false captions | 0/24 | 0/24 |
+| First training sample, Book correct | 16/26 | 17/26 |
+| First training sample, false captions | 3/38 | 0/38 |
+| Second training sample, Book correct | 14/26 | 18/26 |
+| Second training sample, false captions | 3/36 | 1/36 |
+| ISL validation, correct | 6/6 | 6/6 |
+| ISL validation, false captions | 0/39 | 0/39 |
+
+The tracker saw at most one hand at a time in all five missed Book validation clips. When the original result is inconclusive, two observations of the same open hand can trigger a second comparison using the last three active frames. This comparison limits the effect of unusually large fingertip distances in both the input and the reference examples. It must rank Book first, pass the existing margin and background checks, and meet the short-window distance limit of 0.10.
+
+Drink now requires recent evidence of a wrist near the face. The app also rejects specific repeated finger positions that caused Airplane to trigger Drink or Shhh. In the second sample, one Airplane still triggered Shhh. The same two known signs were misclassified before and after the update. One Drink triggered Book and one Shhh triggered Drink.
+
+The two training samples use the first and second available recording IDs per participant and word in the added ASL v3 training data. They contain different recordings and share signers. Development results informed these rules. The locked test set was untouched and the 85% unseen-signer target remains unverified.
+
+The running prediction API matched the offline first-caption decisions on all 50 ASL and 45 ISL validation replays and all 10 changed training replays. This check used stored landmarks rounded to four decimals and did not exercise a physical webcam.
+
+### Reproduce the Book comparison
+
+Run in the original workspace with the local training videos and cached development data. For just the original validation and training checks, skip preparation and omit `--probe`.
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.live_probe --prepare
+.\.venv\Scripts\python.exe -m scripts.live_probe --prepare --followup
+.\.venv\Scripts\python.exe -m scripts.validate_live --book --probe
+```
+
+## Previous ASL Shhh and Drink update
 
 The [development report](refined-validation.json) compares the first confirmed caption per recording with commit `962feaa`. A missing caption on a known sign counts as a miss. The matrices use actual labels as rows and predictions as columns. Unknown includes both unrelated gestures and silence on the corresponding axes.
 

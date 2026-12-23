@@ -16,8 +16,8 @@ DATA = ROOT / ".local" / "asl-development-v3"
 CACHE = ROOT / ".local" / "live-probe"
 
 
-def selection():
-    """One added training recording per signer and source word, chosen by ID."""
+def selection(*, followup=False):
+    """First or second added training recording per signer and word, by ID."""
     raw = (DATA / "development-inventory.json").read_bytes()
     evidence = json.loads((ROOT / "ml/asl-development-v3-acquisition.json").read_text())
     if digest(raw) != evidence["inventory_sha256"]:
@@ -39,15 +39,16 @@ def selection():
             raise ValueError("Unexpected word")
         if item["label"] != ("__unknown__" if word in {"hat", "airplane"} else word):
             raise ValueError("Word and label disagree")
-        chosen.setdefault((item["signer"], word), item)
-    return list(chosen.values())
+        chosen.setdefault((item["signer"], word), []).append(item)
+    index = int(followup)
+    return [group[index] for group in chosen.values() if len(group) > index]
 
 
-def probe_rows(prepare=False, start=0):
+def probe_rows(prepare=False, start=0, *, followup=False, stop=None):
     tracker = None
     rows = []
     try:
-        items = selection()[start:]
+        items = selection(followup=followup)[start:stop]
         for i, item in enumerate(items, 1):
             path = Path(item["video"])
             checksum = digest(path.read_bytes())
@@ -85,7 +86,13 @@ def probe_rows(prepare=False, start=0):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prepare", action="store_true")
+    parser.add_argument("--followup", action="store_true", help="Use second recordings")
     args = parser.parse_args()
-    print(Counter(Path(s["video"]).parent.name for s in selection()), flush=True)
+    print(
+        Counter(
+            Path(s["video"]).parent.name for s in selection(followup=args.followup)
+        ),
+        flush=True,
+    )
     if args.prepare:
-        probe_rows(prepare=True)
+        probe_rows(prepare=True, followup=args.followup)
