@@ -66,13 +66,14 @@ def signing_space(frames):
     return result
 
 
-def index_handshape(frames):
-    """Index straightness, reach, and extension relative to the other fingers."""
+def _index_measurements(frames):
+    """Measure the visible hand closest to the nose in each active frame."""
     arr = np.asarray(frames, dtype=np.float32)
     hands = arr[:, : 2 * HAND].reshape(-1, 2, HAND)
     visible = hands[:, :, 0] > 0
     # The Shhh hand is near the face. A second resting hand may also be visible.
-    wrist_to_nose = np.linalg.norm(hands[:, :, 1:3] - arr[:, None, -5:-3], axis=-1)
+    offset = hands[:, :, 1:3] - arr[:, None, -5:-3]
+    wrist_to_nose = np.linalg.norm(offset, axis=-1)
     closest = np.where(visible, wrist_to_nose, np.inf).argmin(axis=1)
     points = hands[np.arange(len(arr)), closest, 3:].reshape(-1, 21, 2)
     fingers = points[:, 5:].reshape(-1, 4, 4, 2)
@@ -89,7 +90,42 @@ def index_handshape(frames):
             reach[:, 0] - np.median(reach[:, 1:], axis=1),
         )
     )
-    return result[visible.any(axis=1)]
+    valid = visible.any(axis=1)
+    return (
+        result[valid],
+        closest[valid],
+        fingers[valid],
+        offset[np.arange(len(arr)), closest][valid],
+    )
+
+
+def index_handshape(frames):
+    """Index straightness, reach, and extension relative to the other fingers."""
+    return _index_measurements(frames)[0]
+
+
+def matches_index(frames, minimum, *, upright=False):
+    """Require repeated evidence for Shhh, including a centered upright variant."""
+    shape, side, fingers, offset = _index_measurements(frames)
+    if np.count_nonzero((shape >= minimum).all(axis=1)) >= 2:
+        return True
+    if not upright:
+        return False
+
+    # In a frontal view, curled fingertips can project far from the wrist
+    # while remaining well below the extended index. Image Y increases down.
+    index = fingers[:, 0]
+    direction = index[:, 0] - index[:, -1]
+    separation = fingers[:, 1:, -1, 1].min(axis=1) - index[:, -1, 1]
+    raised = (
+        (shape[:, :2] >= minimum[:2]).all(axis=1)
+        & (offset[:, 1] > 0)
+        & (np.abs(offset[:, 0]) <= 1 / 3)
+        & (np.linalg.norm(offset, axis=1) <= 0.85)
+        & (direction[:, 1] >= np.abs(direction[:, 0]))
+        & (separation >= minimum[2])
+    )
+    return any(np.count_nonzero(raised & (side == hand)) >= 2 for hand in (0, 1))
 
 
 def sequence(frames):

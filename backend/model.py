@@ -14,7 +14,7 @@ from .features import (
     HAND,
     STEPS,
     SIGNING_HEIGHT,
-    index_handshape,
+    matches_index,
     reflect,
     sequence,
     signing_space,
@@ -70,7 +70,16 @@ def distances(query, examples, *, fingers=False):
     return np.minimum(compare(query), compare(reflect(query)))
 
 
-def ranked(frames, examples, ids, veto_ratio=0.0, index_minimum=None, *, fingers=False):
+def ranked(
+    frames,
+    examples,
+    ids,
+    veto_ratio=0.0,
+    index_minimum=None,
+    *,
+    fingers=False,
+    upright=False,
+):
     query = sequence(frames)
     if query is None:
         return None, 99.0, 0.0
@@ -85,8 +94,7 @@ def ranked(frames, examples, ids, veto_ratio=0.0, index_minimum=None, *, fingers
     if veto_ratio and scores[ids == CONTRAST].min(initial=np.inf) < best * veto_ratio:
         return None, best, margin
     if label == "shhh" and index_minimum is not None:
-        shape = index_handshape(frames[-4:])
-        if np.count_nonzero(np.all(shape >= index_minimum, axis=1)) < 2:
+        if not matches_index(frames[-4:], index_minimum, upright=upright):
             return None, best, margin
     return None if label in NEGATIVES else label, best, margin
 
@@ -202,9 +210,12 @@ def live_ranked(
     margins=None,
     book_checks=True,
     separate=True,
+    focused=True,
 ):
     """Score raised-hand frames. A short prefix may start a confirmation streak."""
-    label, distance, gap = ranked(frames, examples, ids, veto_ratio, index_minimum)
+    label, distance, gap = ranked(
+        frames, examples, ids, veto_ratio, index_minimum, upright=focused
+    )
     if label is None:
         return label, distance, gap
     # Only reconsider a narrow lead after the original index and background
@@ -216,12 +227,19 @@ def live_ranked(
         and gap < cutoff(margins, label)
     ):
         second, cost, lead = ranked(
-            frames, examples, ids, veto_ratio, index_minimum, fingers=True
+            frames,
+            examples,
+            ids,
+            veto_ratio,
+            index_minimum,
+            fingers=True,
+            upright=focused,
         )
         if second == label and lead >= cutoff(margins, label):
             distance, gap = cost, lead
     if len(frames) == 3 and distance > EARLY_DISTANCE:
         label = None
+    sustained = False
     if label == "drink":
         # Shoulder-width units. Require two observations of the same hand
         # below the nose and near the face. Image Y increases downwards.
@@ -240,10 +258,11 @@ def live_ranked(
         if margins is not None:
             centered = near_mouth & (np.abs(offset[:, :, 0]) <= 0.5)
             repeated &= centered.any(axis=0)
+            sustained = (centered.sum(axis=0) >= 3).any()
         if not repeated.any():
             label = None
     if book_checks and index_minimum is not None and margins is not None:
-        return recent_hand_checks(
+        label, distance, gap = recent_hand_checks(
             frames,
             examples,
             ids,
@@ -253,6 +272,22 @@ def live_ranked(
             (label, distance, gap),
             separate=separate,
         )
+        # The approach to the face can obscure a sustained Drink. Only retry
+        # an ambiguous Drink when the same wrist is centered in 3 of 4 frames.
+        if (
+            focused
+            and sustained
+            and label == "drink"
+            and len(frames) > 4
+            and gap < cutoff(margins, label)
+        ):
+            for fingers in (False, True):
+                second, cost, lead = ranked(
+                    recent, examples, ids, veto_ratio, index_minimum, fingers=fingers
+                )
+                if second != label or lead < cutoff(margins, label):
+                    return label, distance, gap
+            return second, cost, lead
     return label, distance, gap
 
 

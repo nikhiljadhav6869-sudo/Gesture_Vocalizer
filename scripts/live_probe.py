@@ -16,43 +16,63 @@ DATA = ROOT / ".local" / "asl-development-v3"
 CACHE = ROOT / ".local" / "live-probe"
 
 
-def selection(*, followup=False, remaining=False):
-    """Group added training recordings by signer and word, in ID order."""
-    if followup and remaining:
+def selection(*, followup=False, remaining=False, controls=False):
+    """Group training recordings by signer and word, in ID order."""
+    if sum((followup, remaining, controls)) > 1:
         raise ValueError("Choose one sample")
     raw = (DATA / "development-inventory.json").read_bytes()
     evidence = json.loads((ROOT / "ml/asl-development-v3-acquisition.json").read_text())
     if digest(raw) != evidence["inventory_sha256"]:
         raise ValueError("Development inventory hash changed")
     chosen = {}
+    folder = (ROOT / ".local/public-asl-v1" if controls else DATA) / "clips/train"
     for item in sorted(json.loads(raw)["samples"], key=lambda s: s["id"]):
-        if not item["id"].startswith("asl-dev-v3-"):
+        if controls:
+            if not (
+                item["id"].startswith("asl-fresh-")
+                and item["split"] == "train"
+                and item["label"] == "__unknown__"
+            ):
+                continue
+        elif not item["id"].startswith("asl-dev-v3-"):
             continue
         path = Path(item["video"]).resolve()
         if (
             item["split"] != "train"
             or item["language"] != "asl"
             or not item["signer_verified"]
-            or not path.is_relative_to((DATA / "clips/train").resolve())
+            or not path.is_relative_to(folder.resolve())
         ):
-            raise ValueError("Only added ASL training recordings allowed")
+            raise ValueError("Only verified ASL training recordings allowed")
         word = path.parent.name
         if word not in {"book", "drink", "shhh", "airplane", "hat"}:
             raise ValueError("Unexpected word")
         if item["label"] != ("__unknown__" if word in {"hat", "airplane"} else word):
             raise ValueError("Word and label disagree")
         chosen.setdefault((item["signer"], word), []).append(item)
+    if controls:
+        return [item for group in chosen.values() for item in group]
     if remaining:
         return [item for group in chosen.values() for item in group[2:]]
     index = int(followup)
     return [group[index] for group in chosen.values() if len(group) > index]
 
 
-def probe_rows(prepare=False, start=0, *, followup=False, remaining=False, stop=None):
+def probe_rows(
+    prepare=False,
+    start=0,
+    *,
+    followup=False,
+    remaining=False,
+    controls=False,
+    stop=None,
+):
     tracker = None
     rows = []
     try:
-        items = selection(followup=followup, remaining=remaining)[start:stop]
+        items = selection(followup=followup, remaining=remaining, controls=controls)[
+            start:stop
+        ]
         for i, item in enumerate(items, 1):
             path = Path(item["video"])
             checksum = digest(path.read_bytes())
@@ -95,8 +115,15 @@ if __name__ == "__main__":
     group.add_argument(
         "--remaining", action="store_true", help="Use recordings after the first two"
     )
+    group.add_argument(
+        "--controls", action="store_true", help="Use earlier training controls"
+    )
     args = parser.parse_args()
-    sample = {"followup": args.followup, "remaining": args.remaining}
+    sample = {
+        "followup": args.followup,
+        "remaining": args.remaining,
+        "controls": args.controls,
+    }
     print(
         Counter(Path(s["video"]).parent.name for s in selection(**sample)),
         flush=True,

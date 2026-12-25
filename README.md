@@ -57,7 +57,9 @@ For ASL Book, if the hands overlap and only one is tracked, the app can retry a 
 
 When Book or Drink has a narrow lead, the app can recheck finger reach and spacing after at least four active frames. It looks for a sustained open hand near the center for Book, or curled fingers near the mouth for Drink.
 
-Run `.\.venv\Scripts\python.exe -m scripts.validate_live --separate` in the original workspace to compare the latest rules with the previous version on cached development recordings. See [evaluation instructions](EVALUATION.md) for the additional training recordings and [the results](separation-validation.json) for the five existing labels. These checks do not establish accuracy on new signers.
+For Shhh, the app also checks how high a straight index fingertip sits above the other fingertips near the face. For an ambiguous Drink, it can check the last four observations if the same wrist stays near the mouth.
+
+Run `.\.venv\Scripts\python.exe -m scripts.validate_live --focused` in the original workspace to compare the latest rules with the previous version on cached development recordings. See [evaluation instructions](EVALUATION.md) for the additional training recordings and [the results](focus-validation.json) for the five existing labels. These checks do not establish accuracy on new signers.
 
 Choose **Webcam check** in the language workspace. Start the camera, read the prompt and select **Begin trial**. Each five-second trial asks you to rest, perform one of the supported signs, or make an unfamiliar movement. The first confirmed caption determines the outcome. Stopping the camera, canceling a trial or hiding the tab interrupts the current attempt. You can retry it.
 

@@ -113,11 +113,17 @@ def traces(
     margins=None,
     book_checks=False,
     separate=False,
+    focused=False,
 ):
     # Keep the original bundle calibration and historical evaluations reproducible.
     scorer = live_ranked if live else ranked
     options = (
-        {"margins": margins, "book_checks": book_checks, "separate": separate}
+        {
+            "margins": margins,
+            "book_checks": book_checks,
+            "separate": separate,
+            "focused": focused,
+        }
         if live
         else {}
     )

@@ -10,7 +10,7 @@ import cv2
 import numpy as np
 from fastapi.testclient import TestClient
 from backend.app import app
-from backend.features import DIM, HAND, STEPS, index_handshape, reflect
+from backend.features import DIM, HAND, STEPS, index_handshape, matches_index, reflect
 from backend.model import (
     CONTRAST,
     ROOT,
@@ -26,6 +26,51 @@ from scripts.pipeline import add_rejection_examples, first_event
 
 
 class AppChecks(unittest.TestCase):
+    def test_upright_shhh_needs_same_centered_hand_and_separated_tip(self):
+        frames = np.zeros((4, DIM), dtype=np.float32)
+        frames[:, :3] = [2, 0.2, 0.5]
+        points = frames[:, 3:HAND].reshape(4, 21, 2)
+        points[:, 5:9, 1] = [-0.9, -1.2, -1.5, -1.8]
+        points[:, 12::4, 1] = -0.7
+        limits = [0.96, 0.65, 0.45]
+        self.assertFalse(matches_index(frames, limits))
+        self.assertTrue(matches_index(frames, limits, upright=True))
+        self.assertTrue(matches_index(reflect(frames), limits, upright=True))
+        frames[:2, 1] = 0.55
+        frames[2] = reflect(frames[2])
+        self.assertFalse(matches_index(frames, limits, upright=True))
+        frames[2] = reflect(frames[2])
+        points[-1, 20, 1] = -1.6
+        self.assertFalse(matches_index(frames, limits, upright=True))
+        self.assertFalse(matches_index(np.zeros_like(frames), limits, upright=True))
+
+    def test_sustained_drink_requires_two_agreeing_recent_rankings(self):
+        frames = np.zeros((6, DIM))
+        frames[:, :3] = [2, 0.3, 0.4]
+        meta = {"threshold": 0.2, "margin": 0.025, "index_minimum": [0.9, 0.5, 0.4]}
+        model = (meta, frames[None], None)
+        close = ("drink", 0.09, 0.01)
+        clear = ("drink", 0.09, 0.04)
+        for second, expected in [
+            (clear, "drink"),
+            (close, None),
+            (("book", 0.09, 0.04), None),
+            ((None, 0.09, 0.04), None),
+            (("drink", 0.21, 0.04), None),
+        ]:
+            with patch(
+                "backend.model.ranked", side_effect=[close, clear, second]
+            ) as scorer:
+                self.assertEqual(classify(frames, model)["label"], expected)
+                self.assertEqual(len(scorer.call_args.args[0]), 4)
+                self.assertTrue(scorer.call_args.kwargs["fingers"])
+        with patch("backend.model.ranked", side_effect=[close, close]):
+            self.assertIsNone(classify(frames, model)["label"])
+        frames[-2:] = reflect(frames[-2:])
+        with patch("backend.model.ranked", return_value=close) as scorer:
+            self.assertIsNone(classify(frames, model)["label"])
+            scorer.assert_called_once()
+
     def test_drink_retry_needs_curl_at_mouth_and_a_clear_second_lead(self):
         frames = np.zeros((4, DIM))
         frames[:, :3] = [2, 0.3, 0.4]

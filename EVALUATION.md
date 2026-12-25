@@ -1,6 +1,40 @@
 # Gesture Vocalizer verification
 
-## Separating ASL Book and Drink
+## ASL Shhh and sustained Drink
+
+The [development comparison](focus-validation.json) against commit `e50b91f` counts the first confirmed caption per recording. Misses count as incorrect. The small ASL validation sample reached **23/26 (88.5%)**. The wider sample of known signs reached **234/312 (75.0%)**. Both samples informed development. The 85% target on previously unseen signers remains unverified. The [data review](ml/asl-development-v3-results.md) explains why a new independent test is still needed.
+
+| Development recordings | Before | After |
+| --- | ---: | ---: |
+| ASL validation, Book | 7/10 | 7/10 |
+| ASL validation, Drink | 9/10 | 10/10 |
+| ASL validation, Shhh | 4/6 | 6/6 |
+| ASL validation, all known signs | 20/26 (76.9%) | 23/26 (88.5%) |
+| ASL validation, false captions | 0/24 | 0/24 |
+| Added ASL training recordings, correct | 226/312 (72.4%) | 234/312 (75.0%) |
+| ASL training controls, false captions | 2/153 | 2/153 |
+| ISL validation, correct | 6/6 | 6/6 |
+| ISL validation, false captions | 0/39 | 0/39 |
+
+The three validation misses were all Book. Across the 312 added training recordings, the app recognized 70/104 Book, 74/104 Drink and 90/104 Shhh. Two Drink recordings still triggered Book, and one Shhh triggered Drink. The 153 controls combine 74 added controls with all 79 earlier training controls in the development inventory. Two Airplane recordings triggered captions, one Drink and one Shhh. The comparison checks that training samples do not repeat the same file by content hash.
+
+When Shhh leads, the app can also check vertical fingertip separation. This requires the same hand near the center of the face twice, with a straight upward index finger above all three other fingertips. For an ambiguous Drink, the same wrist must be centered near the mouth in at least three of the last four active frames. Both the standard and finger-aware comparisons of those frames must agree on Drink and pass the margin threshold. The original distance limits and two consecutive confirmations still apply. The installed weights and vocabulary are unchanged. No locked test clips were scored.
+
+The running app reproduced all 560 offline first-caption decisions using cached landmarks rounded to four decimals. This included 50 ASL validation replays, 45 ISL validation replays, 312 added known-sign clips and 153 training controls. The two languages reuse some clips as controls. This verifies consistency with the prediction API. It does not test physical webcam capture or mean all 560 captions were correct.
+
+### Reproduce the current comparison
+
+Run in the original workspace with the local development recordings. The preparation commands verify source files and reuse cached features. For the original development checks only, skip preparation and omit `--probe`.
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.live_probe --prepare
+.\.venv\Scripts\python.exe -m scripts.live_probe --prepare --followup
+.\.venv\Scripts\python.exe -m scripts.live_probe --prepare --remaining
+.\.venv\Scripts\python.exe -m scripts.live_probe --prepare --controls
+.\.venv\Scripts\python.exe -m scripts.validate_live --focused --probe
+```
+
+## Previous comparison of ASL Book and Drink
 
 The [development report](separation-validation.json) compares the first confirmed caption per recording against commit `0880a68`. A missing caption on a known sign counts as a miss. No model weights, labels or confidence thresholds changed.
 

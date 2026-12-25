@@ -21,26 +21,28 @@ def development(name):
     return rows
 
 
-def compare(rows, model, *, refined=False, book=False, separate=False):
+def compare(rows, model, *, refined=False, book=False, separate=False, focused=False):
     meta, examples, labels = model
     if any(r["split"] not in {"train", "validation"} for r in rows):
         raise ValueError("Only development clips are allowed")
     if meta["confirmations"] < 2:
         raise ValueError("This comparison requires consecutive confirmations")
     outcomes = {}
-    for revised in (False, True):
+    # Each historical comparison enables exactly one additional set of checks.
+    steps = [True, refined, book, separate, focused]
+    baseline = max(i for i, enabled in enumerate(steps) if enabled)
+    for version, stage in (("original", baseline), ("live", baseline + 1)):
         trials = traces(
             rows,
             examples,
             labels,
             meta.get("veto_ratio", 0),
             meta.get("index_minimum"),
-            live=separate or book or refined or revised,
-            margins=meta["margin"]
-            if separate or book or (refined and revised)
-            else None,
-            book_checks=separate or (book and revised),
-            separate=separate and revised,
+            live=stage >= 1,
+            margins=meta["margin"] if stage >= 2 else None,
+            book_checks=stage >= 3,
+            separate=stage >= 4,
+            focused=stage >= 5,
         )
         events = []
         for row, trace, _ in trials:
@@ -48,11 +50,11 @@ def compare(rows, model, *, refined=False, book=False, separate=False):
                 trace, meta["threshold"], meta["margin"], meta["confirmations"]
             )
             events.append(guess)
-        outcomes["live" if revised else "original"] = events
+        outcomes[version] = events
     return list(zip(rows, outcomes["original"], outcomes["live"], strict=True))
 
 
-def training_folds(rows, model, *, refined=False, book=False, separate=False):
+def training_folds(rows, model, **options):
     # Remove all templates belonging to the current signer. Bundle calibration
     # is shared, so these checks are development diagnostics, never test scores.
     meta, examples, labels = model
@@ -75,9 +77,7 @@ def training_folds(rows, model, *, refined=False, book=False, separate=False):
         yield from compare(
             held,
             (meta, examples[keep], labels[keep]),
-            refined=refined,
-            book=book,
-            separate=separate,
+            **options,
         )
 
 
@@ -114,12 +114,22 @@ def summarize(events, signs, *, matrix=False):
     return summary
 
 
-def evaluate(*, refined=False, probe=False, book=False, separate=False):
-    options = {"refined": refined, "book": book, "separate": separate}
+def evaluate(*, refined=False, probe=False, book=False, separate=False, focused=False):
+    options = {
+        "refined": refined,
+        "book": book,
+        "separate": separate,
+        "focused": focused,
+    }
     matrix = any(options.values())
     data = {name: development(name) for name in ("asl", "isl", "handshape")}
     report = {"scope": "Development only. No independent accuracy or release claim."}
-    if separate:
+    if focused:
+        report["comparison"] = {
+            "original": "Live rules at e50b91f",
+            "live": "Centered upright Shhh and sustained near-mouth Drink checks",
+        }
+    elif separate:
         report["comparison"] = {
             "original": "Live rules at 0880a68",
             "live": "Recheck ambiguous Book and Drink leads with finger geometry",
@@ -163,12 +173,14 @@ def evaluate(*, refined=False, probe=False, book=False, separate=False):
         from scripts.live_probe import probe_rows
 
         samples = [("additional_training_clips", "First", {})]
-        if book or separate:
+        if book or separate or focused:
             samples.append(("followup_training_clips", "Second", {"followup": True}))
-        if separate:
+        if separate or focused:
             samples.append(
                 ("remaining_training_clips", "Third and later", {"remaining": True})
             )
+        if focused:
+            samples.append(("earlier_training_controls", None, {"controls": True}))
         seen = set()
         for key, ordinal, sample in samples:
             rows = probe_rows(**sample)
@@ -178,7 +190,9 @@ def evaluate(*, refined=False, probe=False, book=False, separate=False):
                 seen.add(row["sha256"])
             events = compare(rows, model, **options)
             report[lang][key] = {
-                "selection": f"{ordinal} added training ID by participant and source word. Signers can overlap training.",
+                "selection": f"{ordinal} added training ID by participant and source word. Signers can overlap training."
+                if ordinal
+                else "All earlier training controls in the development inventory. Signers can overlap training.",
                 "participants": len({r["signer"] for r in rows}),
                 "by_source_word": {
                     word: {
@@ -205,6 +219,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     versions = parser.add_mutually_exclusive_group()
     versions.add_argument(
+        "--focused",
+        action="store_true",
+        help="Compare the latest Shhh and Drink checks against e50b91f",
+    )
+    versions.add_argument(
         "--separate",
         action="store_true",
         help="Compare Book and Drink checks against 0880a68",
@@ -228,6 +247,7 @@ if __name__ == "__main__":
                 probe=args.probe,
                 book=args.book,
                 separate=args.separate,
+                focused=args.focused,
             ),
             indent=2,
         )
