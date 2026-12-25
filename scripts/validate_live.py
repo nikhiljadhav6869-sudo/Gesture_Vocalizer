@@ -21,7 +21,7 @@ def development(name):
     return rows
 
 
-def compare(rows, model, *, refined=False, book=False):
+def compare(rows, model, *, refined=False, book=False, separate=False):
     meta, examples, labels = model
     if any(r["split"] not in {"train", "validation"} for r in rows):
         raise ValueError("Only development clips are allowed")
@@ -35,9 +35,12 @@ def compare(rows, model, *, refined=False, book=False):
             labels,
             meta.get("veto_ratio", 0),
             meta.get("index_minimum"),
-            live=book or refined or revised,
-            margins=meta["margin"] if book or (refined and revised) else None,
-            book_checks=book and revised,
+            live=separate or book or refined or revised,
+            margins=meta["margin"]
+            if separate or book or (refined and revised)
+            else None,
+            book_checks=separate or (book and revised),
+            separate=separate and revised,
         )
         events = []
         for row, trace, _ in trials:
@@ -49,7 +52,7 @@ def compare(rows, model, *, refined=False, book=False):
     return list(zip(rows, outcomes["original"], outcomes["live"], strict=True))
 
 
-def training_folds(rows, model, *, refined=False, book=False):
+def training_folds(rows, model, *, refined=False, book=False, separate=False):
     # Remove all templates belonging to the current signer. Bundle calibration
     # is shared, so these checks are development diagnostics, never test scores.
     meta, examples, labels = model
@@ -70,7 +73,11 @@ def training_folds(rows, model, *, refined=False, book=False):
         keep = np.ones(len(labels), dtype=bool)
         keep[: len(owners)] = np.array(owners) != signer
         yield from compare(
-            held, (meta, examples[keep], labels[keep]), refined=refined, book=book
+            held,
+            (meta, examples[keep], labels[keep]),
+            refined=refined,
+            book=book,
+            separate=separate,
         )
 
 
@@ -107,11 +114,17 @@ def summarize(events, signs, *, matrix=False):
     return summary
 
 
-def evaluate(*, refined=False, probe=False, book=False):
-    options = {"refined": refined, "book": book}
+def evaluate(*, refined=False, probe=False, book=False, separate=False):
+    options = {"refined": refined, "book": book, "separate": separate}
+    matrix = any(options.values())
     data = {name: development(name) for name in ("asl", "isl", "handshape")}
     report = {"scope": "Development only. No independent accuracy or release claim."}
-    if book:
+    if separate:
+        report["comparison"] = {
+            "original": "Live rules at 0880a68",
+            "live": "Recheck ambiguous Book and Drink leads with finger geometry",
+        }
+    elif book:
         report["comparison"] = {
             "original": "Live rules at 3b1e1ec",
             "live": "Short Book retry and additional Drink and Shhh rejection checks",
@@ -139,7 +152,7 @@ def evaluate(*, refined=False, probe=False, book=False):
             "validation": summarize(
                 compare(native + foreign + controls, model, **options),
                 signs,
-                matrix=refined or book,
+                matrix=matrix,
             ),
             "training_signer_excluded": summarize(
                 training_folds(data[lang], model, **options), signs
@@ -147,13 +160,23 @@ def evaluate(*, refined=False, probe=False, book=False):
         }
         if not probe or lang != "asl":
             continue
-        for followup in [False, True] if book else [False]:
-            from scripts.live_probe import probe_rows
+        from scripts.live_probe import probe_rows
 
-            rows = probe_rows(followup=followup)
+        samples = [("additional_training_clips", "First", {})]
+        if book or separate:
+            samples.append(("followup_training_clips", "Second", {"followup": True}))
+        if separate:
+            samples.append(
+                ("remaining_training_clips", "Third and later", {"remaining": True})
+            )
+        seen = set()
+        for key, ordinal, sample in samples:
+            rows = probe_rows(**sample)
+            for row in rows:
+                if row["sha256"] in seen:
+                    raise ValueError("Duplicate recording in training samples")
+                seen.add(row["sha256"])
             events = compare(rows, model, **options)
-            key = "followup_training_clips" if followup else "additional_training_clips"
-            ordinal = "Second" if followup else "First"
             report[lang][key] = {
                 "selection": f"{ordinal} added training ID by participant and source word. Signers can overlap training.",
                 "participants": len({r["signer"] for r in rows}),
@@ -173,7 +196,7 @@ def evaluate(*, refined=False, probe=False, book=False):
                     for r, a, b in events
                     if a != b
                 ],
-                **summarize(events, signs, matrix=refined or book),
+                **summarize(events, signs, matrix=matrix),
             }
     return report
 
@@ -182,7 +205,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     versions = parser.add_mutually_exclusive_group()
     versions.add_argument(
-        "--book", action="store_true", help="Compare the current rules against 3b1e1ec"
+        "--separate",
+        action="store_true",
+        help="Compare Book and Drink checks against 0880a68",
+    )
+    versions.add_argument(
+        "--book", action="store_true", help="Compare the Book retry against 3b1e1ec"
     )
     versions.add_argument(
         "--refined",
@@ -195,6 +223,12 @@ if __name__ == "__main__":
     args = parser.parse_args()
     print(
         json.dumps(
-            evaluate(refined=args.refined, probe=args.probe, book=args.book), indent=2
+            evaluate(
+                refined=args.refined,
+                probe=args.probe,
+                book=args.book,
+                separate=args.separate,
+            ),
+            indent=2,
         )
     )

@@ -1,8 +1,42 @@
 # Gesture Vocalizer verification
 
-## ASL Book and false captions
+## Separating ASL Book and Drink
 
-The [current report](book-validation.json) compares first confirmed captions against commit `3b1e1ec`. Missing a known sign counts as a miss. The app still requires two confirmations. No installed labels, model weights or acceptance thresholds changed.
+The [development report](separation-validation.json) compares the first confirmed caption per recording against commit `0880a68`. A missing caption on a known sign counts as a miss. No model weights, labels or confidence thresholds changed.
+
+| Development recordings | Before | After |
+| --- | ---: | ---: |
+| Book validation, correct | 6/10 | 7/10 |
+| Drink validation, correct | 8/10 | 9/10 |
+| Shhh validation, correct | 4/6 | 4/6 |
+| All ASL validation, correct | 18/26 (69.2%) | 20/26 (76.9%) |
+| ASL validation, false captions | 0/24 | 0/24 |
+| Additional ASL training clips, correct | 221/312 | 226/312 |
+| Drink mistaken for Book in those clips | 3/104 | 2/104 |
+| Additional ASL training controls, false captions | 1/74 | 1/74 |
+| ISL validation, correct | 6/6 | 6/6 |
+| ISL validation, false captions | 0/39 | 0/39 |
+
+The new comparison runs only after at least four active frames, when the existing checks leave Book or Drink below its required lead over the runner-up. A Book retry requires the same open hand in the last three observations, with at least one wrist position close to the center. A Drink retry requires a Drink lead and curled middle, ring and little fingers near the mouth. The second ranking includes finger reach and spacing. It must agree with the handshape evidence, pass the existing distance and margin checks and go through the usual two confirmations.
+
+The additional sample covers all 386 added training videos, grouped by recording order per participant and source word. The first two groups contain all 74 unrelated gestures. The remaining 156 recordings only contain known signs. The three groups share signers. Across them, four missed Drink captions were recovered and one Drink previously called Book was corrected. Two Drink clips still triggered Book, one Shhh triggered Drink and one Airplane triggered Shhh. Delaying early Book captions lost correct matches, so that rule was excluded.
+
+The running app matched the offline decisions on 481 replays using cached landmarks rounded to four decimal places. This covered 50 ASL validation replays, 45 ISL validation replays and the 386 added ASL training clips. Some controls reuse the other language's recordings. This check did not exercise the physical camera. Development data informed the changes. The locked test set was untouched, and the 85% target on new signers remains unverified.
+
+### Reproduce the separation comparison
+
+Use the original local development data. The preparation commands check the recording hashes and reuse cached features. Skip them and omit `--probe` for just the original validation and training checks.
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.live_probe --prepare
+.\.venv\Scripts\python.exe -m scripts.live_probe --prepare --followup
+.\.venv\Scripts\python.exe -m scripts.live_probe --prepare --remaining
+.\.venv\Scripts\python.exe -m scripts.validate_live --separate --probe
+```
+
+## Previous ASL Book and false captions
+
+The [Book report](book-validation.json) compares first confirmed captions against commit `3b1e1ec`. Missing a known sign counts as a miss. The app still requires two confirmations. No installed labels, model weights or acceptance thresholds changed.
 
 | Development recordings | Before | After |
 | --- | ---: | ---: |

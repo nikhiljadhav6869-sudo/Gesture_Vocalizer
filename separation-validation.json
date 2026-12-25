@@ -1,0 +1,669 @@
+{
+  "scope": "Development only. No independent accuracy or release claim.",
+  "comparison": {
+    "original": "Live rules at 0880a68",
+    "live": "Recheck ambiguous Book and Drink leads with finger geometry"
+  },
+  "asl": {
+    "bundle_id": "a156aa73ce88a7e7310f6fca53020e392a1d094e954812ce01a46f19962889e3",
+    "validation": {
+      "original": {
+        "known": 26,
+        "controls": 24,
+        "correct_known": 18,
+        "wrong_known": 0,
+        "false_controls": 0
+      },
+      "live": {
+        "known": 26,
+        "controls": 24,
+        "correct_known": 20,
+        "wrong_known": 0,
+        "false_controls": 0
+      },
+      "correct_by_sign": {
+        "book": {
+          "clips": 10,
+          "original": 6,
+          "live": 7
+        },
+        "drink": {
+          "clips": 10,
+          "original": 8,
+          "live": 9
+        },
+        "shhh": {
+          "clips": 6,
+          "original": 4,
+          "live": 4
+        }
+      },
+      "regressions": [],
+      "actual_by_prediction": {
+        "original": {
+          "book": {
+            "book": 6,
+            "drink": 0,
+            "shhh": 0,
+            "unknown": 4
+          },
+          "drink": {
+            "book": 0,
+            "drink": 8,
+            "shhh": 0,
+            "unknown": 2
+          },
+          "shhh": {
+            "book": 0,
+            "drink": 0,
+            "shhh": 4,
+            "unknown": 2
+          },
+          "unknown": {
+            "book": 0,
+            "drink": 0,
+            "shhh": 0,
+            "unknown": 24
+          }
+        },
+        "live": {
+          "book": {
+            "book": 7,
+            "drink": 0,
+            "shhh": 0,
+            "unknown": 3
+          },
+          "drink": {
+            "book": 0,
+            "drink": 9,
+            "shhh": 0,
+            "unknown": 1
+          },
+          "shhh": {
+            "book": 0,
+            "drink": 0,
+            "shhh": 4,
+            "unknown": 2
+          },
+          "unknown": {
+            "book": 0,
+            "drink": 0,
+            "shhh": 0,
+            "unknown": 24
+          }
+        }
+      }
+    },
+    "training_signer_excluded": {
+      "original": {
+        "known": 62,
+        "controls": 0,
+        "correct_known": 45,
+        "wrong_known": 0,
+        "false_controls": 0
+      },
+      "live": {
+        "known": 62,
+        "controls": 0,
+        "correct_known": 47,
+        "wrong_known": 0,
+        "false_controls": 0
+      },
+      "correct_by_sign": {
+        "book": {
+          "clips": 24,
+          "original": 19,
+          "live": 19
+        },
+        "drink": {
+          "clips": 24,
+          "original": 13,
+          "live": 15
+        },
+        "shhh": {
+          "clips": 14,
+          "original": 13,
+          "live": 13
+        }
+      },
+      "regressions": []
+    },
+    "additional_training_clips": {
+      "selection": "First added training ID by participant and source word. Signers can overlap training.",
+      "participants": 26,
+      "by_source_word": {
+        "airplane": {
+          "original": {
+            "unknown": 15
+          },
+          "live": {
+            "unknown": 15
+          }
+        },
+        "book": {
+          "original": {
+            "book": 17,
+            "unknown": 9
+          },
+          "live": {
+            "book": 17,
+            "unknown": 9
+          }
+        },
+        "drink": {
+          "original": {
+            "drink": 18,
+            "unknown": 8
+          },
+          "live": {
+            "drink": 18,
+            "unknown": 8
+          }
+        },
+        "hat": {
+          "original": {
+            "unknown": 23
+          },
+          "live": {
+            "unknown": 23
+          }
+        },
+        "shhh": {
+          "original": {
+            "shhh": 23,
+            "unknown": 3
+          },
+          "live": {
+            "shhh": 23,
+            "unknown": 3
+          }
+        }
+      },
+      "changes": [],
+      "original": {
+        "known": 78,
+        "controls": 38,
+        "correct_known": 58,
+        "wrong_known": 0,
+        "false_controls": 0
+      },
+      "live": {
+        "known": 78,
+        "controls": 38,
+        "correct_known": 58,
+        "wrong_known": 0,
+        "false_controls": 0
+      },
+      "correct_by_sign": {
+        "book": {
+          "clips": 26,
+          "original": 17,
+          "live": 17
+        },
+        "drink": {
+          "clips": 26,
+          "original": 18,
+          "live": 18
+        },
+        "shhh": {
+          "clips": 26,
+          "original": 23,
+          "live": 23
+        }
+      },
+      "regressions": [],
+      "actual_by_prediction": {
+        "original": {
+          "book": {
+            "book": 17,
+            "drink": 0,
+            "shhh": 0,
+            "unknown": 9
+          },
+          "drink": {
+            "book": 0,
+            "drink": 18,
+            "shhh": 0,
+            "unknown": 8
+          },
+          "shhh": {
+            "book": 0,
+            "drink": 0,
+            "shhh": 23,
+            "unknown": 3
+          },
+          "unknown": {
+            "book": 0,
+            "drink": 0,
+            "shhh": 0,
+            "unknown": 38
+          }
+        },
+        "live": {
+          "book": {
+            "book": 17,
+            "drink": 0,
+            "shhh": 0,
+            "unknown": 9
+          },
+          "drink": {
+            "book": 0,
+            "drink": 18,
+            "shhh": 0,
+            "unknown": 8
+          },
+          "shhh": {
+            "book": 0,
+            "drink": 0,
+            "shhh": 23,
+            "unknown": 3
+          },
+          "unknown": {
+            "book": 0,
+            "drink": 0,
+            "shhh": 0,
+            "unknown": 38
+          }
+        }
+      }
+    },
+    "followup_training_clips": {
+      "selection": "Second added training ID by participant and source word. Signers can overlap training.",
+      "participants": 26,
+      "by_source_word": {
+        "airplane": {
+          "original": {
+            "unknown": 12,
+            "shhh": 1
+          },
+          "live": {
+            "unknown": 12,
+            "shhh": 1
+          }
+        },
+        "book": {
+          "original": {
+            "book": 18,
+            "unknown": 8
+          },
+          "live": {
+            "book": 18,
+            "unknown": 8
+          }
+        },
+        "drink": {
+          "original": {
+            "drink": 16,
+            "book": 1,
+            "unknown": 9
+          },
+          "live": {
+            "drink": 18,
+            "unknown": 8
+          }
+        },
+        "hat": {
+          "original": {
+            "unknown": 23
+          },
+          "live": {
+            "unknown": 23
+          }
+        },
+        "shhh": {
+          "original": {
+            "shhh": 21,
+            "drink": 1,
+            "unknown": 4
+          },
+          "live": {
+            "shhh": 21,
+            "drink": 1,
+            "unknown": 4
+          }
+        }
+      },
+      "changes": [
+        {
+          "id": "asl-dev-v3-0037",
+          "label": "drink",
+          "original": "book",
+          "live": "drink"
+        },
+        {
+          "id": "asl-dev-v3-0226",
+          "label": "drink",
+          "original": null,
+          "live": "drink"
+        }
+      ],
+      "original": {
+        "known": 78,
+        "controls": 36,
+        "correct_known": 55,
+        "wrong_known": 2,
+        "false_controls": 1
+      },
+      "live": {
+        "known": 78,
+        "controls": 36,
+        "correct_known": 57,
+        "wrong_known": 1,
+        "false_controls": 1
+      },
+      "correct_by_sign": {
+        "book": {
+          "clips": 26,
+          "original": 18,
+          "live": 18
+        },
+        "drink": {
+          "clips": 26,
+          "original": 16,
+          "live": 18
+        },
+        "shhh": {
+          "clips": 26,
+          "original": 21,
+          "live": 21
+        }
+      },
+      "regressions": [],
+      "actual_by_prediction": {
+        "original": {
+          "book": {
+            "book": 18,
+            "drink": 0,
+            "shhh": 0,
+            "unknown": 8
+          },
+          "drink": {
+            "book": 1,
+            "drink": 16,
+            "shhh": 0,
+            "unknown": 9
+          },
+          "shhh": {
+            "book": 0,
+            "drink": 1,
+            "shhh": 21,
+            "unknown": 4
+          },
+          "unknown": {
+            "book": 0,
+            "drink": 0,
+            "shhh": 1,
+            "unknown": 35
+          }
+        },
+        "live": {
+          "book": {
+            "book": 18,
+            "drink": 0,
+            "shhh": 0,
+            "unknown": 8
+          },
+          "drink": {
+            "book": 0,
+            "drink": 18,
+            "shhh": 0,
+            "unknown": 8
+          },
+          "shhh": {
+            "book": 0,
+            "drink": 1,
+            "shhh": 21,
+            "unknown": 4
+          },
+          "unknown": {
+            "book": 0,
+            "drink": 0,
+            "shhh": 1,
+            "unknown": 35
+          }
+        }
+      }
+    },
+    "remaining_training_clips": {
+      "selection": "Third and later added training ID by participant and source word. Signers can overlap training.",
+      "participants": 26,
+      "by_source_word": {
+        "book": {
+          "original": {
+            "book": 35,
+            "unknown": 17
+          },
+          "live": {
+            "book": 35,
+            "unknown": 17
+          }
+        },
+        "drink": {
+          "original": {
+            "unknown": 17,
+            "drink": 33,
+            "book": 2
+          },
+          "live": {
+            "drink": 36,
+            "unknown": 14,
+            "book": 2
+          }
+        },
+        "shhh": {
+          "original": {
+            "shhh": 40,
+            "unknown": 12
+          },
+          "live": {
+            "shhh": 40,
+            "unknown": 12
+          }
+        }
+      },
+      "changes": [
+        {
+          "id": "asl-dev-v3-0006",
+          "label": "drink",
+          "original": null,
+          "live": "drink"
+        },
+        {
+          "id": "asl-dev-v3-0007",
+          "label": "drink",
+          "original": null,
+          "live": "drink"
+        },
+        {
+          "id": "asl-dev-v3-0349",
+          "label": "drink",
+          "original": null,
+          "live": "drink"
+        }
+      ],
+      "original": {
+        "known": 156,
+        "controls": 0,
+        "correct_known": 108,
+        "wrong_known": 2,
+        "false_controls": 0
+      },
+      "live": {
+        "known": 156,
+        "controls": 0,
+        "correct_known": 111,
+        "wrong_known": 2,
+        "false_controls": 0
+      },
+      "correct_by_sign": {
+        "book": {
+          "clips": 52,
+          "original": 35,
+          "live": 35
+        },
+        "drink": {
+          "clips": 52,
+          "original": 33,
+          "live": 36
+        },
+        "shhh": {
+          "clips": 52,
+          "original": 40,
+          "live": 40
+        }
+      },
+      "regressions": [],
+      "actual_by_prediction": {
+        "original": {
+          "book": {
+            "book": 35,
+            "drink": 0,
+            "shhh": 0,
+            "unknown": 17
+          },
+          "drink": {
+            "book": 2,
+            "drink": 33,
+            "shhh": 0,
+            "unknown": 17
+          },
+          "shhh": {
+            "book": 0,
+            "drink": 0,
+            "shhh": 40,
+            "unknown": 12
+          },
+          "unknown": {
+            "book": 0,
+            "drink": 0,
+            "shhh": 0,
+            "unknown": 0
+          }
+        },
+        "live": {
+          "book": {
+            "book": 35,
+            "drink": 0,
+            "shhh": 0,
+            "unknown": 17
+          },
+          "drink": {
+            "book": 2,
+            "drink": 36,
+            "shhh": 0,
+            "unknown": 14
+          },
+          "shhh": {
+            "book": 0,
+            "drink": 0,
+            "shhh": 40,
+            "unknown": 12
+          },
+          "unknown": {
+            "book": 0,
+            "drink": 0,
+            "shhh": 0,
+            "unknown": 0
+          }
+        }
+      }
+    }
+  },
+  "isl": {
+    "bundle_id": "e734887e71af95a8a027f60441dcc91bf55a6963b05fe93d9cef30306a0afbb8",
+    "validation": {
+      "original": {
+        "known": 6,
+        "controls": 39,
+        "correct_known": 6,
+        "wrong_known": 0,
+        "false_controls": 0
+      },
+      "live": {
+        "known": 6,
+        "controls": 39,
+        "correct_known": 6,
+        "wrong_known": 0,
+        "false_controls": 0
+      },
+      "correct_by_sign": {
+        "hello": {
+          "clips": 3,
+          "original": 3,
+          "live": 3
+        },
+        "thank-you": {
+          "clips": 3,
+          "original": 3,
+          "live": 3
+        }
+      },
+      "regressions": [],
+      "actual_by_prediction": {
+        "original": {
+          "hello": {
+            "hello": 3,
+            "thank-you": 0,
+            "unknown": 0
+          },
+          "thank-you": {
+            "hello": 0,
+            "thank-you": 3,
+            "unknown": 0
+          },
+          "unknown": {
+            "hello": 0,
+            "thank-you": 0,
+            "unknown": 39
+          }
+        },
+        "live": {
+          "hello": {
+            "hello": 3,
+            "thank-you": 0,
+            "unknown": 0
+          },
+          "thank-you": {
+            "hello": 0,
+            "thank-you": 3,
+            "unknown": 0
+          },
+          "unknown": {
+            "hello": 0,
+            "thank-you": 0,
+            "unknown": 39
+          }
+        }
+      }
+    },
+    "training_signer_excluded": {
+      "original": {
+        "known": 24,
+        "controls": 12,
+        "correct_known": 23,
+        "wrong_known": 0,
+        "false_controls": 0
+      },
+      "live": {
+        "known": 24,
+        "controls": 12,
+        "correct_known": 23,
+        "wrong_known": 0,
+        "false_controls": 0
+      },
+      "correct_by_sign": {
+        "hello": {
+          "clips": 12,
+          "original": 12,
+          "live": 12
+        },
+        "thank-you": {
+          "clips": 12,
+          "original": 11,
+          "live": 11
+        }
+      },
+      "regressions": []
+    }
+  }
+}

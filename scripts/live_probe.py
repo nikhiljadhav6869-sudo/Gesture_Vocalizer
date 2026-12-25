@@ -16,8 +16,10 @@ DATA = ROOT / ".local" / "asl-development-v3"
 CACHE = ROOT / ".local" / "live-probe"
 
 
-def selection(*, followup=False):
-    """First or second added training recording per signer and word, by ID."""
+def selection(*, followup=False, remaining=False):
+    """Group added training recordings by signer and word, in ID order."""
+    if followup and remaining:
+        raise ValueError("Choose one sample")
     raw = (DATA / "development-inventory.json").read_bytes()
     evidence = json.loads((ROOT / "ml/asl-development-v3-acquisition.json").read_text())
     if digest(raw) != evidence["inventory_sha256"]:
@@ -40,15 +42,17 @@ def selection(*, followup=False):
         if item["label"] != ("__unknown__" if word in {"hat", "airplane"} else word):
             raise ValueError("Word and label disagree")
         chosen.setdefault((item["signer"], word), []).append(item)
+    if remaining:
+        return [item for group in chosen.values() for item in group[2:]]
     index = int(followup)
     return [group[index] for group in chosen.values() if len(group) > index]
 
 
-def probe_rows(prepare=False, start=0, *, followup=False, stop=None):
+def probe_rows(prepare=False, start=0, *, followup=False, remaining=False, stop=None):
     tracker = None
     rows = []
     try:
-        items = selection(followup=followup)[start:stop]
+        items = selection(followup=followup, remaining=remaining)[start:stop]
         for i, item in enumerate(items, 1):
             path = Path(item["video"])
             checksum = digest(path.read_bytes())
@@ -86,13 +90,16 @@ def probe_rows(prepare=False, start=0, *, followup=False, stop=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prepare", action="store_true")
-    parser.add_argument("--followup", action="store_true", help="Use second recordings")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--followup", action="store_true", help="Use second recordings")
+    group.add_argument(
+        "--remaining", action="store_true", help="Use recordings after the first two"
+    )
     args = parser.parse_args()
+    sample = {"followup": args.followup, "remaining": args.remaining}
     print(
-        Counter(
-            Path(s["video"]).parent.name for s in selection(followup=args.followup)
-        ),
+        Counter(Path(s["video"]).parent.name for s in selection(**sample)),
         flush=True,
     )
     if args.prepare:
-        probe_rows(prepare=True, followup=args.followup)
+        probe_rows(prepare=True, **sample)

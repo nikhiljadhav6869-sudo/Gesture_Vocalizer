@@ -106,7 +106,7 @@ def limit_hand_scale(frames):
 
 
 def recent_hand_checks(
-    frames, examples, ids, veto_ratio, index_minimum, margins, result
+    frames, examples, ids, veto_ratio, index_minimum, margins, result, *, separate=True
 ):
     """Check recent hand positions without replacing a confident caption."""
     label, distance, gap = result
@@ -164,6 +164,31 @@ def recent_hand_checks(
             and lead >= cutoff(margins, second)
         ):
             return second, cost, lead
+    # Only reconsider a narrow lead after the original safety checks. Never
+    # retry a rejected sign, an early three-frame prefix or a confident result.
+    if not separate or len(frames) < 4 or label not in ("book", "drink"):
+        return result
+
+    # A consistently open hand near the center distinguishes Book from a
+    # lateral open palm. Drink needs curled fingers at the mouth, including
+    # the little finger to avoid a common Airplane confusion.
+    centered = (np.abs(offset[:, :, 0]) <= 0.5).any(axis=0)
+    if (opened.all(axis=0) & centered).any():
+        expected, window = "book", recent
+    elif label == "drink":
+        curled = (extension[:, :, 1:] < 0.65).all(axis=-1) & (
+            points[:, :, 12, 1] < -0.5
+        )
+        if not (near & curled).any():
+            return result
+        expected, window = "drink", frames
+    else:
+        return result
+    second, cost, lead = ranked(
+        window, examples, ids, veto_ratio, index_minimum, fingers=True
+    )
+    if second == expected and lead >= cutoff(margins, expected):
+        return second, cost, lead
     return result
 
 
@@ -176,6 +201,7 @@ def live_ranked(
     *,
     margins=None,
     book_checks=True,
+    separate=True,
 ):
     """Score raised-hand frames. A short prefix may start a confirmation streak."""
     label, distance, gap = ranked(frames, examples, ids, veto_ratio, index_minimum)
@@ -225,6 +251,7 @@ def live_ranked(
             index_minimum,
             margins,
             (label, distance, gap),
+            separate=separate,
         )
     return label, distance, gap
 

@@ -112,10 +112,15 @@ def traces(
     live=False,
     margins=None,
     book_checks=False,
+    separate=False,
 ):
     # Keep the original bundle calibration and historical evaluations reproducible.
     scorer = live_ranked if live else ranked
-    options = {"margins": margins, "book_checks": book_checks} if live else {}
+    options = (
+        {"margins": margins, "book_checks": book_checks, "separate": separate}
+        if live
+        else {}
+    )
     first_window = 3 if live else 4
     for row in rows:
         trace, delays = [], []

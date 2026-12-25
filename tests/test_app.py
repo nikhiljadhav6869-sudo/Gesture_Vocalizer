@@ -26,6 +26,67 @@ from scripts.pipeline import add_rejection_examples, first_event
 
 
 class AppChecks(unittest.TestCase):
+    def test_drink_retry_needs_curl_at_mouth_and_a_clear_second_lead(self):
+        frames = np.zeros((4, DIM))
+        frames[:, :3] = [2, 0.3, 0.4]
+        points = frames[:, 3:HAND].reshape(4, 21, 2)
+        points[:, 9, 1] = -1
+        points[:, 12, 1] = -1.2
+        meta = {"threshold": 0.2, "margin": 0.025, "index_minimum": [0.9, 0.5, 0.4]}
+        model = (meta, frames[None], None)
+        close = ("drink", 0.09, 0.01)
+        for second, expected in [
+            (("drink", 0.13, 0.04), "drink"),
+            (("drink", 0.13, 0.02), None),
+            (("drink", 0.21, 0.04), None),
+            (("book", 0.13, 0.04), None),
+            ((None, 0.13, 0.04), None),
+        ]:
+            with patch("backend.model.ranked", side_effect=[close, second]) as scorer:
+                self.assertEqual(classify(reflect(frames), model)["label"], expected)
+                self.assertTrue(scorer.call_args.kwargs["fingers"])
+                self.assertEqual(len(scorer.call_args.args[0]), 4)
+        with patch("backend.model.ranked", return_value=close) as scorer:
+            self.assertIsNone(classify(frames[:3], model)["label"])
+            scorer.assert_called_once()
+        points[:, 20, 1] = -1.2
+        with patch("backend.model.ranked", return_value=close) as scorer:
+            self.assertIsNone(classify(frames, model)["label"])
+            scorer.assert_called_once()
+
+    def test_open_hand_retry_requires_sustained_centered_evidence(self):
+        frames = np.zeros((4, DIM))
+        frames[:, :3] = [2, 0.3, 0.45]
+        points = frames[:, 3:HAND].reshape(4, 21, 2)
+        points[:, [8, 12, 16], 1] = -1.6
+        meta = {
+            "threshold": 0.5,
+            "margin": {"book": 0.01, "drink": 0.025},
+            "index_minimum": [0.9, 0.5, 0.4],
+        }
+        model = (meta, frames[None], None)
+        close = ("drink", 0.09, 0.015)
+        ambiguous = ("book", 0.09, 0.005)
+        second = ("book", 0.13, 0.02)
+        with patch(
+            "backend.model.ranked", side_effect=[close, ambiguous, second]
+        ) as scorer:
+            self.assertEqual(classify(frames, model)["label"], "book")
+            self.assertTrue(scorer.call_args.kwargs["fingers"])
+            self.assertEqual(len(scorer.call_args.args[0]), 3)
+        with patch(
+            "backend.model.ranked", return_value=("drink", 0.09, 0.04)
+        ) as scorer:
+            self.assertEqual(classify(frames, model)["label"], "drink")
+            scorer.assert_called_once()
+        points[-1, 16, 1] = 0
+        with patch("backend.model.ranked", side_effect=[close, ambiguous]):
+            self.assertIsNone(classify(frames, model)["label"])
+        points[-1, 16, 1] = -1.6
+        frames[:, 1] = 0.8
+        with patch("backend.model.ranked", side_effect=[ambiguous, ambiguous]):
+            self.assertIsNone(classify(frames, model)["label"])
+
     def test_hand_scale_preserves_wrist_face_and_original_landmarks(self):
         frames = np.zeros((3, DIM), dtype=np.float32)
         frames[:, :3] = [2, 0.2, 0.3]
